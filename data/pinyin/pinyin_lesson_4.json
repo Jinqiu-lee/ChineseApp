@@ -348,6 +348,18 @@
           }
         ]
       }
+    ],
+    "type_exercises": [
+      {
+        "chinese": "三",
+        "syllable": "sān",
+        "audio_key": "san1"
+      },
+      {
+        "chinese": "心",
+        "syllable": "xīn",
+        "audio_key": "xin1"
+      }
     ]
   },
   "stage1_pool": [
@@ -542,7 +554,7 @@
     {
       "syllable": "zài",
       "audio_key": "zai4",
-      "meaning": "at/again",
+      "meaning": "at / in",
       "chinese": "在"
     },
     {
@@ -560,7 +572,7 @@
     {
       "syllable": "xīn",
       "audio_key": "xin1",
-      "meaning": "heart/new",
+      "meaning": "heart",
       "chinese": "心"
     },
     {
@@ -572,7 +584,7 @@
     {
       "syllable": "jūn",
       "audio_key": "jun1",
-      "meaning": "army/equal",
+      "meaning": "army",
       "chinese": "军"
     },
     {
@@ -1141,7 +1153,7 @@
       "syllable": "zài",
       "audio_key": "zai4",
       "chinese": "在",
-      "meaning": "at/exist"
+      "meaning": "at / in"
     },
     {
       "type": "listen_record",

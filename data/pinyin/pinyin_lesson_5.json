@@ -208,6 +208,18 @@
           }
         ]
       }
+    ],
+    "type_exercises": [
+      {
+        "chinese": "羊",
+        "syllable": "yáng",
+        "audio_key": "yang2"
+      },
+      {
+        "chinese": "东",
+        "syllable": "dōng",
+        "audio_key": "dong1"
+      }
     ]
   },
   "stage1_pool": [
@@ -396,7 +408,7 @@
     {
       "syllable": "yáng",
       "audio_key": "yang2",
-      "meaning": "sheep/yang",
+      "meaning": "sheep / goat",
       "chinese": "羊"
     },
     {
@@ -408,19 +420,19 @@
     {
       "syllable": "yīng",
       "audio_key": "ying1",
-      "meaning": "should/eagle",
+      "meaning": "should",
       "chinese": "应"
     },
     {
       "syllable": "zhōng",
       "audio_key": "zhong1",
-      "meaning": "middle/China",
+      "meaning": "middle",
       "chinese": "中"
     },
     {
       "syllable": "dōng",
       "audio_key": "dong1",
-      "meaning": "east/winter",
+      "meaning": "east",
       "chinese": "东"
     },
     {
@@ -432,25 +444,25 @@
     {
       "syllable": "shāng",
       "audio_key": "shang1",
-      "meaning": "injure/commerce",
+      "meaning": "business / commerce",
       "chinese": "商"
     },
     {
       "syllable": "wèng",
       "audio_key": "weng4",
-      "meaning": "jar/surname",
+      "meaning": "urn / jar",
       "chinese": "瓮"
     },
     {
       "syllable": "yīng",
       "audio_key": "ying1",
-      "meaning": "hero",
+      "meaning": "England / outstanding",
       "chinese": "英"
     },
     {
       "syllable": "míng",
       "audio_key": "ming2",
-      "meaning": "name/bright",
+      "meaning": "name / famous",
       "chinese": "名"
     },
     {
@@ -913,7 +925,7 @@
       "syllable": "yīng",
       "audio_key": "ying1",
       "chinese": "英",
-      "meaning": "hero"
+      "meaning": "England / outstanding"
     },
     {
       "type": "listen_record",
@@ -941,7 +953,7 @@
       "syllable": "shāng",
       "audio_key": "shang1",
       "chinese": "商",
-      "meaning": "commerce"
+      "meaning": "business / commerce"
     },
     {
       "type": "listen_record",

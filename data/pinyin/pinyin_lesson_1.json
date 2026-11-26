@@ -60,8 +60,26 @@
       }
     ],
     "rules": [
-      "ü is written as v in file names but always displayed as ü",
-      "Neutral tone (轻声) has no tone mark — it is short and light",
+      "ü always keeps its two dots when written — on a keyboard, type v for ü",
+      {
+        "text": "Neutral tone (轻声) has no tone mark — it is short and light",
+        "examples": [
+          {
+            "pinyin": "māma",
+            "chinese": "妈妈",
+            "meaning": "mum",
+            "emoji": "👩‍👧",
+            "audio_key": "ma1_ma0"
+          },
+          {
+            "pinyin": "bàba",
+            "chinese": "爸爸",
+            "meaning": "dad",
+            "emoji": "👨‍👧",
+            "audio_key": "ba4_ba0"
+          }
+        ]
+      },
       "Every Chinese syllable has exactly one tone"
     ],
     "spelling_rules": [
@@ -83,7 +101,7 @@
             "audio_key": "pa2",
             "word": "爬山",
             "word_pinyin": "pá shān",
-            "meaning": "climb mountain",
+            "meaning": "climb a mountain",
             "emoji": "🧗"
           },
           {
@@ -153,7 +171,7 @@
             "audio_key": "po2",
             "word": "婆婆",
             "word_pinyin": "pópo",
-            "meaning": "old woman / grandma",
+            "meaning": "grandma / mother-in-law",
             "emoji": "👵"
           },
           {
@@ -369,6 +387,18 @@
             "emoji": "🟢"
           }
         ]
+      }
+    ],
+    "type_exercises": [
+      {
+        "chinese": "女",
+        "syllable": "nǚ",
+        "audio_key": "nv3"
+      },
+      {
+        "chinese": "马",
+        "syllable": "mǎ",
+        "audio_key": "ma3"
       }
     ]
   },
@@ -653,7 +683,7 @@
     },
     {
       "syllable": "pá shān",
-      "meaning": "climb mountain",
+      "meaning": "climb a mountain",
       "chinese": "爬山"
     },
     {
@@ -687,7 +717,7 @@
     },
     {
       "syllable": "pópo",
-      "meaning": "old woman / grandma",
+      "meaning": "grandma / mother-in-law",
       "chinese": "婆婆"
     },
     {

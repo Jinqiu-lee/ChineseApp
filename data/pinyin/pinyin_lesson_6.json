@@ -166,6 +166,18 @@
           }
         ]
       }
+    ],
+    "type_exercises": [
+      {
+        "chinese": "桥",
+        "syllable": "qiáo",
+        "audio_key": "qiao2"
+      },
+      {
+        "chinese": "关",
+        "syllable": "guān",
+        "audio_key": "guan1"
+      }
     ]
   },
   "stage1_pool": [
@@ -366,13 +378,13 @@
     {
       "syllable": "xiān",
       "audio_key": "xian1",
-      "meaning": "first/fairy",
+      "meaning": "first / before",
       "chinese": "先"
     },
     {
       "syllable": "liáng",
       "audio_key": "liang2",
-      "meaning": "cool/good",
+      "meaning": "cool / cold",
       "chinese": "凉"
     },
     {
@@ -396,13 +408,13 @@
     {
       "syllable": "guān",
       "audio_key": "guan1",
-      "meaning": "close/official",
+      "meaning": "close / turn off",
       "chinese": "关"
     },
     {
       "syllable": "yuán",
       "audio_key": "yuan2",
-      "meaning": "yuan/source",
+      "meaning": "yuan (money)",
       "chinese": "元"
     },
     {
@@ -448,12 +460,6 @@
       "syllable": "guānxīn",
       "meaning": "care about",
       "chinese": "关心"
-    },
-    {
-      "syllable": "liǎng",
-      "audio_key": "liang2",
-      "meaning": "two (of something)",
-      "chinese": "两"
     },
     {
       "syllable": "xiǎng",
@@ -870,14 +876,14 @@
       "syllable": "xiān",
       "audio_key": "xian1",
       "chinese": "先",
-      "meaning": "first/before"
+      "meaning": "first / before"
     },
     {
       "type": "listen_record",
       "syllable": "liáng",
       "audio_key": "liang2",
       "chinese": "凉",
-      "meaning": "cool/refreshing"
+      "meaning": "cool / cold"
     },
     {
       "type": "listen_record",
@@ -905,14 +911,14 @@
       "syllable": "guān",
       "audio_key": "guan1",
       "chinese": "关",
-      "meaning": "close/pass"
+      "meaning": "close / turn off"
     },
     {
       "type": "listen_record",
       "syllable": "yuán",
       "audio_key": "yuan2",
       "chinese": "元",
-      "meaning": "yuan/origin"
+      "meaning": "yuan (money)"
     },
     {
       "type": "listen_record",
@@ -920,13 +926,6 @@
       "audio_key": "xuexi2",
       "chinese": "学习",
       "meaning": "study"
-    },
-    {
-      "type": "listen_record",
-      "syllable": "liǎng",
-      "audio_key": "liang2",
-      "chinese": "两",
-      "meaning": "two (of something)"
     },
     {
       "type": "listen_record",

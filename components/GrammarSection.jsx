@@ -584,13 +584,13 @@ function GrammarMCQPanel({ point, onNext, mcqIndex = 0 }) {
             let txtStyle = baseText;
             if (correct && opt === ex.correct) {
               btnStyle = styles.optBtnCorrect;
-              txtStyle = [baseText, { color: SUCCESS }];
+              txtStyle = [baseText, { color: DEEP_NAVY }];
             } else if (flash === opt) {
               btnStyle = styles.optBtnWrong;
-              txtStyle = [baseText, { color: ERROR }];
+              txtStyle = [baseText, { color: DEEP_NAVY }];
             } else if (correct && opt !== ex.correct) {
               btnStyle = styles.optBtnDimmed;
-              txtStyle = [baseText, { color: 'rgba(28,42,68,0.35)' }];
+              txtStyle = [baseText, { color: DEEP_NAVY }];
             }
             return (
               <TouchableOpacity
@@ -698,13 +698,13 @@ function GrammarFillBlankPanel({ point, allPoints, onNext }) {
             let txtStyle = baseText;
             if (correct && opt === ex.correct) {
               btnStyle = styles.optBtnCorrect;
-              txtStyle = [baseText, { color: SUCCESS }];
+              txtStyle = [baseText, { color: DEEP_NAVY }];
             } else if (flash === opt) {
               btnStyle = styles.optBtnWrong;
-              txtStyle = [baseText, { color: ERROR }];
+              txtStyle = [baseText, { color: DEEP_NAVY }];
             } else if (correct && opt !== ex.correct) {
               btnStyle = styles.optBtnDimmed;
-              txtStyle = [baseText, { color: 'rgba(28,42,68,0.35)' }];
+              txtStyle = [baseText, { color: DEEP_NAVY }];
             }
             return (
               <TouchableOpacity
@@ -899,13 +899,13 @@ function GrammarPointCard({ point, isExpanded, onToggle }) {
                   if (answered) {
                     if (opt === currentEx.correct) {
                       btnStyle = styles.optBtnCorrect;
-                      txtStyle = [styles.optBtnText, { color: SUCCESS }];
+                      txtStyle = [styles.optBtnText, { color: DEEP_NAVY }];
                     } else if (opt === selected) {
                       btnStyle = styles.optBtnWrong;
-                      txtStyle = [styles.optBtnText, { color: ERROR }];
+                      txtStyle = [styles.optBtnText, { color: DEEP_NAVY }];
                     } else {
                       btnStyle = styles.optBtnDimmed;
-                      txtStyle = [styles.optBtnText, { color: 'rgba(28,42,68,0.35)' }];
+                      txtStyle = [styles.optBtnText, { color: DEEP_NAVY }];
                     }
                   }
                   return (
@@ -1187,7 +1187,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(55,73,80,0.18)',
   },
   optBtnCorrect: {
-    backgroundColor: '#e8f5e9',
+    backgroundColor: 'rgba(45,122,74,0.4)',
     borderRadius: 9,
     paddingHorizontal: 14,
     paddingVertical: 10,
@@ -1195,7 +1195,7 @@ const styles = StyleSheet.create({
     borderColor: SUCCESS,
   },
   optBtnWrong: {
-    backgroundColor: '#fde8e8',
+    backgroundColor: 'rgba(196,80,58,0.4)',
     borderRadius: 9,
     paddingHorizontal: 14,
     paddingVertical: 10,
@@ -1203,12 +1203,12 @@ const styles = StyleSheet.create({
     borderColor: ERROR,
   },
   optBtnDimmed: {
-    backgroundColor: '#F5F2EE',
+    backgroundColor: CARD_WHITE,
     borderRadius: 9,
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderWidth: 1.5,
-    borderColor: 'rgba(55,73,80,0.08)',
+    borderColor: 'rgba(55,73,80,0.18)',
   },
   optBtnText: {
     fontSize: 15,

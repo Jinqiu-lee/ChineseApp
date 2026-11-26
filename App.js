@@ -705,7 +705,7 @@ export default function App() {
   };
 
   // A finished stage is saved whichever way the user leaves its done screen.
-  // Continue goes on to the next stage still outstanding — or, once all four
+  // Continue goes on to the next stage still outstanding — or, once all five
   // are passed, the Lesson Quiz. Back returns to the lesson's Practice tab.
   const handlePinyinStageComplete = (score, total, goNext = true) => {
     const key = `pinyin_${currentPinyinLessonId}`;
@@ -727,8 +727,9 @@ export default function App() {
       return;
     }
 
-    const nextStage = [0, 1, 2, 3].find(i => i > stageIndex && !updatedStages.includes(i))
-      ?? [0, 1, 2, 3].find(i => !updatedStages.includes(i));
+    const ALL_STAGES = [0, 1, 2, 3, 4];
+    const nextStage = ALL_STAGES.find(i => i > stageIndex && !updatedStages.includes(i))
+      ?? ALL_STAGES.find(i => !updatedStages.includes(i));
     if (nextStage !== undefined) {
       setCurrentPinyinStageIndex(nextStage);
       setCurrentScreen('pinyinStage');
@@ -1302,6 +1303,7 @@ export default function App() {
         <PinyinStageScreen
           key={currentPinyinStageIndex}
           lessonData={pinyinLessonData}
+          allLessons={ALL_PINYIN_LESSONS}
           stageIndex={currentPinyinStageIndex}
           onComplete={handlePinyinStageComplete}
           onBack={() => setCurrentScreen('pinyinLesson')}

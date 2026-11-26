@@ -220,7 +220,7 @@ function DialogueCard({ dialogue, lessonNumber, levelId, avatarId }) {
       const voiceId = elderVoiceId || info?.avatarId || null;
       const finished = voiceId
         ? await speakAsAvatar(line.chinese, voiceId)
-        : await speakChinese(line.chinese, info?.gender || 'female');
+        : await speakChinese(line.chinese, info?.gender || 'female', null, { fixedVoice: true });
 
       // If stopped externally (toggle / new click), exit loop
       if (!finished || sessionRef.current !== session) break;

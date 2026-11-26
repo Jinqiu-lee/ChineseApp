@@ -42,6 +42,10 @@ const STT_CONFIG = Platform.OS === 'android'
   ? { encoding: 'AMR_WB', sampleRateHertz: 16000 }
   : { encoding: 'LINEAR16', sampleRateHertz: 16000 };
 
+// The score (0–100, from calculateAccuracy) a spoken answer needs to pass —
+// the same for every recording question in the app.
+export const SPEECH_PASS = 60;
+
 // ── Recording ────────────────────────────────────────────────────────────
 export async function startRecording() {
   const { granted } = await Audio.requestPermissionsAsync();
@@ -78,7 +82,7 @@ export async function startRecording() {
  */
 export function watchSilence(recording, onSilence, opts = {}) {
   const {
-    silenceMs    = 5000,   // how long the room has to stay quiet
+    silenceMs    = 3000,   // how long the room has to stay quiet — every recording in the app
     pollMs       = 200,
     calibrateMs  = 700,    // how long we listen before judging anything
     speechMargin = 10,     // dB above the room that counts as speech

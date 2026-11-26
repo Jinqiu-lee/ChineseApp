@@ -201,7 +201,7 @@
             "note": "uan — (close)",
             "audio_key": "guan1",
             "word": "关",
-            "meaning": "close / concern"
+            "meaning": "close / turn off"
           }
         ]
       },
@@ -284,6 +284,22 @@
             "emoji": "🐟"
           }
         ]
+      }
+    ],
+    "type_exercises": [
+      {
+        "chinese": "军",
+        "syllable": "jūn",
+        "audio_key": "jun1"
+      },
+      {
+        "chinese": "再见",
+        "syllable": "zàijiàn",
+        "audio_key": "zai4_jian4",
+        "blank": {
+          "index": 1,
+          "part": "initial"
+        }
       }
     ]
   },
@@ -497,7 +513,7 @@
     {
       "syllable": "méiguānxi",
       "audio_key": "mei2_guan1_xi0",
-      "meaning": "no problem",
+      "meaning": "it doesn't matter",
       "chinese": "没关系"
     },
     {
@@ -603,7 +619,7 @@
     {
       "syllable": "guān",
       "audio_key": "guan1",
-      "meaning": "close / concern",
+      "meaning": "close / turn off",
       "chinese": "关"
     },
     {
@@ -816,7 +832,11 @@
         "4"
       ],
       "hint": "Before T4, 一 rises",
-      "pinyin_hint": "yī + gè"
+      "pinyin_hint": "yī + gè",
+      "word": "一个",
+      "focus": 0,
+      "spoken_pinyin": "yí gè",
+      "audio_key": "yi2_ge4"
     },
     {
       "type": "sandhi_choice",
@@ -829,7 +849,11 @@
         "4"
       ],
       "hint": "Before T4, 不 rises",
-      "pinyin_hint": "bù + duì"
+      "pinyin_hint": "bù + duì",
+      "word": "不对",
+      "focus": 0,
+      "spoken_pinyin": "bú duì",
+      "audio_key": "bu2_dui4"
     },
     {
       "type": "neutral_choice",
@@ -922,7 +946,11 @@
         "4"
       ],
       "hint": "Before T4, 一 rises",
-      "pinyin_hint": "yī + gè"
+      "pinyin_hint": "yī + gè",
+      "word": "一个",
+      "focus": 0,
+      "spoken_pinyin": "yí gè",
+      "audio_key": "yi2_ge4"
     },
     {
       "type": "sandhi_choice",
@@ -935,7 +963,11 @@
         "4"
       ],
       "hint": "Before T4, 不 rises",
-      "pinyin_hint": "bù + duì"
+      "pinyin_hint": "bù + duì",
+      "word": "不对",
+      "focus": 0,
+      "spoken_pinyin": "bú duì",
+      "audio_key": "bu2_dui4"
     },
     {
       "type": "neutral_choice",
@@ -1079,7 +1111,7 @@
       "syllable": "méiguānxi",
       "audio_key": "mei2_guan1_xi0",
       "chinese": "没关系",
-      "meaning": "no problem"
+      "meaning": "it doesn't matter"
     },
     {
       "type": "listen_record",

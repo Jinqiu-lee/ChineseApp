@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
 import { speakPinyin, speakChinese } from '../../utils/tts';
-import { startRecording, stopAndTranscribe, calculateAccuracy, watchSilence } from '../../utils/speechRecognition';
+import { startRecording, stopAndTranscribe, calculateAccuracy, watchSilence, SPEECH_PASS } from '../../utils/speechRecognition';
 import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE, SUCCESS, ERROR } from '../../constants/colors';
 
 // Handles two Stage-4 exercise types:
 //  listen_record  — audio plays automatically, user records repeating it
 //  speak_record   — user sees syllable/character and records without auto-play
 
-const PASS_ACCURACY = 70;
+const PASS_ACCURACY = SPEECH_PASS;
 const MAX_ATTEMPTS  = 5;
 
 export default function PinyinRecordExercise({ exercise, onCorrect, onWrong, noAutoPlay = false }) {

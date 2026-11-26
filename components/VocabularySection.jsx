@@ -565,10 +565,10 @@ function MultipleChoicePanel({ word, onNext }) {
 
           if (correct && opt === ex.correct) {
             btnStyle = styles.optBtnCorrect;
-            txtStyle = [mcqBaseText, { color: SUCCESS }];
+            txtStyle = [mcqBaseText, { color: DEEP_NAVY }];
           } else if (flash === opt) {
             btnStyle = styles.optBtnWrong;
-            txtStyle = [mcqBaseText, { color: ERROR }];
+            txtStyle = [mcqBaseText, { color: DEEP_NAVY }];
           }
 
           return (
@@ -666,10 +666,10 @@ function VocabFillBlankPanel({ word, onNext }) {
           let txtStyle = styles.fbOptBtnText;
           if (correct && opt === ex.correct) {
             btnStyle = styles.optBtnCorrect;
-            txtStyle = [styles.fbOptBtnText, { color: SUCCESS }];
+            txtStyle = [styles.fbOptBtnText, { color: DEEP_NAVY }];
           } else if (flash === opt) {
             btnStyle = styles.optBtnWrong;
-            txtStyle = [styles.fbOptBtnText, { color: ERROR }];
+            txtStyle = [styles.fbOptBtnText, { color: DEEP_NAVY }];
           } else if (correct && opt !== ex.correct) {
             btnStyle = styles.optBtnDimmed;
           }
@@ -759,10 +759,10 @@ function AudioExercisePanel({ word, words, avatarId, onNext }) {
 
           if (correct && opt === word.english) {
             btnStyle = styles.optBtnCorrect;
-            txtStyle = [styles.optBtnText, { color: SUCCESS }];
+            txtStyle = [styles.optBtnText, { color: DEEP_NAVY }];
           } else if (flash === opt) {
             btnStyle = styles.optBtnWrong;
-            txtStyle = [styles.optBtnText, { color: ERROR }];
+            txtStyle = [styles.optBtnText, { color: DEEP_NAVY }];
           }
 
           return (
@@ -1360,7 +1360,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(55,73,80,0.18)',
   },
   optBtnCorrect: {
-    backgroundColor: '#e8f5e9',
+    backgroundColor: 'rgba(45,122,74,0.4)',
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
@@ -1368,7 +1368,7 @@ const styles = StyleSheet.create({
     borderColor: SUCCESS,
   },
   optBtnWrong: {
-    backgroundColor: '#fde8e8',
+    backgroundColor: 'rgba(196,80,58,0.4)',
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
@@ -1376,12 +1376,12 @@ const styles = StyleSheet.create({
     borderColor: ERROR,
   },
   optBtnDimmed: {
-    backgroundColor: '#F5F2EE',
+    backgroundColor: CARD_WHITE,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
     borderWidth: 1.5,
-    borderColor: 'rgba(55,73,80,0.08)',
+    borderColor: 'rgba(55,73,80,0.18)',
   },
   optBtnText: {
     fontSize: 15,

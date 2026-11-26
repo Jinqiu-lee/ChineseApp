@@ -23,7 +23,7 @@ import { getLessonImage } from '../../data/characters/lessonImages';
 import { GlossSentence, Underlined } from './Gloss';
 import MatchPairsExercise from '../exercises/MatchPairsExercise';
 import { speakChinese } from '../../utils/tts';
-import { startRecording, stopAndTranscribe, calculateAccuracy, watchSilence } from '../../utils/speechRecognition';
+import { startRecording, stopAndTranscribe, calculateAccuracy, watchSilence, SPEECH_PASS } from '../../utils/speechRecognition';
 import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE, SUCCESS } from '../../constants/colors';
 
 const ART = 160;
@@ -510,7 +510,7 @@ export function ReadAloud({ item, onBusy }) {
   };
 
   const retry = () => { setAccuracy(null); setPhase('idle'); };
-  const good = accuracy != null && accuracy >= 50;
+  const good = accuracy != null && accuracy >= SPEECH_PASS;
 
   return (
     <View style={s.readBox}>
@@ -555,7 +555,7 @@ export function ReadAloud({ item, onBusy }) {
             <Text style={s.feedbackIcon}>{good ? '✓' : '🎤'}</Text>
             <Text style={[s.feedbackText, good ? s.feedbackTextRight : s.feedbackTextWrong]}>
               {accuracy >= 90 ? `Excellent — ${accuracy}%`
-                : accuracy >= 50 ? `Good — ${accuracy}%`
+                : accuracy >= SPEECH_PASS ? `Good — ${accuracy}%`
                 : "Couldn't quite catch that"}
             </Text>
           </View>

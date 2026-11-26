@@ -5,8 +5,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { speakPinyin, speakChinese } from '../utils/tts';
 import PinyinLessonExercise from '../components/exercises/PinyinLessonExercise';
 import PinyinRecordExercise from '../components/exercises/PinyinRecordExercise';
-import { buildStage1, buildStage2, buildStage3, buildStage4 } from '../utils/pinyinLessonGenerator';
-import { startRecording, stopAndTranscribe, calculateAccuracy, watchSilence } from '../utils/speechRecognition';
+import PinyinTypeExercise from '../components/exercises/PinyinTypeExercise';
+import { buildStage1, buildStage2, buildStage3, buildListenType, buildComprehensive } from '../utils/pinyinLessonGenerator';
+import { startRecording, stopAndTranscribe, calculateAccuracy, watchSilence, SPEECH_PASS } from '../utils/speechRecognition';
 import ScreenBackground from '../components/ScreenBackground';
 import AvatarCharacter from '../components/AvatarCharacter';
 import { getAvatar } from '../config/avatarConfig';
@@ -15,18 +16,21 @@ import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE, SUCCESS, ER
 
 const STAGE_META = [
   { title: 'Stage 1 · Listen & Identify', icon: '🔊', color: '#FF9F43' },
-  { title: 'Stage 2 · Listen & Repeat',   icon: '🎙️', color: '#1DD1A1' },
+  { title: 'Stage 2 · Listen & Speak',    icon: '🎙️', color: '#1DD1A1' },
   { title: 'Stage 3 · Visual Spelling',   icon: '✏️',  color: WARM_BROWN },
-  { title: 'Stage 4 · Read & Speak',      icon: '🗣️',  color: '#03396c' },
+  { title: 'Stage 4 · Listen & Type',     icon: '⌨️',  color: '#03396c' },
+  { title: 'Stage 5 · Comprehensive',     icon: '🏆',  color: '#6B4FA0' },
 ];
+const LAST_STAGE = STAGE_META.length - 1;
 
-export default function PinyinStageScreen({ lessonData, stageIndex, onComplete, onBack }) {
+export default function PinyinStageScreen({ lessonData, allLessons = [], stageIndex, onComplete, onBack }) {
   const exercises = useMemo(() => {
     if (!lessonData) return [];
     if (stageIndex === 0) return buildStage1(lessonData);
     if (stageIndex === 1) return buildStage2(lessonData);
     if (stageIndex === 2) return buildStage3(lessonData);
-    return buildStage4(lessonData);
+    if (stageIndex === 3) return buildListenType(lessonData);
+    return buildComprehensive(lessonData, allLessons);
   }, [lessonData, stageIndex]);
 
   const [current, setCurrent] = useState(0);
@@ -100,7 +104,7 @@ export default function PinyinStageScreen({ lessonData, stageIndex, onComplete, 
         const transcribed = await stopAndTranscribe(speakRec, hint);
         const accuracy    = calculateAccuracy(transcribed, hint);
         setSpeakAttempts(n => n + 1);
-        setSpeakResult({ accuracy, transcribed, passed: accuracy >= 70 });
+        setSpeakResult({ accuracy, transcribed, passed: accuracy >= SPEECH_PASS });
       } catch {
         setSpeakAttempts(n => n + 1);
         setSpeakResult({ accuracy: 0, transcribed: '', passed: false });
@@ -218,7 +222,7 @@ export default function PinyinStageScreen({ lessonData, stageIndex, onComplete, 
               )}
               <TouchableOpacity style={styles.doneBtn} onPress={() => onComplete(score, exercises.length, true)} activeOpacity={0.85}>
                 <Text style={styles.doneBtnText}>
-                  {stageIndex < 3 ? `Continue to Stage ${stageIndex + 2} →` : 'Continue to Lesson Quiz →'}
+                  {stageIndex < LAST_STAGE ? `Continue to Stage ${stageIndex + 2} →` : 'Continue to Lesson Quiz →'}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -237,7 +241,9 @@ export default function PinyinStageScreen({ lessonData, stageIndex, onComplete, 
 
   const progress      = exercises.length > 0 ? (current / exercises.length) * 100 : 0;
   const isSpeakStage  = stageIndex === 1;
-  const isRecordStage = stageIndex === 3;
+  // Stage 5 mixes every kind, so each question picks its own exercise.
+  const isRecord = exercise && (exercise.type === 'listen_record' || exercise.type === 'speak_record');
+  const isType   = exercise && exercise.type === 'listen_type';
 
   return (
     <ScreenBackground levelId="pinyin">
@@ -270,7 +276,7 @@ export default function PinyinStageScreen({ lessonData, stageIndex, onComplete, 
           >
             {renderSpeakCard()}
           </ScrollView>
-        ) : isRecordStage ? (
+        ) : isRecord ? (
           <ScrollView
             style={{ flex: 1 }}
             contentContainerStyle={{ padding: 16, flexGrow: 1 }}
@@ -293,16 +299,23 @@ export default function PinyinStageScreen({ lessonData, stageIndex, onComplete, 
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
-            {exercise && (
-              <PinyinLessonExercise
+            {exercise && (isType ? (
+              <PinyinTypeExercise
                 key={current}
                 exercise={exercise}
-                tallChoices={stageIndex === 0}   // Listen & Identify
-                playSyllable={stageIndex === 2}  // Visual Spelling
                 onCorrect={() => advance(true)}
                 onWrong={() => advance(false)}
               />
-            )}
+            ) : (
+              <PinyinLessonExercise
+                key={current}
+                exercise={exercise}
+                tallChoices                      // same answer size in every stage
+                playSyllable={stageIndex >= 2}   // Visual Spelling, and visual questions in Stage 5
+                onCorrect={() => advance(true)}
+                onWrong={() => advance(false)}
+              />
+            ))}
           </ScrollView>
         )}
       </SafeAreaView>

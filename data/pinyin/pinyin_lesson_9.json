@@ -136,7 +136,25 @@
   ],
   "learn_content": {
     "rules": [
-      "Neutral tone (轻声): no tone mark, very short and light — never stressed",
+      {
+        "text": "Neutral tone (轻声): no tone mark, very short and light — never stressed",
+        "examples": [
+          {
+            "pinyin": "gēge",
+            "chinese": "哥哥",
+            "meaning": "older brother",
+            "emoji": "👦",
+            "audio_key": "ge1_ge0"
+          },
+          {
+            "pinyin": "péngyou",
+            "chinese": "朋友",
+            "meaning": "friend",
+            "emoji": "🧑‍🤝‍🧑",
+            "audio_key": "peng2_you0"
+          }
+        ]
+      },
       "Common in: kinship terms (māma), particles (de, le, ma), complement words",
       "Erhua (儿化): add 儿 after a syllable, the final merges with 'r' sound",
       "哪 + 儿 → 哪儿 (nǎr) — the final disappears, 'r' colors the vowel",
@@ -193,7 +211,7 @@
             "audio_key": "le0",
             "word": "来了",
             "word_pinyin": "lái le",
-            "meaning": "came"
+            "meaning": "has come"
           }
         ]
       },
@@ -225,6 +243,22 @@
           }
         ]
       }
+    ],
+    "type_exercises": [
+      {
+        "chinese": "的",
+        "syllable": "de",
+        "audio_key": "de0"
+      },
+      {
+        "chinese": "姐姐",
+        "syllable": "jiějie",
+        "audio_key": "jie3_jie0",
+        "blank": {
+          "index": 0,
+          "part": "final"
+        }
+      }
     ]
   },
   "stage1_pool": [
@@ -238,7 +272,9 @@
         "1",
         "2",
         "3"
-      ]
+      ],
+      "word": "妈妈",
+      "focus": 1
     },
     {
       "type": "listen_tone",
@@ -250,7 +286,9 @@
         "1",
         "2",
         "4"
-      ]
+      ],
+      "word": "爸爸",
+      "focus": 1
     },
     {
       "type": "listen_tone",
@@ -262,7 +300,9 @@
         "1",
         "2",
         "3"
-      ]
+      ],
+      "word": "哥哥",
+      "focus": 1
     },
     {
       "type": "listen_tone",
@@ -274,7 +314,9 @@
         "1",
         "2",
         "3"
-      ]
+      ],
+      "word": "朋友",
+      "focus": 1
     },
     {
       "type": "listen_tone",
@@ -346,7 +388,9 @@
         "1",
         "3",
         "4"
-      ]
+      ],
+      "word": "姐姐",
+      "focus": 1
     },
     {
       "type": "listen_tone",
@@ -358,7 +402,9 @@
         "1",
         "2",
         "4"
-      ]
+      ],
+      "word": "弟弟",
+      "focus": 1
     },
     {
       "type": "listen_tone",
@@ -370,7 +416,9 @@
         "1",
         "2",
         "4"
-      ]
+      ],
+      "word": "妹妹",
+      "focus": 1
     },
     {
       "type": "listen_tone",
@@ -406,7 +454,9 @@
         "1",
         "2",
         "3"
-      ]
+      ],
+      "word": "妈妈",
+      "focus": 1
     }
   ],
   "stage2_pool": [
@@ -477,7 +527,7 @@
     },
     {
       "syllable": "lái le",
-      "meaning": "came",
+      "meaning": "has come",
       "chinese": "来了"
     },
     {
@@ -845,7 +895,9 @@
         "1",
         "2",
         "3"
-      ]
+      ],
+      "word": "妈妈",
+      "focus": 1
     },
     {
       "type": "listen_tone",
@@ -857,7 +909,9 @@
         "1",
         "2",
         "4"
-      ]
+      ],
+      "word": "爸爸",
+      "focus": 1
     },
     {
       "type": "listen_tone",
@@ -869,7 +923,9 @@
         "1",
         "2",
         "3"
-      ]
+      ],
+      "word": "朋友",
+      "focus": 1
     },
     {
       "type": "listen_tone",

@@ -15,6 +15,10 @@ const SUBTYPE_META = {
 export default function PinyinExercise({ exercise, onCorrect, onWrong }) {
   const { subtype, syllable, audio_syllable, chinese, english, correct, choices } = exercise;
   const audioTarget = audio_syllable ?? syllable;
+  // Questions taken from the Pinyin lessons can play an initial or final on
+  // its own (init_b, fin_ang). Then the card must not show a syllable: it
+  // shows nothing until answered, and then the sound itself.
+  const playsSoundOnly = (subtype === 'initial_id' || subtype === 'final_id') && /^(init|fin)_/.test(audio_syllable || '');
   const [selected, setSelected]     = useState(null);
   const [answered, setAnswered]     = useState(false);
   const [showContinue, setShowContinue] = useState(false);
@@ -41,7 +45,9 @@ export default function PinyinExercise({ exercise, onCorrect, onWrong }) {
     return styles.choiceDimmed;
   };
 
-  const meta = SUBTYPE_META[subtype] ?? SUBTYPE_META.tone_id;
+  const meta = playsSoundOnly
+    ? { ...SUBTYPE_META[subtype], instruction: `🔊 Listen, then pick the ${subtype === 'initial_id' ? 'initial (声母)' : 'final (韵母)'}` }
+    : (SUBTYPE_META[subtype] ?? SUBTYPE_META.tone_id);
   const isToneChoice = subtype === 'tone_id';
 
   return (
@@ -61,9 +67,15 @@ export default function PinyinExercise({ exercise, onCorrect, onWrong }) {
         activeOpacity={0.75}
       >
         <Text style={styles.audioIcon}>🔊</Text>
-        {chinese && <Text style={styles.chinese}>{chinese}</Text>}
-        <Text style={styles.syllable}>{syllable}</Text>
-        {english  && <Text style={styles.english}>{english}</Text>}
+        {playsSoundOnly ? (
+          answered && <Text style={styles.syllable}>{correct}</Text>
+        ) : (
+          <>
+            {chinese && <Text style={styles.chinese}>{chinese}</Text>}
+            <Text style={styles.syllable}>{syllable}</Text>
+            {english  && <Text style={styles.english}>{english}</Text>}
+          </>
+        )}
       </TouchableOpacity>
 
       {/* Choices */}
@@ -134,9 +146,9 @@ const styles = StyleSheet.create({
 
   choices: { gap: 12 },
   choice:       { backgroundColor: VG.cardDark, borderRadius: 14, padding: 18, borderWidth: 1.5, borderColor: VG.border },
-  choiceCorrect:{ backgroundColor: '#e8f5e9', borderRadius: 14, padding: 18, borderWidth: 2, borderColor: VG.success },
-  choiceWrong:  { backgroundColor: '#fde8e8', borderRadius: 14, padding: 18, borderWidth: 2, borderColor: VG.error },
-  choiceDimmed: { backgroundColor: '#F5F2EE', borderRadius: 14, padding: 18, borderWidth: 1.5, borderColor: 'rgba(155,104,70,0.10)' },
+  choiceCorrect:{ backgroundColor: 'rgba(45,122,74,0.4)', borderRadius: 14, padding: 18, borderWidth: 2, borderColor: VG.success },
+  choiceWrong:  { backgroundColor: 'rgba(196,80,58,0.4)', borderRadius: 14, padding: 18, borderWidth: 2, borderColor: VG.error },
+  choiceDimmed: { backgroundColor: CARD_WHITE, borderRadius: 14, padding: 18, borderWidth: 1.5, borderColor: 'rgba(155,104,70,0.22)' },
   choiceText:   { fontSize: 21, fontWeight: '700', color: VG.cream, textAlign: 'center' },
   toneMark:     { fontSize: 36, fontWeight: '900', color: VG.cream, textAlign: 'center' },
   continueBtn: {

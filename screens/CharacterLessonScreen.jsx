@@ -1548,7 +1548,7 @@ const s = StyleSheet.create({
     borderWidth: 1.5, borderColor: 'rgba(155,104,70,0.30)', backgroundColor: CARD_WHITE,
   },
   strokeChoiceWide: { width: CHOICE_ART * 2 + 36 },
-  strokeChoiceIdle: { opacity: 0.5 },
+  strokeChoiceIdle: {},
   textChoice: {
     minWidth: 80, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12,
     borderWidth: 1.5, borderColor: 'rgba(155,104,70,0.30)', backgroundColor: CARD_WHITE,
@@ -1824,7 +1824,7 @@ const s = StyleSheet.create({
     borderWidth: 1.5, borderColor: 'rgba(155,104,70,0.30)', backgroundColor: CARD_WHITE,
     alignItems: 'center',
   },
-  charChoiceIdle:  { opacity: 0.5 },
+  charChoiceIdle:  {},
   // Chinese-only answers, the same 28 the Practice screen uses.
   charChoiceText:  { fontSize: 28, lineHeight: 36, fontWeight: '900', color: DEEP_NAVY },
   // Characters 2's Part 2 answers, one step down. Applied here rather than to

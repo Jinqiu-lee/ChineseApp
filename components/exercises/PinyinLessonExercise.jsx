@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { speakPinyin } from '../../utils/tts';
+import { speakPinyin, speakChinese } from '../../utils/tts';
 import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE, SUCCESS, ERROR } from '../../constants/colors';
 
 // Handles all exercise types in the Pinyin Learning System:
@@ -8,7 +8,8 @@ import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE, SUCCESS, ER
 //  visual_tone, visual_initial, visual_final → see syllable, pick answer
 //  sandhi_choice, neutral_choice → see text prompt, pick answer
 
-const TONE_MARK = { '1': '¯', '2': '´', '3': 'ˇ', '4': '`', '0': '·' };
+// The tone marks themselves, as on the Listen & Type tone buttons
+const TONE_MARK = { '1': 'ˉ', '2': 'ˊ', '3': 'ˇ', '4': 'ˋ', '0': '·' };
 
 const TYPE_META = {
   listen_tone:    { instruction: '🔊 Listen, then pick the tone', showAudio: true, hideLabel: true },
@@ -18,16 +19,17 @@ const TYPE_META = {
   visual_tone:    { instruction: '🎵 What tone is this syllable?', showAudio: false, hideLabel: false },
   visual_initial: { instruction: '🔤 What is the initial (声母)?', showAudio: false, hideLabel: false },
   visual_final:   { instruction: '🔤 What is the final (韵母)?', showAudio: false, hideLabel: false },
-  sandhi_choice:  { instruction: '🔄 Tone Sandhi — choose the correct tone', showAudio: false, hideLabel: false },
+  // Tone Sandhi plays the word; the instruction names the character (see asksInWord)
+  sandhi_choice:  { instruction: '🔊 Listen, then choose the correct tone', showAudio: true, hideLabel: true },
   neutral_choice: { instruction: '💨 Neutral Tone & Erhua — choose the answer', showAudio: false, hideLabel: false },
 };
 
 const TONE_COLORS = { '1': ERROR, '2': WARM_ORANGE, '3': SUCCESS, '4': SLATE_TEAL, '0': WARM_BROWN };
 
-// tallChoices  — answer boxes 2px taller (Stage 1 · Listen & Identify)
+// tallChoices  — bigger answers in taller boxes (all practice stages)
 // playSyllable — a visual syllable is also read out, and tapping it replays (Stage 3)
 export default function PinyinLessonExercise({ exercise, onCorrect, onWrong, tallChoices = false, playSyllable = false }) {
-  const { type, syllable, audio_key, prompt, correct, choices, hint, pinyin_hint } = exercise;
+  const { type, syllable, audio_key, prompt, correct, choices, hint, pinyin_hint, word, focus, spoken_pinyin } = exercise;
   const [selected,     setSelected]     = useState(null);
   const [answered,     setAnswered]     = useState(false);
   const [revealed,     setRevealed]     = useState(false);
@@ -35,8 +37,24 @@ export default function PinyinLessonExercise({ exercise, onCorrect, onWrong, tal
   const [showContinue, setShowContinue] = useState(false);
   const [showPinyin,   setShowPinyin]   = useState(false);
 
-  const meta = TYPE_META[type] ?? TYPE_META.visual_tone;
-  const isListen = meta.showAudio;
+  const isListen = (TYPE_META[type] ?? TYPE_META.visual_tone).showAudio;
+
+  // An initial/final question plays either the sound on its own (init_b,
+  // fin_ang) or a whole syllable to pick it out of. The answer reveal shows
+  // whichever was played: the letter itself, or the syllable.
+  const isSoundQuestion = type === 'listen_initial' || type === 'listen_final';
+  const playsSoundOnly  = isSoundQuestion && /^(init|fin)_/.test(audio_key || '');
+  // A tone question that plays a whole word (一个, 妈妈) names the character
+  // whose tone is asked; the word is shown with that character highlighted.
+  const asksInWord = (type === 'listen_tone' || type === 'sandhi_choice') && word && focus != null;
+  const baseMeta = TYPE_META[type] ?? TYPE_META.visual_tone;
+  const meta = asksInWord
+    ? { ...baseMeta, instruction: `🔊 Listen to ${word}, then ${type === 'sandhi_choice' ? 'choose the correct tone' : 'pick the tone'} of ${[...word][focus]}` }
+    : isSoundQuestion && !playsSoundOnly
+      ? { ...baseMeta, instruction: `🔊 Listen to the syllable, then pick its ${type === 'listen_initial' ? 'initial (声母)' : 'final (韵母)'}` }
+      : baseMeta;
+  const revealLabel = playsSoundOnly ? (type === 'listen_initial' ? 'Initial' : 'Final') : 'Syllable';
+  const revealText  = playsSoundOnly ? correct : syllable;
 
   // For initials/finals use the audio_key (isolated sound); for tones/syllables prefer audio_key
   // (audio_key may be a compound key like "yi2_ge4" that can't be derived from the display syllable)
@@ -47,11 +65,16 @@ export default function PinyinLessonExercise({ exercise, onCorrect, onWrong, tal
 
   const playsVisual = playSyllable && !isListen && !prompt && !!syllable;
 
+  // A word with no recording of its own (一年) is read from its characters,
+  // with its spoken pinyin so the tone change is said right.
+  const play = () => {
+    const target = getPlayTarget();
+    if (target) speakPinyin(target);
+    else if (word) speakChinese(word, 'female', spoken_pinyin);
+  };
+
   useEffect(() => {
-    if (isListen || playsVisual) {
-      const target = getPlayTarget();
-      if (target) speakPinyin(target);
-    }
+    if (isListen || playsVisual) play();
   }, []);
 
   const handleSelect = (choice) => {
@@ -75,17 +98,17 @@ export default function PinyinLessonExercise({ exercise, onCorrect, onWrong, tal
 
   const getChoiceTextStyle = (choice) => {
     if (!answered) return styles.choiceText;
-    if (choice === correct)  return [styles.choiceText, { color: SUCCESS }];
-    if (choice === selected) return [styles.choiceText, { color: ERROR }];
-    return [styles.choiceText, { color: 'rgba(28,42,68,0.4)' }];
+    if (choice === correct)  return [styles.choiceText, { color: DEEP_NAVY }];
+    if (choice === selected) return [styles.choiceText, { color: DEEP_NAVY }];
+    return [styles.choiceText, { color: DEEP_NAVY }];
   };
 
-  const isToneChoice = type === 'visual_tone' || type === 'listen_tone';
+  const isToneChoice = type === 'visual_tone' || type === 'listen_tone' || type === 'sandhi_choice';
   const getToneMarkColor = (choice) => {
     if (!answered) return TONE_COLORS[choice];
-    if (choice === correct)  return SUCCESS;
-    if (choice === selected) return ERROR;
-    return 'rgba(28,42,68,0.4)';
+    if (choice === correct)  return DEEP_NAVY;
+    if (choice === selected) return DEEP_NAVY;
+    return TONE_COLORS[choice];
   };
 
   return (
@@ -100,15 +123,23 @@ export default function PinyinLessonExercise({ exercise, onCorrect, onWrong, tal
         // Listen exercises: show play button, hide syllable until answered
         <TouchableOpacity
           style={styles.listenCard}
-          onPress={() => speakPinyin(getPlayTarget())}
+          onPress={play}
           activeOpacity={0.75}
         >
           <Text style={styles.listenIcon}>🔊</Text>
           <Text style={styles.listenTap}>Tap to play again</Text>
-          {revealed && syllable && (
+          {asksInWord && (
+            <Text style={styles.focusWord}>
+              {[...word].map((c, i) => (
+                <Text key={i} style={i === focus ? styles.focusChar : null}>{c}</Text>
+              ))}
+            </Text>
+          )}
+          {answered && type === 'sandhi_choice' && hint && <Text style={styles.hintText}>💡 {hint}</Text>}
+          {revealed && revealText && (
             <View style={styles.revealedBox}>
-              <Text style={styles.revealedLabel}>Syllable</Text>
-              <Text style={styles.revealedSyllable}>{syllable}</Text>
+              <Text style={styles.revealedLabel}>{revealLabel}</Text>
+              <Text style={styles.revealedSyllable}>{revealText}</Text>
             </View>
           )}
         </TouchableOpacity>
@@ -168,11 +199,11 @@ export default function PinyinLessonExercise({ exercise, onCorrect, onWrong, tal
             activeOpacity={0.75}
           >
             {isToneChoice && TONE_MARK[choice] ? (
-              <Text style={[styles.toneMark, { color: getToneMarkColor(choice) }]}>
+              <Text style={[styles.toneMark, tallChoices && styles.toneMarkLarge, { color: getToneMarkColor(choice) }]}>
                 {TONE_MARK[choice]}
               </Text>
             ) : (
-              <Text style={getChoiceTextStyle(choice)}>{choice}</Text>
+              <Text style={[getChoiceTextStyle(choice), tallChoices && styles.choiceTextLarge]}>{choice}</Text>
             )}
           </TouchableOpacity>
         ))}
@@ -208,6 +239,8 @@ const styles = StyleSheet.create({
   listenIcon: { fontSize: 36 },
   listenTap:  { fontSize: 13, color: SLATE_TEAL },
   revealedBox:     { marginTop: 6, alignItems: 'center', gap: 4 },
+  focusWord:       { fontSize: 30, fontWeight: '800', color: 'rgba(28,42,68,0.45)', letterSpacing: 4, marginTop: 6 },
+  focusChar:       { color: WARM_BROWN },
   revealedLabel:   { fontSize: 11, color: SLATE_TEAL, textTransform: 'uppercase', letterSpacing: 1 },
   revealedSyllable:{ fontSize: 28, fontWeight: '900', color: SLATE_TEAL, letterSpacing: 2 },
 
@@ -230,19 +263,24 @@ const styles = StyleSheet.create({
   // Choices
   choices:      { gap: 8 },
   choice:       { backgroundColor: CARD_WHITE, borderRadius: 14, paddingVertical: 11, paddingHorizontal: 16, borderWidth: 2, borderColor: 'rgba(155,104,70,0.22)', alignItems: 'center' },
-  choiceCorrect:{ backgroundColor: '#e8f5e9', borderRadius: 14, paddingVertical: 11, paddingHorizontal: 16, borderWidth: 2, borderColor: SUCCESS, alignItems: 'center' },
-  choiceWrong:  { backgroundColor: '#fde8e8', borderRadius: 14, paddingVertical: 11, paddingHorizontal: 16, borderWidth: 2, borderColor: ERROR, alignItems: 'center' },
-  choiceDimmed: { backgroundColor: '#F5F2EE', borderRadius: 14, paddingVertical: 11, paddingHorizontal: 16, borderWidth: 2, borderColor: 'rgba(155,104,70,0.10)', alignItems: 'center' },
+  choiceCorrect:{ backgroundColor: 'rgba(45,122,74,0.4)', borderRadius: 14, paddingVertical: 11, paddingHorizontal: 16, borderWidth: 2, borderColor: SUCCESS, alignItems: 'center' },
+  choiceWrong:  { backgroundColor: 'rgba(196,80,58,0.4)', borderRadius: 14, paddingVertical: 11, paddingHorizontal: 16, borderWidth: 2, borderColor: ERROR, alignItems: 'center' },
+  choiceDimmed: { backgroundColor: CARD_WHITE, borderRadius: 14, paddingVertical: 11, paddingHorizontal: 16, borderWidth: 2, borderColor: 'rgba(155,104,70,0.22)', alignItems: 'center' },
   choiceText:   { fontSize: 19, fontWeight: '700', color: DEEP_NAVY, textAlign: 'center' },
   toneMark:     { fontSize: 30, fontWeight: '900', textAlign: 'center' },
+  // Listen & Identify: two sizes up, with a fixed line height so each box is
+  // 2 + 12 + 26 + 12 + 2 = 54pt tall (tone marks 2 + 8 + 38 + 8 + 2 = 58pt)
+  choiceTextLarge: { fontSize: 21, lineHeight: 26 },
+  toneMarkLarge:   { fontSize: 32, lineHeight: 38 },
 
 
   // Show Pinyin
   showPinyinRow:      { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 16 },
-  showPinyinBtn:      { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20, borderWidth: 1.5, borderColor: 'rgba(155,104,70,0.25)' },
-  showPinyinBtnActive:{ borderColor: SLATE_TEAL, backgroundColor: '#eaf2f3' },
-  showPinyinText:     { fontSize: 13, fontWeight: '600', color: SLATE_TEAL },
-  showPinyinTextActive:{ color: SLATE_TEAL },
+  // Sits straight on the painting, so yellow with a dark edge to stay readable
+  showPinyinBtn:      { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20, borderWidth: 1.5, borderColor: '#FFD54F' },
+  showPinyinBtnActive:{ borderColor: '#FFD54F', backgroundColor: 'rgba(28,42,68,0.35)' },
+  showPinyinText:     { fontSize: 13, fontWeight: '800', color: '#FFD54F', textShadowColor: 'rgba(0,0,0,0.55)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 3 },
+  showPinyinTextActive:{ color: '#FFD54F' },
   pinyinPill:         { backgroundColor: '#eaf2f3', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 6, borderWidth: 1, borderColor: 'rgba(55,73,80,0.30)' },
   pinyinPillText:     { fontSize: 18, fontWeight: '800', color: SLATE_TEAL, letterSpacing: 1 },
   nextBtn: {

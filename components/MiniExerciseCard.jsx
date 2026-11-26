@@ -29,9 +29,9 @@ export default function MiniExerciseCard({
           let btnStyle = styles.opt;
           let txtStyle = styles.optText;
           if (answered) {
-            if (opt === correct)       { btnStyle = styles.optCorrect; txtStyle = [styles.optText, { color: SUCCESS }]; }
-            else if (opt === selected) { btnStyle = styles.optWrong;   txtStyle = [styles.optText, { color: ERROR }]; }
-            else                       { btnStyle = styles.optDimmed;  txtStyle = [styles.optText, { color: 'rgba(28,42,68,0.35)' }]; }
+            if (opt === correct)       { btnStyle = styles.optCorrect; txtStyle = [styles.optText, { color: DEEP_NAVY }]; }
+            else if (opt === selected) { btnStyle = styles.optWrong;   txtStyle = [styles.optText, { color: DEEP_NAVY }]; }
+            else                       { btnStyle = styles.optDimmed;  txtStyle = [styles.optText, { color: DEEP_NAVY }]; }
           }
           return (
             <TouchableOpacity
@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(55,73,80,0.18)',
   },
   optCorrect: {
-    backgroundColor: '#e8f5e9',
+    backgroundColor: 'rgba(45,122,74,0.4)',
     borderRadius: 9,
     paddingHorizontal: 14,
     paddingVertical: 9,
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     borderColor: SUCCESS,
   },
   optWrong: {
-    backgroundColor: '#fde8e8',
+    backgroundColor: 'rgba(196,80,58,0.4)',
     borderRadius: 9,
     paddingHorizontal: 14,
     paddingVertical: 9,
@@ -133,12 +133,12 @@ const styles = StyleSheet.create({
     borderColor: ERROR,
   },
   optDimmed: {
-    backgroundColor: '#F5F2EE',
+    backgroundColor: CARD_WHITE,
     borderRadius: 9,
     paddingHorizontal: 14,
     paddingVertical: 9,
     borderWidth: 1.5,
-    borderColor: 'rgba(55,73,80,0.08)',
+    borderColor: 'rgba(55,73,80,0.18)',
   },
   optText: {
     fontSize: 14,

@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import PinyinLessonExercise from '../components/exercises/PinyinLessonExercise';
 import PinyinRecordExercise from '../components/exercises/PinyinRecordExercise';
+import PinyinTypeExercise from '../components/exercises/PinyinTypeExercise';
 import { buildLessonQuiz } from '../utils/pinyinLessonGenerator';
 import ScreenBackground from '../components/ScreenBackground';
 import AvatarCharacter from '../components/AvatarCharacter';
@@ -159,6 +160,13 @@ export default function PinyinLessonQuizScreen({ lessonData, onPass, onFail, onB
           {question && (
             question.type === 'listen_record' || question.type === 'speak_record' ? (
               <PinyinRecordExercise
+                key={current}
+                exercise={question}
+                onCorrect={() => advance(true)}
+                onWrong={() => advance(false)}
+              />
+            ) : question.type === 'listen_type' ? (
+              <PinyinTypeExercise
                 key={current}
                 exercise={question}
                 onCorrect={() => advance(true)}

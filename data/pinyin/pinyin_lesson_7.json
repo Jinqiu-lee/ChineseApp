@@ -44,10 +44,103 @@
   },
   "learn_content": {
     "rules": [
-      "zhi/chi/shi/ri — the 'i' here is a special tongue-position vowel, not the normal 'i'",
-      "zi/ci/si — similar buzz vowel, tongue stays flat",
-      "yi = y + i (standalone i), wu = w + u (standalone u), yu = y + ü",
-      "ye = i + e, yue = ü + e, yuan = ü + an, yin = i + n, yun = ü + n, ying = i + ng"
+      {
+        "text": "zhi/chi/shi/ri — the 'i' here is a special tongue-position vowel, not the normal 'i'",
+        "examples": [
+          {
+            "pinyin": "chī",
+            "chinese": "吃",
+            "meaning": "eat",
+            "emoji": "🍜",
+            "audio_key": "chi1"
+          },
+          {
+            "pinyin": "shī",
+            "chinese": "诗",
+            "meaning": "poem",
+            "emoji": "📜",
+            "audio_key": "shi1"
+          },
+          {
+            "pinyin": "rì",
+            "chinese": "日",
+            "meaning": "sun / day",
+            "emoji": "☀️",
+            "audio_key": "ri4"
+          }
+        ]
+      },
+      {
+        "text": "zi/ci/si — similar buzz vowel, tongue stays flat",
+        "examples": [
+          {
+            "pinyin": "zì",
+            "chinese": "字",
+            "meaning": "character",
+            "emoji": "✍️",
+            "audio_key": "zi4"
+          },
+          {
+            "pinyin": "sì",
+            "chinese": "四",
+            "meaning": "four",
+            "emoji": "4️⃣",
+            "audio_key": "si4"
+          }
+        ]
+      },
+      {
+        "text": "yi = y + i (standalone i), wu = w + u (standalone u), yu = y + ü",
+        "examples": [
+          {
+            "pinyin": "yī",
+            "chinese": "一",
+            "meaning": "one",
+            "emoji": "1️⃣",
+            "audio_key": "yi1"
+          },
+          {
+            "pinyin": "wū",
+            "chinese": "屋",
+            "meaning": "house",
+            "emoji": "🏠",
+            "audio_key": "wu1"
+          },
+          {
+            "pinyin": "yú",
+            "chinese": "鱼",
+            "meaning": "fish",
+            "emoji": "🐟",
+            "audio_key": "yu2"
+          }
+        ]
+      },
+      {
+        "text": "ye = i + e, yue = ü + e, yuan = ü + an, yin = i + n, yun = ü + n, ying = i + ng",
+        "examples": [
+          {
+            "pinyin": "yè",
+            "chinese": "夜",
+            "meaning": "night",
+            "emoji": "🌙",
+            "audio_key": "ye4"
+          },
+          {
+            "pinyin": "yuè",
+            "chinese": "月",
+            "meaning": "moon / month",
+            "emoji": "🌕",
+            "audio_key": "yue4"
+          },
+          {
+            "pinyin": "yún",
+            "chinese": "云",
+            "meaning": "cloud",
+            "emoji": "☁️",
+            "audio_key": "yun2"
+          }
+        ]
+      }
     ],
     "spelling_rules": [
       {
@@ -132,6 +225,18 @@
             "emoji": "3️⃣"
           }
         ]
+      }
+    ],
+    "type_exercises": [
+      {
+        "chinese": "字",
+        "syllable": "zì",
+        "audio_key": "zi4"
+      },
+      {
+        "chinese": "鱼",
+        "syllable": "yú",
+        "audio_key": "yu2"
       }
     ]
   },
@@ -333,7 +438,7 @@
     {
       "syllable": "zhī",
       "audio_key": "zhi1",
-      "meaning": "know/branch",
+      "meaning": "know",
       "chinese": "知"
     },
     {
@@ -345,7 +450,7 @@
     {
       "syllable": "shī",
       "audio_key": "shi1",
-      "meaning": "poem/teacher",
+      "meaning": "poem",
       "chinese": "诗"
     },
     {
@@ -393,7 +498,7 @@
     {
       "syllable": "yīng",
       "audio_key": "ying1",
-      "meaning": "should/hero",
+      "meaning": "should",
       "chinese": "应"
     },
     {
@@ -528,7 +633,7 @@
     {
       "type": "listen_syllable",
       "syllable": "zhī",
-      "audio_key": "ma1",
+      "audio_key": "zhi1",
       "correct": "zhi",
       "choices": [
         "zhi",
@@ -564,7 +669,7 @@
     {
       "type": "listen_syllable",
       "syllable": "yú",
-      "audio_key": "ma2",
+      "audio_key": "yu2",
       "correct": "yu",
       "choices": [
         "yi",
@@ -598,7 +703,7 @@
     {
       "type": "listen_syllable",
       "syllable": "cì",
-      "audio_key": "ma4",
+      "audio_key": "ci4",
       "correct": "ci",
       "choices": [
         "zi",

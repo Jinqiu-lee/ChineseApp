@@ -4,6 +4,7 @@ import { GOOGLE_API_KEY } from '../config/googleApiKey';
 import AVATAR_VOICES from '../config/avatarVoices';
 import { PINYIN_AUDIO } from './pinyinAudio';
 import { REPLACE_AUDIO, REPLACE_AUDIO_BY_PINYIN } from './replaceAudio';
+import { getFavouriteAvatar } from './favouriteAvatar';
 
 const ELEVENLABS_API_KEY = process.env.EXPO_PUBLIC_ELEVENLABS_API_KEY || '';
 
@@ -383,6 +384,9 @@ const PY_STRIP = {
 
 // Convert diacritic pinyin syllable to numbered format: "mā" → "ma1", "zhōng" → "zhong1"
 function pinyinToNumbered(syllable) {
+  // Already numbered (xiang3, yin2): leave it, or it becomes 'xiang30', which
+  // Google cannot read and says as a plain 'a'.
+  if (/^[a-zü]+[0-5]$/.test(syllable.toLowerCase().trim())) return syllable.toLowerCase().trim();
   let tone = 0; // neutral tone = 0
   let base = '';
   for (const ch of syllable.toLowerCase().trim()) {
@@ -464,6 +468,16 @@ async function playLocalAudio(assetModule, text = null) {
   });
 }
 
+// The Google voice for speakPinyin / speakChinese. Once the user has picked a
+// favourite guide, generated speech uses that guide's voice, as the Journey
+// does; otherwise the plain male/female voice. Recordings are never affected.
+// `fixedVoice` keeps the plain voice (dialogue speakers have their own).
+async function pickVoice(gender, fixedVoice) {
+  const guide = fixedVoice ? null : await getFavouriteAvatar();
+  if (guide && AVATAR_VOICE_CONFIG[guide]) return { vc: AVATAR_VOICE_CONFIG[guide], voiceKey: guide };
+  return { vc: VOICE_CONFIG[gender] || VOICE_CONFIG.female, voiceKey: gender };
+}
+
 // Speak a pinyin syllable. Uses your recorded MP3 if available, falls back to TTS.
 // Examples: speakPinyin("mā"), speakPinyin("b"), speakPinyin("ao")
 export async function speakPinyin(syllable, gender = 'female') {
@@ -495,8 +509,8 @@ export async function speakPinyin(syllable, gender = 'female') {
     numbered = pinyinToNumbered(lower);
   }
 
-  const vc = VOICE_CONFIG[gender] || VOICE_CONFIG.female;
-  const cacheKey = `py:${gender}:${numbered}`;
+  const { vc, voiceKey } = await pickVoice(gender);
+  const cacheKey = `py:${voiceKey}:${numbered}`;
 
   try {
     let base64Audio = audioCache.get(cacheKey);
@@ -509,7 +523,11 @@ export async function speakPinyin(syllable, gender = 'female') {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             input: { ssml },
-            voice: { languageCode: 'zh-CN', ssmlGender: vc.ssmlGender },
+            voice: {
+              languageCode: 'zh-CN',
+              ssmlGender: vc.ssmlGender,
+              ...(vc.voiceName ? { name: vc.voiceName } : {}),
+            },
             audioConfig: { audioEncoding: 'MP3', speakingRate: 0.8, pitch: vc.pitch },
           }),
         },
@@ -712,7 +730,7 @@ export async function speakAsAvatar(text, avatarId = 'eileen', pinyinHint = null
 // pinyinHint — optional diacritic pinyin string from the vocabulary entry
 // (e.g. 'hái', 'huán'). Used to disambiguate polyphonic single-character
 // vocabulary words via REPLACE_AUDIO_BY_PINYIN before falling back to TTS.
-export async function speakChinese(text, gender = 'female', pinyinHint = null) {
+export async function speakChinese(text, gender = 'female', pinyinHint = null, { fixedVoice = false } = {}) {
   // ── 0a. Pinyin-keyed replacement (polyphonic vocab disambiguation) ────────
   if (pinyinHint) {
     // Build lookup key: join numbered form of each syllable with '_'
@@ -742,8 +760,8 @@ export async function speakChinese(text, gender = 'female', pinyinHint = null) {
     return;
   }
 
-  const vc = VOICE_CONFIG[gender] || VOICE_CONFIG.female;
-  const cacheKey = `${gender}:${text}:${pinyinHint || ''}`;
+  const { vc, voiceKey } = await pickVoice(gender, fixedVoice);
+  const cacheKey = `${voiceKey}:${text}:${pinyinHint || ''}`;
 
   try {
     let base64Audio = audioCache.get(cacheKey);

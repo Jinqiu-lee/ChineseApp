@@ -125,9 +125,9 @@ const styles = StyleSheet.create({
   replayHint: { fontSize: 13, color: VG.onCardMuted },
   choices: { gap: 12 },
   choice:       { backgroundColor: VG.cardDark, borderRadius: 14, padding: 18, borderWidth: 1.5, borderColor: VG.border },
-  choiceCorrect:{ backgroundColor: '#e8f5e9', borderRadius: 14, padding: 18, borderWidth: 2, borderColor: VG.success },
-  choiceWrong:  { backgroundColor: '#fde8e8', borderRadius: 14, padding: 18, borderWidth: 2, borderColor: VG.error },
-  choiceDimmed: { backgroundColor: '#F5F2EE', borderRadius: 14, padding: 18, borderWidth: 1.5, borderColor: 'rgba(155,104,70,0.10)' },
+  choiceCorrect:{ backgroundColor: 'rgba(45,122,74,0.4)', borderRadius: 14, padding: 18, borderWidth: 2, borderColor: VG.success },
+  choiceWrong:  { backgroundColor: 'rgba(196,80,58,0.4)', borderRadius: 14, padding: 18, borderWidth: 2, borderColor: VG.error },
+  choiceDimmed: { backgroundColor: CARD_WHITE, borderRadius: 14, padding: 18, borderWidth: 1.5, borderColor: 'rgba(155,104,70,0.22)' },
   choiceText: { fontSize: 16, fontWeight: '600', color: VG.cream, textAlign: 'center' },
   continueBtn: {
     marginTop: 16, backgroundColor: DEEP_NAVY, borderRadius: 14,

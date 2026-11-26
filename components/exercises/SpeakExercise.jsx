@@ -5,7 +5,7 @@ import {
 import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE, SUCCESS, ERROR } from '../../constants/colors';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { speakAsAvatar } from '../../utils/tts';
-import { startRecording, stopAndTranscribe, calculateAccuracy, watchSilence } from '../../utils/speechRecognition';
+import { startRecording, stopAndTranscribe, calculateAccuracy, watchSilence, SPEECH_PASS } from '../../utils/speechRecognition';
 import AvatarCharacter from '../AvatarCharacter';
 
 const MAX_ATTEMPTS = 3;
@@ -14,7 +14,7 @@ function getFeedback(accuracy) {
   if (accuracy === 100) return { msg: 'Perfect! 完美！', icon: '⭐', color: WARM_ORANGE, pass: true };
   if (accuracy >= 90)  return { msg: 'Excellent! 🎉',   icon: '🏆', color: SUCCESS,     pass: true };
   if (accuracy >= 80)  return { msg: 'Bravo! 🌟',        icon: '🌟', color: SLATE_TEAL,  pass: true };
-  if (accuracy >= 50)  return { msg: 'Good! Keep practicing 👍', icon: '👍', color: WARM_BROWN, pass: true };
+  if (accuracy >= SPEECH_PASS) return { msg: 'Good! Keep practicing 👍', icon: '👍', color: WARM_BROWN, pass: true };
   return { msg: "Hmm, couldn't quite catch that 🤔", icon: '🎤', color: ERROR, pass: false };
 }
 
@@ -302,7 +302,7 @@ export default function SpeakExercise({ exercise, onCorrect, onWrong, avatarId: 
   // ── RESULT ────────────────────────────────────────────────────────────
   if (phase === 'result') {
     const feedback = getFeedback(accuracy);
-    const resultExpression = accuracy >= 60 ? 'happy' : (attempts >= MAX_ATTEMPTS ? 'encourage' : 'sad');
+    const resultExpression = accuracy >= SPEECH_PASS ? 'happy' : (attempts >= MAX_ATTEMPTS ? 'encourage' : 'sad');
     return (
       <View style={styles.container}>
         <AvatarCharacter avatarId={avatarId} expression={resultExpression} size={120} />
