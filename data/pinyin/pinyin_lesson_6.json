@@ -71,8 +71,9 @@
             "pinyin": "jiā",
             "note": "j + ia",
             "audio_key": "jia1",
-            "word": "家🧑‍🧑‍🧒‍🧒",
-            "meaning": "home / family"
+            "word": "家",
+            "meaning": "home / family",
+            "emoji": "🧑‍🧑‍🧒‍🧒"
           }
         ]
       },
@@ -84,8 +85,9 @@
             "pinyin": "qián",
             "note": "q + ian",
             "audio_key": "qian2",
-            "word": "钱💰",
-            "meaning": "money"
+            "word": "钱",
+            "meaning": "money",
+            "emoji": "💰"
           },
           {
             "pinyin": "xiān",
@@ -93,7 +95,8 @@
             "audio_key": "xian1",
             "word": "先生",
             "word_pinyin": "xiānsheng",
-            "meaning": "Mr. / sir"
+            "meaning": "Mr. / sir",
+            "emoji": "🤵"
           }
         ]
       },
@@ -107,7 +110,8 @@
             "audio_key": "liang2",
             "word": "凉快",
             "word_pinyin": "liángkuai",
-            "meaning": "cool / refreshing"
+            "meaning": "cool / refreshing",
+            "emoji": "🌬️"
           }
         ]
       },
@@ -119,9 +123,10 @@
             "pinyin": "guā",
             "note": "g + ua",
             "audio_key": "gua1",
-            "word": "西瓜🍉",
+            "word": "西瓜",
             "word_pinyin": "xīguā",
-            "meaning": "watermelon"
+            "meaning": "watermelon",
+            "emoji": "🍉"
           }
         ]
       },
@@ -134,7 +139,8 @@
             "note": "sh + uo",
             "audio_key": "shuo1",
             "word": "说",
-            "meaning": "speak / say"
+            "meaning": "speak / say",
+            "emoji": "🗣️"
           },
           {
             "pinyin": "zuò",
@@ -155,7 +161,8 @@
             "audio_key": "guan1",
             "word": "关心",
             "word_pinyin": "guānxīn",
-            "meaning": "care about"
+            "meaning": "care about",
+            "emoji": "🤗"
           }
         ]
       }
@@ -403,8 +410,59 @@
       "audio_key": "xuexi2",
       "meaning": "study",
       "chinese": "学习"
+    },
+    {
+      "syllable": "qián",
+      "audio_key": "qian2",
+      "meaning": "money",
+      "chinese": "钱"
+    },
+    {
+      "syllable": "xiānsheng",
+      "meaning": "Mr. / sir",
+      "chinese": "先生"
+    },
+    {
+      "syllable": "liángkuai",
+      "meaning": "cool / refreshing",
+      "chinese": "凉快"
+    },
+    {
+      "syllable": "xīguā",
+      "meaning": "watermelon",
+      "chinese": "西瓜"
+    },
+    {
+      "syllable": "shuō",
+      "audio_key": "shuo1",
+      "meaning": "speak / say",
+      "chinese": "说"
+    },
+    {
+      "syllable": "zuò",
+      "audio_key": "zuo4",
+      "meaning": "do / make",
+      "chinese": "做"
+    },
+    {
+      "syllable": "guānxīn",
+      "meaning": "care about",
+      "chinese": "关心"
+    },
+    {
+      "syllable": "liǎng",
+      "audio_key": "liang2",
+      "meaning": "two (of something)",
+      "chinese": "两"
+    },
+    {
+      "syllable": "xiǎng",
+      "audio_key": "xiang3",
+      "meaning": "want/think",
+      "chinese": "想"
     }
   ],
+  "stage2_all_words": true,
   "stage3_pool": [
     {
       "type": "visual_final",

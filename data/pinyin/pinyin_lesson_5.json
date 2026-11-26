@@ -66,22 +66,25 @@
             "note": "y + i = yi (one)",
             "audio_key": "yi1",
             "word": "一",
-            "meaning": "one"
+            "meaning": "one",
+            "emoji": "1️⃣"
           },
           {
             "pinyin": "yú",
             "note": "y + ü = yu",
             "audio_key": "yu2",
-            "word": "鱼🐟",
-            "meaning": "fish"
+            "word": "鱼",
+            "meaning": "fish",
+            "emoji": "🐟"
           },
           {
             "pinyin": "wū",
             "note": "w + u = wu (five)",
             "audio_key": "wu1",
-            "word": "屋子🏡",
+            "word": "屋子",
             "word_pinyin": "wūzi",
-            "meaning": "room"
+            "meaning": "room",
+            "emoji": "🏡"
           }
         ]
       },
@@ -93,15 +96,17 @@
             "pinyin": "yáng",
             "note": "y (standalone)",
             "audio_key": "yang2",
-            "word": "羊🐑",
-            "meaning": "sheep / goat"
+            "word": "羊",
+            "meaning": "sheep / goat",
+            "emoji": "🐑"
           },
           {
             "pinyin": "wáng",
             "note": "w (standalone)",
             "audio_key": "wang2",
-            "word": "王🫅",
-            "meaning": "king / surname Wang"
+            "word": "王",
+            "meaning": "king / surname Wang",
+            "emoji": "🫅"
           },
           {
             "pinyin": "zhāng",
@@ -114,9 +119,10 @@
             "pinyin": "shāng",
             "note": "sh + ang",
             "audio_key": "shang1",
-            "word": "商店🏪",
+            "word": "商店",
             "word_pinyin": "shāngdiàn",
-            "meaning": "shop / store"
+            "meaning": "shop / store",
+            "emoji": "🏪"
           }
         ]
       },
@@ -148,7 +154,8 @@
             "audio_key": "ming2",
             "word": "名字",
             "word_pinyin": "míngzi",
-            "meaning": "name"
+            "meaning": "name",
+            "emoji": "🏷️"
           },
           {
             "pinyin": "yīng",
@@ -156,7 +163,8 @@
             "audio_key": "ying1",
             "word": "英语",
             "word_pinyin": "Yīngyǔ",
-            "meaning": "English language"
+            "meaning": "English language",
+            "emoji": "🔤"
           }
         ]
       },
@@ -168,25 +176,28 @@
             "pinyin": "dōng",
             "note": "d + ong",
             "audio_key": "dong1",
-            "word": "冬天🥶",
+            "word": "冬天",
             "word_pinyin": "dōngtiān",
-            "meaning": "winter"
+            "meaning": "winter",
+            "emoji": "🥶"
           },
           {
             "pinyin": "zhōng",
             "note": "zh + ong",
             "audio_key": "zhong1",
-            "word": "中国🇨🇳",
+            "word": "中国",
             "word_pinyin": "Zhōngguó",
-            "meaning": "China"
+            "meaning": "China",
+            "emoji": "🇨🇳"
           },
           {
             "pinyin": "chóng",
             "note": "ch + ong",
             "audio_key": "chong2",
-            "word": "虫子🐞",
+            "word": "虫子",
             "word_pinyin": "chóngzi",
-            "meaning": "insect / worm"
+            "meaning": "insect / worm",
+            "emoji": "🐞"
           },
           {
             "pinyin": "cóng",
@@ -441,8 +452,80 @@
       "audio_key": "ming2",
       "meaning": "name/bright",
       "chinese": "名"
+    },
+    {
+      "syllable": "yī",
+      "audio_key": "yi1",
+      "meaning": "one",
+      "chinese": "一"
+    },
+    {
+      "syllable": "yú",
+      "audio_key": "yu2",
+      "meaning": "fish",
+      "chinese": "鱼"
+    },
+    {
+      "syllable": "wūzi",
+      "meaning": "room",
+      "chinese": "屋子"
+    },
+    {
+      "syllable": "zhāng",
+      "audio_key": "zhang1",
+      "meaning": "surname / sheet (measure word)",
+      "chinese": "张"
+    },
+    {
+      "syllable": "shāngdiàn",
+      "meaning": "shop / store",
+      "chinese": "商店"
+    },
+    {
+      "syllable": "néng",
+      "audio_key": "neng2",
+      "meaning": "can / be able",
+      "chinese": "能"
+    },
+    {
+      "syllable": "míngzi",
+      "meaning": "name",
+      "chinese": "名字"
+    },
+    {
+      "syllable": "Yīngyǔ",
+      "meaning": "English language",
+      "chinese": "英语"
+    },
+    {
+      "syllable": "dōngtiān",
+      "meaning": "winter",
+      "chinese": "冬天"
+    },
+    {
+      "syllable": "Zhōngguó",
+      "meaning": "China",
+      "chinese": "中国"
+    },
+    {
+      "syllable": "chóngzi",
+      "meaning": "insect / worm",
+      "chinese": "虫子"
+    },
+    {
+      "syllable": "cóng",
+      "audio_key": "cong2",
+      "meaning": "from / since",
+      "chinese": "从"
+    },
+    {
+      "syllable": "shàng",
+      "audio_key": "shang4",
+      "meaning": "above/up",
+      "chinese": "上"
     }
   ],
+  "stage2_all_words": true,
   "stage3_pool": [
     {
       "type": "visual_final",

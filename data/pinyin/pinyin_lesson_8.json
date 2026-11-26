@@ -80,14 +80,16 @@
             "note": "yī + tone 4 → yí (one, a measure word)",
             "audio_key": "yi2_ge4",
             "word": "一个",
-            "meaning": "one (+ measure word)"
+            "meaning": "one (+ measure word)",
+            "emoji": "1️⃣"
           },
           {
             "pinyin": "yì tiān",
             "note": "yī + tone 1 → yì (one day)",
             "audio_key": "yi4_tian1",
             "word": "一天",
-            "meaning": "one day"
+            "meaning": "one day",
+            "emoji": "📅"
           },
           {
             "pinyin": "yì qiān",
@@ -101,14 +103,16 @@
             "note": "yī + tone 3 → yì (together)",
             "audio_key": "yi4_qi3",
             "word": "一起",
-            "meaning": "together"
+            "meaning": "together",
+            "emoji": "🤝"
           },
           {
             "pinyin": "dì yī",
             "note": "yī at phrase-end stays yī (first)",
             "audio_key": "di4_yi1",
             "word": "第一",
-            "meaning": "first / number one"
+            "meaning": "first / number one",
+            "emoji": "🥇"
           },
           {
             "pinyin": "shí yī",
@@ -128,21 +132,24 @@
             "note": "bù + tone 3 → stays bù (not good)",
             "audio_key": "bu4_hao3",
             "word": "不好",
-            "meaning": "not good"
+            "meaning": "not good",
+            "emoji": "👎"
           },
           {
             "pinyin": "bù néng",
             "note": "bù + tone 2 → stays bù (cannot)",
             "audio_key": "bu4_neng2",
             "word": "不能",
-            "meaning": "cannot"
+            "meaning": "cannot",
+            "emoji": "🚫"
           },
           {
             "pinyin": "bú duì",
             "note": "bù + tone 4 → spoken: bú duì (incorrect)",
             "audio_key": "bu2_dui4",
             "word": "不对",
-            "meaning": "incorrect"
+            "meaning": "incorrect",
+            "emoji": "❌"
           },
           {
             "pinyin": "bú shì",
@@ -156,7 +163,8 @@
             "note": "bù + tone 4 → spoken: bú cuò (not bad)",
             "audio_key": "bu2_cuo4",
             "word": "不错",
-            "meaning": "not bad"
+            "meaning": "not bad",
+            "emoji": "👍"
           }
         ]
       },
@@ -169,28 +177,32 @@
             "note": "one (before tone 4)",
             "audio_key": "yi2_ge4",
             "word": "一个",
-            "meaning": "one (+ measure word)"
+            "meaning": "one (+ measure word)",
+            "emoji": "1️⃣"
           },
           {
             "pinyin": "yì tiān",
             "note": "one day (before tone 1)",
             "audio_key": "yi4_tian1",
             "word": "一天",
-            "meaning": "one day"
+            "meaning": "one day",
+            "emoji": "📅"
           },
           {
             "pinyin": "bú duì",
             "note": "incorrect (before tone 4)",
             "audio_key": "bu2_dui4",
             "word": "不对",
-            "meaning": "incorrect"
+            "meaning": "incorrect",
+            "emoji": "❌"
           },
           {
             "pinyin": "bù hǎo",
             "note": "not good (before tone 3)",
             "audio_key": "bu4_hao3",
             "word": "不好",
-            "meaning": "not good"
+            "meaning": "not good",
+            "emoji": "👎"
           }
         ]
       }
@@ -438,8 +450,39 @@
       "audio_key": "bu2_cuo4",
       "meaning": "not bad (+ T4)",
       "chinese": "不错"
+    },
+    {
+      "syllable": "yì qiān",
+      "audio_key": "yi4_qian1",
+      "meaning": "one thousand",
+      "chinese": "一千"
+    },
+    {
+      "syllable": "bù néng",
+      "audio_key": "bu4_neng2",
+      "meaning": "cannot",
+      "chinese": "不能"
+    },
+    {
+      "syllable": "yí wèi",
+      "audio_key": "yi2_wei4",
+      "meaning": "one (person, polite)",
+      "chinese": "一位"
+    },
+    {
+      "syllable": "yí cì",
+      "audio_key": "yi2_ci4",
+      "meaning": "one time",
+      "chinese": "一次"
+    },
+    {
+      "syllable": "bù xíng",
+      "audio_key": "bu4_xing2",
+      "meaning": "not OK/won't work",
+      "chinese": "不行"
     }
   ],
+  "stage2_all_words": true,
   "stage3_pool": [
     {
       "type": "sandhi_choice",

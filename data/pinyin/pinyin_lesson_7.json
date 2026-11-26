@@ -60,14 +60,16 @@
             "audio_key": "zhi1",
             "word": "知道",
             "word_pinyin": "zhīdào",
-            "meaning": "know"
+            "meaning": "know",
+            "emoji": "💡"
           },
           {
             "pinyin": "chī",
             "note": "ch + (buzz-i)",
             "audio_key": "chi1",
             "word": "吃",
-            "meaning": "eat"
+            "meaning": "eat",
+            "emoji": "🍜"
           },
           {
             "pinyin": "shī",
@@ -75,7 +77,8 @@
             "audio_key": "shi1",
             "word": "老师",
             "word_pinyin": "lǎoshī",
-            "meaning": "teacher"
+            "meaning": "teacher",
+            "emoji": "🧑‍🏫"
           }
         ]
       },
@@ -89,7 +92,8 @@
             "audio_key": "si1",
             "word": "思考",
             "word_pinyin": "sīkǎo",
-            "meaning": "think / ponder"
+            "meaning": "think / ponder",
+            "emoji": "🤔"
           }
         ]
       },
@@ -103,7 +107,8 @@
             "audio_key": "zhong1",
             "word": "中国",
             "word_pinyin": "Zhōngguó",
-            "meaning": "China"
+            "meaning": "China",
+            "emoji": "🇨🇳"
           }
         ]
       },
@@ -123,7 +128,8 @@
             "note": "s + an",
             "audio_key": "san1",
             "word": "三",
-            "meaning": "three"
+            "meaning": "three",
+            "emoji": "3️⃣"
           }
         ]
       }
@@ -389,8 +395,47 @@
       "audio_key": "ying1",
       "meaning": "should/hero",
       "chinese": "应"
+    },
+    {
+      "syllable": "zhīdào",
+      "meaning": "know",
+      "chinese": "知道"
+    },
+    {
+      "syllable": "lǎoshī",
+      "meaning": "teacher",
+      "chinese": "老师"
+    },
+    {
+      "syllable": "sīkǎo",
+      "meaning": "think / ponder",
+      "chinese": "思考"
+    },
+    {
+      "syllable": "Zhōngguó",
+      "meaning": "China",
+      "chinese": "中国"
+    },
+    {
+      "syllable": "cóng",
+      "audio_key": "cong2",
+      "meaning": "from / since",
+      "chinese": "从"
+    },
+    {
+      "syllable": "sān",
+      "audio_key": "san1",
+      "meaning": "three",
+      "chinese": "三"
+    },
+    {
+      "syllable": "yè",
+      "audio_key": "ye4",
+      "meaning": "night",
+      "chinese": "夜"
     }
   ],
+  "stage2_all_words": true,
   "stage3_pool": [
     {
       "type": "visual_tone",

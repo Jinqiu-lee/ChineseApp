@@ -61,16 +61,18 @@
             "pinyin": "ér",
             "note": "ear / child",
             "audio_key": "er2",
-            "word": "儿子👶🏻",
+            "word": "儿子",
             "word_pinyin": "érzi",
-            "meaning": "son"
+            "meaning": "son",
+            "emoji": "👶🏻"
           },
           {
             "pinyin": "èr",
             "note": "two",
             "audio_key": "er4",
-            "word": "二2️⃣",
-            "meaning": "two"
+            "word": "二",
+            "meaning": "two",
+            "emoji": "2️⃣"
           }
         ]
       },
@@ -90,21 +92,24 @@
             "note": "d + ie",
             "audio_key": "die1",
             "word": "爹",
-            "meaning": "dad (informal)"
+            "meaning": "dad (informal)",
+            "emoji": "👨"
           },
           {
             "pinyin": "tiē",
             "note": "t + ie",
             "audio_key": "tie1",
             "word": "贴",
-            "meaning": "paste / stick"
+            "meaning": "paste / stick",
+            "emoji": "📌"
           },
           {
             "pinyin": "niē",
             "note": "n + ie",
             "audio_key": "nie1",
             "word": "捏",
-            "meaning": "pinch / knead"
+            "meaning": "pinch / knead",
+            "emoji": "🤏"
           },
           {
             "pinyin": "jiē",
@@ -112,21 +117,23 @@
             "audio_key": "jie1",
             "word": "街道",
             "word_pinyin": "jiēdào",
-            "meaning": "street"
+            "meaning": "street",
+            "emoji": "🏘️"
           },
           {
             "pinyin": "qiē",
             "note": "q + ie",
             "audio_key": "qie1",
             "word": "切",
-            "meaning": "cut"
+            "meaning": "cut",
+            "emoji": "✂️"
           },
           {
             "pinyin": "xiē",
             "note": "x + ie",
             "audio_key": "xie1",
             "word": "一些",
-            "word_pinyin": "yīxiē",
+            "word_pinyin": "yìxiē",
             "meaning": "some / a few"
           }
         ]
@@ -141,7 +148,8 @@
             "audio_key": "lve4",
             "word": "策略",
             "word_pinyin": "cèlüè",
-            "meaning": "strategy"
+            "meaning": "strategy",
+            "emoji": "♟️"
           },
           {
             "pinyin": "juē",
@@ -149,7 +157,8 @@
             "audio_key": "jue1",
             "word": "噘嘴",
             "word_pinyin": "juēzuǐ",
-            "meaning": "pointing"
+            "meaning": "pout",
+            "emoji": "😗"
           },
           {
             "pinyin": "quē",
@@ -404,8 +413,88 @@
       "audio_key": "chuzuche1",
       "meaning": "taxi",
       "chinese": "出租车"
+    },
+    {
+      "syllable": "érzi",
+      "meaning": "son",
+      "chinese": "儿子"
+    },
+    {
+      "syllable": "èr",
+      "audio_key": "er4",
+      "meaning": "two",
+      "chinese": "二"
+    },
+    {
+      "syllable": "biē",
+      "audio_key": "bie1",
+      "meaning": "hold in (breath)",
+      "chinese": "憋"
+    },
+    {
+      "syllable": "diē",
+      "audio_key": "die1",
+      "meaning": "dad (informal)",
+      "chinese": "爹"
+    },
+    {
+      "syllable": "tiē",
+      "audio_key": "tie1",
+      "meaning": "paste / stick",
+      "chinese": "贴"
+    },
+    {
+      "syllable": "niē",
+      "audio_key": "nie1",
+      "meaning": "pinch / knead",
+      "chinese": "捏"
+    },
+    {
+      "syllable": "jiēdào",
+      "meaning": "street",
+      "chinese": "街道"
+    },
+    {
+      "syllable": "qiē",
+      "audio_key": "qie1",
+      "meaning": "cut",
+      "chinese": "切"
+    },
+    {
+      "syllable": "yìxiē",
+      "meaning": "some / a few",
+      "chinese": "一些"
+    },
+    {
+      "syllable": "cèlüè",
+      "meaning": "strategy",
+      "chinese": "策略"
+    },
+    {
+      "syllable": "juēzuǐ",
+      "meaning": "pout",
+      "chinese": "噘嘴"
+    },
+    {
+      "syllable": "quē",
+      "audio_key": "que1",
+      "meaning": "lack / missing",
+      "chinese": "缺"
+    },
+    {
+      "syllable": "rì",
+      "audio_key": "ri4",
+      "meaning": "sun/day",
+      "chinese": "日"
+    },
+    {
+      "syllable": "rén",
+      "audio_key": "ren2",
+      "meaning": "person",
+      "chinese": "人"
     }
   ],
+  "stage2_all_words": true,
   "stage3_pool": [
     {
       "type": "visual_initial",

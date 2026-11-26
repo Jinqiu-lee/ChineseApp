@@ -86,14 +86,16 @@
             "note": "a — (eight)",
             "audio_key": "ba1",
             "word": "八",
-            "meaning": "eight"
+            "meaning": "eight",
+            "emoji": "8️⃣"
           },
           {
             "pinyin": "nǚ",
             "note": "ü — (female)",
             "audio_key": "nv3",
             "word": "女",
-            "meaning": "woman / female"
+            "meaning": "woman / female",
+            "emoji": "👩"
           }
         ]
       },
@@ -106,7 +108,8 @@
             "note": "ou — (dog)",
             "audio_key": "gou3",
             "word": "狗",
-            "meaning": "dog"
+            "meaning": "dog",
+            "emoji": "🐕"
           },
           {
             "pinyin": "ér",
@@ -114,7 +117,8 @@
             "audio_key": "er2",
             "word": "儿子",
             "word_pinyin": "érzi",
-            "meaning": "son"
+            "meaning": "son",
+            "emoji": "👶🏻"
           }
         ]
       },
@@ -127,21 +131,24 @@
             "note": "en — (door)",
             "audio_key": "men2",
             "word": "门",
-            "meaning": "door"
+            "meaning": "door",
+            "emoji": "🚪"
           },
           {
             "pinyin": "xīn",
             "note": "in — (heart)",
             "audio_key": "xin1",
             "word": "心",
-            "meaning": "heart"
+            "meaning": "heart",
+            "emoji": "❤️"
           },
           {
             "pinyin": "jūn",
             "note": "ün — (army)",
             "audio_key": "jun1",
             "word": "军",
-            "meaning": "army"
+            "meaning": "army",
+            "emoji": "🪖"
           },
           {
             "pinyin": "néng",
@@ -156,14 +163,16 @@
             "audio_key": "ming2",
             "word": "名字",
             "word_pinyin": "míngzi",
-            "meaning": "name"
+            "meaning": "name",
+            "emoji": "🏷️"
           },
           {
             "pinyin": "dōng",
             "note": "ong — (east)",
             "audio_key": "dong1",
             "word": "东",
-            "meaning": "east"
+            "meaning": "east",
+            "emoji": "🌅"
           }
         ]
       },
@@ -176,14 +185,16 @@
             "note": "ia — (home)",
             "audio_key": "jia1",
             "word": "家",
-            "meaning": "home"
+            "meaning": "home",
+            "emoji": "🏠"
           },
           {
             "pinyin": "shuō",
             "note": "uo — (speak)",
             "audio_key": "shuo1",
             "word": "说",
-            "meaning": "speak"
+            "meaning": "speak",
+            "emoji": "🗣️"
           },
           {
             "pinyin": "guān",
@@ -204,14 +215,16 @@
             "audio_key": "zhi1",
             "word": "知道",
             "word_pinyin": "zhīdào",
-            "meaning": "know"
+            "meaning": "know",
+            "emoji": "💡"
           },
           {
             "pinyin": "chī",
             "note": "chi — (eat)",
             "audio_key": "chi1",
             "word": "吃",
-            "meaning": "eat"
+            "meaning": "eat",
+            "emoji": "🍜"
           },
           {
             "pinyin": "shī",
@@ -219,49 +232,56 @@
             "audio_key": "shi1",
             "word": "老师",
             "word_pinyin": "lǎoshī",
-            "meaning": "teacher"
+            "meaning": "teacher",
+            "emoji": "🧑‍🏫"
           },
           {
             "pinyin": "rì",
             "note": "ri — (sun/day)",
             "audio_key": "ri4",
             "word": "日",
-            "meaning": "day / sun"
+            "meaning": "day / sun",
+            "emoji": "☀️"
           },
           {
             "pinyin": "zì",
             "note": "zi — (character)",
             "audio_key": "zi4",
             "word": "字",
-            "meaning": "character"
+            "meaning": "character",
+            "emoji": "✍️"
           },
           {
             "pinyin": "sī",
             "note": "si — (think)",
             "audio_key": "si1",
             "word": "思",
-            "meaning": "think"
+            "meaning": "think",
+            "emoji": "🤔"
           },
           {
             "pinyin": "yī",
             "note": "yi — (one)",
             "audio_key": "yi1",
             "word": "一",
-            "meaning": "one"
+            "meaning": "one",
+            "emoji": "1️⃣"
           },
           {
             "pinyin": "wǔ",
             "note": "wu — (five)",
             "audio_key": "wu3",
             "word": "五",
-            "meaning": "five"
+            "meaning": "five",
+            "emoji": "5️⃣"
           },
           {
             "pinyin": "yú",
             "note": "yu — (fish)",
             "audio_key": "yu2",
             "word": "鱼",
-            "meaning": "fish"
+            "meaning": "fish",
+            "emoji": "🐟"
           }
         ]
       }
@@ -509,8 +529,149 @@
       "audio_key": "ba4_ba0",
       "meaning": "dad",
       "chinese": "爸爸"
+    },
+    {
+      "syllable": "bā",
+      "audio_key": "ba1",
+      "meaning": "eight",
+      "chinese": "八"
+    },
+    {
+      "syllable": "nǚ",
+      "audio_key": "nv3",
+      "meaning": "woman / female",
+      "chinese": "女"
+    },
+    {
+      "syllable": "gǒu",
+      "audio_key": "gou3",
+      "meaning": "dog",
+      "chinese": "狗"
+    },
+    {
+      "syllable": "érzi",
+      "meaning": "son",
+      "chinese": "儿子"
+    },
+    {
+      "syllable": "mén",
+      "audio_key": "men2",
+      "meaning": "door",
+      "chinese": "门"
+    },
+    {
+      "syllable": "xīn",
+      "audio_key": "xin1",
+      "meaning": "heart",
+      "chinese": "心"
+    },
+    {
+      "syllable": "jūn",
+      "audio_key": "jun1",
+      "meaning": "army",
+      "chinese": "军"
+    },
+    {
+      "syllable": "néng",
+      "audio_key": "neng2",
+      "meaning": "can / be able",
+      "chinese": "能"
+    },
+    {
+      "syllable": "míngzi",
+      "meaning": "name",
+      "chinese": "名字"
+    },
+    {
+      "syllable": "dōng",
+      "audio_key": "dong1",
+      "meaning": "east",
+      "chinese": "东"
+    },
+    {
+      "syllable": "jiā",
+      "audio_key": "jia1",
+      "meaning": "home",
+      "chinese": "家"
+    },
+    {
+      "syllable": "shuō",
+      "audio_key": "shuo1",
+      "meaning": "speak",
+      "chinese": "说"
+    },
+    {
+      "syllable": "guān",
+      "audio_key": "guan1",
+      "meaning": "close / concern",
+      "chinese": "关"
+    },
+    {
+      "syllable": "zhīdào",
+      "meaning": "know",
+      "chinese": "知道"
+    },
+    {
+      "syllable": "chī",
+      "audio_key": "chi1",
+      "meaning": "eat",
+      "chinese": "吃"
+    },
+    {
+      "syllable": "lǎoshī",
+      "meaning": "teacher",
+      "chinese": "老师"
+    },
+    {
+      "syllable": "rì",
+      "audio_key": "ri4",
+      "meaning": "day / sun",
+      "chinese": "日"
+    },
+    {
+      "syllable": "zì",
+      "audio_key": "zi4",
+      "meaning": "character",
+      "chinese": "字"
+    },
+    {
+      "syllable": "sī",
+      "audio_key": "si1",
+      "meaning": "think",
+      "chinese": "思"
+    },
+    {
+      "syllable": "yī",
+      "audio_key": "yi1",
+      "meaning": "one",
+      "chinese": "一"
+    },
+    {
+      "syllable": "wǔ",
+      "audio_key": "wu3",
+      "meaning": "five",
+      "chinese": "五"
+    },
+    {
+      "syllable": "yú",
+      "audio_key": "yu2",
+      "meaning": "fish",
+      "chinese": "鱼"
+    },
+    {
+      "syllable": "gē",
+      "audio_key": "ge1",
+      "meaning": "song",
+      "chinese": "歌"
+    },
+    {
+      "syllable": "jī",
+      "audio_key": "ji1",
+      "meaning": "chicken",
+      "chinese": "鸡"
     }
   ],
+  "stage2_all_words": true,
   "stage3_pool": [
     {
       "type": "visual_initial",

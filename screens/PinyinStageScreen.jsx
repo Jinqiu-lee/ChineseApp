@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, StatusBar, ActivityIndicator, Animated } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { speakPinyin } from '../utils/tts';
+import { speakPinyin, speakChinese } from '../utils/tts';
 import PinyinLessonExercise from '../components/exercises/PinyinLessonExercise';
 import PinyinRecordExercise from '../components/exercises/PinyinRecordExercise';
 import { buildStage1, buildStage2, buildStage3, buildStage4 } from '../utils/pinyinLessonGenerator';
@@ -58,6 +58,14 @@ export default function PinyinStageScreen({ lessonData, stageIndex, onComplete, 
   const meta = STAGE_META[stageIndex] ?? STAGE_META[0];
   const exercise = exercises[current];
 
+  // Stage 2 cards with a recording play it; a whole word without one (爬山,
+  // 头发…) is read out from its characters instead.
+  const playSpeakItem = (item) => {
+    if (item.audio_key) speakPinyin(item.audio_key);
+    else if (item.chinese) speakChinese(item.chinese, 'female', item.syllable);
+    else speakPinyin(item.syllable);
+  };
+
   // Auto-play audio when Stage 2 card changes; reset recording state
   useEffect(() => {
     if (stageIndex === 1) {
@@ -66,7 +74,7 @@ export default function PinyinStageScreen({ lessonData, stageIndex, onComplete, 
       setSpeakIsProcessing(false);
       setSpeakResult(null);
       setSpeakAttempts(0);
-      if (exercise) speakPinyin(exercise.audio_key || exercise.syllable);
+      if (exercise) playSpeakItem(exercise);
     }
   }, [current, stageIndex]);
 
@@ -133,7 +141,7 @@ export default function PinyinStageScreen({ lessonData, stageIndex, onComplete, 
 
         <TouchableOpacity
           style={styles.playBtn}
-          onPress={() => speakPinyin(item.audio_key || item.syllable)}
+          onPress={() => playSpeakItem(item)}
           activeOpacity={0.75}
         >
           <Text style={styles.playBtnText}>🔊  Play Audio</Text>
@@ -192,6 +200,11 @@ export default function PinyinStageScreen({ lessonData, stageIndex, onComplete, 
     return (
       <ScreenBackground levelId="pinyin">
         <SafeAreaView style={styles.safe}>
+          <View style={styles.doneHeader}>
+            <TouchableOpacity onPress={() => onComplete(score, exercises.length, false)} style={styles.doneBackBtn}>
+              <Text style={styles.doneBackText}>← Back</Text>
+            </TouchableOpacity>
+          </View>
           <ScrollView
             contentContainerStyle={styles.doneContainer}
             showsVerticalScrollIndicator={false}
@@ -203,8 +216,10 @@ export default function PinyinStageScreen({ lessonData, stageIndex, onComplete, 
               {!isSpeakStage && (
                 <Text style={styles.doneScore}>{score}/{exercises.length} correct · {pct}%</Text>
               )}
-              <TouchableOpacity style={styles.doneBtn} onPress={() => onComplete(score, exercises.length)} activeOpacity={0.85}>
-                <Text style={styles.doneBtnText}>← Back to Lesson</Text>
+              <TouchableOpacity style={styles.doneBtn} onPress={() => onComplete(score, exercises.length, true)} activeOpacity={0.85}>
+                <Text style={styles.doneBtnText}>
+                  {stageIndex < 3 ? `Continue to Stage ${stageIndex + 2} →` : 'Continue to Lesson Quiz →'}
+                </Text>
               </TouchableOpacity>
             </View>
 
@@ -268,7 +283,6 @@ export default function PinyinStageScreen({ lessonData, stageIndex, onComplete, 
                 exercise={exercise}
                 onCorrect={() => advance(true)}
                 onWrong={() => advance(false)}
-                noAutoPlay
               />
             )}
           </ScrollView>
@@ -283,6 +297,8 @@ export default function PinyinStageScreen({ lessonData, stageIndex, onComplete, 
               <PinyinLessonExercise
                 key={current}
                 exercise={exercise}
+                tallChoices={stageIndex === 0}   // Listen & Identify
+                playSyllable={stageIndex === 2}  // Visual Spelling
                 onCorrect={() => advance(true)}
                 onWrong={() => advance(false)}
               />
@@ -364,6 +380,13 @@ const styles = StyleSheet.create({
   avatarMsgText: { fontSize: 14, fontStyle: 'italic', color: DEEP_NAVY, textAlign: 'center', lineHeight: 21 },
 
   // Done
+  doneHeader: {
+    paddingHorizontal: 20, paddingVertical: 12,
+    backgroundColor: CARD_WHITE,
+    borderBottomWidth: 1, borderBottomColor: 'rgba(155,104,70,0.15)',
+  },
+  doneBackBtn:   { paddingVertical: 8, paddingRight: 12, alignSelf: 'flex-start' },
+  doneBackText:  { fontSize: 16, fontWeight: '600', color: WARM_BROWN },
   doneContainer: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: 32, gap: 16 },
   doneEmoji:     { fontSize: 64, marginBottom: 16 },
   doneCard: {

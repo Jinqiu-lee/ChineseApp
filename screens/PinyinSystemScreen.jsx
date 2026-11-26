@@ -109,7 +109,7 @@ const LESSON_PREVIEWS = [
   { id: 10, title: 'Comprehensive Review', subtitle: 'All finals · All initials · All rules' },
 ];
 
-export default function PinyinSystemScreen({ onBack, onSelectLesson, onFinalQuiz, quizPassedLessons = [], pinyinStageProgress = {} }) {
+export default function PinyinSystemScreen({ onBack, onSelectLesson, onFinalQuiz, onContinue, quizPassedLessons = [], pinyinStageProgress = {} }) {
   const [avatarId, setAvatarId] = useState('eileen');
 
   useEffect(() => {
@@ -260,6 +260,20 @@ export default function PinyinSystemScreen({ onBack, onSelectLesson, onFinalQuiz
             {allLessonsCompleted && <Text style={styles.finalQuizArrow}>→</Text>}
           </TouchableOpacity>
 
+          {allLessonsCompleted && (
+            <View style={styles.doneCard}>
+              <Text style={styles.doneEmoji}>🎉</Text>
+              <Text style={styles.doneTitle}>Congratulations!</Text>
+              <Text style={styles.doneDesc}>
+                You have finished all 10 Pinyin lessons — every initial, final, tone and rule.
+                Next up: the strokes that make up Chinese characters.
+              </Text>
+              <TouchableOpacity style={styles.doneBtn} onPress={onContinue} activeOpacity={0.85}>
+                <Text style={styles.doneBtnText}>Continue to Characters 1 →</Text>
+              </TouchableOpacity>
+            </View>
+          )}
+
           <View style={{ height: 40 }} />
         </ScrollView>
       </SafeAreaView>
@@ -358,4 +372,18 @@ const styles = StyleSheet.create({
   finalQuizTitle:  { fontSize: 16, fontWeight: '800', color: WARM_BROWN, marginBottom: 2 },
   finalQuizSub:    { fontSize: 12, color: SLATE_TEAL },
   finalQuizArrow:  { fontSize: 18, color: WARM_BROWN, fontWeight: '700' },
+
+  // Shown at the end once all 10 lessons are passed
+  doneCard: {
+    backgroundColor: CARD_WHITE, borderRadius: 12, padding: 24, alignItems: 'center', gap: 8,
+    marginTop: 16, borderWidth: 2, borderColor: 'rgba(155,104,70,0.35)',
+  },
+  doneEmoji:   { fontSize: 40 },
+  doneTitle:   { fontSize: 20, fontWeight: '900', color: DEEP_NAVY },
+  doneDesc:    { fontSize: 14, color: SLATE_TEAL, textAlign: 'center', lineHeight: 20 },
+  doneBtn: {
+    marginTop: 8, backgroundColor: WARM_ORANGE, borderRadius: 10,
+    paddingVertical: 12, paddingHorizontal: 20,
+  },
+  doneBtnText: { fontSize: 15, fontWeight: '800', color: CARD_WHITE },
 });

@@ -18,6 +18,7 @@ export default function CharactersSystemScreen({
   part = 1,                 // which half of the course this screen is showing
   quizPassedLessons = [],   // [1, 2, ...] completed lesson ids
   learnDone = {},           // { "char_1": true }
+  onContinue,               // after the last lesson: Part 1 → Part 2, Part 2 → Chinese Journey
 }) {
   const partInfo = getCharacterPart(part);
   const lessons  = previewsForPart(part);
@@ -29,9 +30,11 @@ export default function CharactersSystemScreen({
   const isLessonUnlocked = (id) => (id === firstId ? true : quizPassedLessons.includes(id - 1));
   const isLessonCompleted = (id) => quizPassedLessons.includes(id);
   const doneInPart = quizPassedLessons.filter(id => id >= partInfo.range[0] && id <= partInfo.range[1]).length;
+  const partComplete = total > 0 && doneInPart >= total;
+  const nextLabel = part === 1 ? 'Characters 2' : 'Chinese Journey';
 
   return (
-    <ScreenBackground levelId="hsk1">
+    <ScreenBackground levelId={`characters${part}`}>
       <SafeAreaView style={styles.safe}>
         <StatusBar barStyle="dark-content" />
 
@@ -129,6 +132,22 @@ export default function CharactersSystemScreen({
             );
           })}
 
+          {partComplete && (
+            <View style={styles.doneCard}>
+              <Text style={styles.doneEmoji}>🎉</Text>
+              <Text style={styles.doneTitle}>Congratulations!</Text>
+              <Text style={styles.doneDesc}>
+                You have finished all {total} lessons of {partInfo.title}.
+                {part === 1
+                  ? ' Next up: radicals and how characters are built.'
+                  : ' Now put your characters to work in the Chinese Journey.'}
+              </Text>
+              <TouchableOpacity style={styles.doneBtn} onPress={onContinue} activeOpacity={0.85}>
+                <Text style={styles.doneBtnText}>Continue to {nextLabel} →</Text>
+              </TouchableOpacity>
+            </View>
+          )}
+
           <View style={{ height: 40 }} />
         </ScrollView>
       </SafeAreaView>
@@ -202,4 +221,18 @@ const styles = StyleSheet.create({
   lockHint:       { fontSize: 11, color: SLATE_TEAL, marginTop: 2 },
   lockedText:     { color: 'rgba(55,73,80,0.45)' },
   lessonArrow:    { fontSize: 18, fontWeight: '700' },
+
+  // Shown under the list once every lesson of this half is passed.
+  doneCard: {
+    backgroundColor: CARD_WHITE, borderRadius: 12, padding: 24, alignItems: 'center', gap: 8,
+    marginTop: 16, borderWidth: 2, borderColor: 'rgba(155,104,70,0.35)',
+  },
+  doneEmoji:   { fontSize: 40 },
+  doneTitle:   { fontSize: 20, fontWeight: '900', color: DEEP_NAVY },
+  doneDesc:    { fontSize: 14, color: SLATE_TEAL, textAlign: 'center', lineHeight: 20 },
+  doneBtn: {
+    marginTop: 8, backgroundColor: WARM_ORANGE, borderRadius: 10,
+    paddingVertical: 12, paddingHorizontal: 20,
+  },
+  doneBtnText: { fontSize: 15, fontWeight: '800', color: CARD_WHITE },
 });

@@ -383,6 +383,7 @@ export const PINYIN_AUDIO = {
   'de2':  require('../assets/audio/pinyin/tones/de2.mp3'),   // dé
   'te4':  require('../assets/audio/pinyin/tones/te4.mp3'),   // tè
   'ne4':  require('../assets/audio/pinyin/tones/ne4.mp3'),   // nè
+  'ne0':  require('../assets/audio/pinyin/tones/ne0.mp3'),   // ne  呢 (neutral tone)
   'le4':  require('../assets/audio/pinyin/tones/le4.mp3'),   // lè
   'pi2':  require('../assets/audio/pinyin/tones/pi2.mp3'),   // pí
   'mi3':  require('../assets/audio/pinyin/tones/mi3.mp3'),   // mǐ

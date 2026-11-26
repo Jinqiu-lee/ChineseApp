@@ -13,55 +13,64 @@
       "word": "妈妈",
       "pinyin": "māma",
       "audio_key": "ma1_ma0",
-      "meaning": "mom (2nd ma is neutral)"
+      "meaning": "mom (2nd ma is neutral)",
+      "emoji": "👩‍👧"
     },
     {
       "word": "爸爸",
       "pinyin": "bàba",
       "audio_key": "ba4_ba0",
-      "meaning": "dad (2nd ba is neutral)"
+      "meaning": "dad (2nd ba is neutral)",
+      "emoji": "👨‍👧"
     },
     {
       "word": "哥哥",
       "pinyin": "gēge",
       "audio_key": "ge1_ge0",
-      "meaning": "older brother"
+      "meaning": "older brother",
+      "emoji": "👦"
     },
     {
       "word": "姐姐",
       "pinyin": "jiějie",
       "audio_key": "jie3_jie0",
-      "meaning": "older sister"
+      "meaning": "older sister",
+      "emoji": "👩"
     },
     {
       "word": "弟弟",
       "pinyin": "dìdi",
       "audio_key": "di4_di0",
-      "meaning": "younger brother"
+      "meaning": "younger brother",
+      "emoji": "🧒"
     },
     {
       "word": "妹妹",
       "pinyin": "mèimei",
       "audio_key": "mei4_mei0",
-      "meaning": "younger sister"
+      "meaning": "younger sister",
+      "emoji": "👧"
     },
     {
       "word": "奶奶",
       "pinyin": "nǎinai",
       "audio_key": "nai3_nai0",
-      "meaning": "grandma (paternal)"
+      "meaning": "grandma (paternal)",
+      "emoji": "👵"
     },
     {
       "word": "爷爷",
       "pinyin": "yéye",
       "audio_key": "ye2_ye0",
-      "meaning": "grandpa (paternal)"
+      "meaning": "grandpa (paternal)",
+      "emoji": "👴"
     },
     {
       "word": "朋友",
       "pinyin": "péngyou",
       "audio_key": "pengyou2",
-      "meaning": "friend"
+      "meaning": "friend",
+      "emoji": "🧑‍🤝‍🧑"
     },
     {
       "word": "的",
@@ -79,7 +88,8 @@
       "word": "吗",
       "pinyin": "ma",
       "audio_key": "ma0",
-      "meaning": "question particle"
+      "meaning": "question particle",
+      "emoji": "❓"
     }
   ],
   "erhua_words": [
@@ -93,7 +103,8 @@
       "word": "这儿",
       "pinyin": "zhèr",
       "audio_key": "zher4",
-      "meaning": "here"
+      "meaning": "here",
+      "emoji": "📍"
     },
     {
       "word": "那儿",
@@ -105,19 +116,22 @@
       "word": "一点儿",
       "pinyin": "yīdiǎnr",
       "audio_key": "yi1_dianr3",
-      "meaning": "a little"
+      "meaning": "a little",
+      "emoji": "🤏"
     },
     {
       "word": "好玩儿",
       "pinyin": "hǎowánr",
       "audio_key": "hao3_wanr2",
-      "meaning": "fun"
+      "meaning": "fun",
+      "emoji": "🤩"
     },
     {
       "word": "花儿",
       "pinyin": "huār",
       "audio_key": "huar1",
-      "meaning": "flower"
+      "meaning": "flower",
+      "emoji": "🌸"
     }
   ],
   "learn_content": {
@@ -138,28 +152,32 @@
             "note": "妈妈 — the 2nd ma is neutral (mom)",
             "audio_key": "ma1_ma0",
             "word": "妈妈",
-            "meaning": "mom"
+            "meaning": "mom",
+            "emoji": "👩‍👧"
           },
           {
             "pinyin": "bàba",
             "note": "爸爸 — the 2nd ba is neutral (dad)",
             "audio_key": "ba4_ba0",
             "word": "爸爸",
-            "meaning": "dad"
+            "meaning": "dad",
+            "emoji": "👨‍👧"
           },
           {
             "pinyin": "gēge",
             "note": "哥哥 — the 2nd ge is neutral (older brother)",
             "audio_key": "ge1_ge0",
             "word": "哥哥",
-            "meaning": "older brother"
+            "meaning": "older brother",
+            "emoji": "👦"
           },
           {
             "pinyin": "mèimei",
             "note": "妹妹 — the 2nd mei is neutral (younger sister)",
             "audio_key": "mei4_mei0",
             "word": "妹妹",
-            "meaning": "younger sister"
+            "meaning": "younger sister",
+            "emoji": "👧"
           },
           {
             "pinyin": "nǐ de",
@@ -195,7 +213,8 @@
             "note": "这儿 — zhè + r → zhèr (here)",
             "audio_key": "zher4",
             "word": "这儿",
-            "meaning": "here"
+            "meaning": "here",
+            "emoji": "📍"
           },
           {
             "pinyin": "nàr",
@@ -450,8 +469,79 @@
       "audio_key": "nar4",
       "meaning": "there",
       "chinese": "那儿"
+    },
+    {
+      "syllable": "nǐ de",
+      "meaning": "your",
+      "chinese": "你的"
+    },
+    {
+      "syllable": "lái le",
+      "meaning": "came",
+      "chinese": "来了"
+    },
+    {
+      "syllable": "nǎinai",
+      "audio_key": "nai3_nai0",
+      "meaning": "grandma (paternal)",
+      "chinese": "奶奶"
+    },
+    {
+      "syllable": "yéye",
+      "audio_key": "ye2_ye0",
+      "meaning": "grandpa (paternal)",
+      "chinese": "爷爷"
+    },
+    {
+      "syllable": "de",
+      "audio_key": "de0",
+      "meaning": "possessive particle",
+      "chinese": "的"
+    },
+    {
+      "syllable": "le",
+      "audio_key": "le0",
+      "meaning": "completed action particle",
+      "chinese": "了"
+    },
+    {
+      "syllable": "ma",
+      "audio_key": "ma0",
+      "meaning": "question particle",
+      "chinese": "吗"
+    },
+    {
+      "syllable": "yīdiǎnr",
+      "audio_key": "yi1_dianr3",
+      "meaning": "a little",
+      "chinese": "一点儿"
+    },
+    {
+      "syllable": "hǎowánr",
+      "audio_key": "hao3_wanr2",
+      "meaning": "fun",
+      "chinese": "好玩儿"
+    },
+    {
+      "syllable": "huār",
+      "audio_key": "huar1",
+      "meaning": "flower",
+      "chinese": "花儿"
+    },
+    {
+      "syllable": "gē",
+      "audio_key": "ge1",
+      "meaning": "song",
+      "chinese": "歌"
+    },
+    {
+      "syllable": "jī",
+      "audio_key": "ji1",
+      "meaning": "chicken",
+      "chinese": "鸡"
     }
   ],
+  "stage2_all_words": true,
   "stage3_pool": [
     {
       "type": "neutral_choice",

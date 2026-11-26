@@ -24,7 +24,9 @@ const TYPE_META = {
 
 const TONE_COLORS = { '1': ERROR, '2': WARM_ORANGE, '3': SUCCESS, '4': SLATE_TEAL, '0': WARM_BROWN };
 
-export default function PinyinLessonExercise({ exercise, onCorrect, onWrong }) {
+// tallChoices  — answer boxes 2px taller (Stage 1 · Listen & Identify)
+// playSyllable — a visual syllable is also read out, and tapping it replays (Stage 3)
+export default function PinyinLessonExercise({ exercise, onCorrect, onWrong, tallChoices = false, playSyllable = false }) {
   const { type, syllable, audio_key, prompt, correct, choices, hint, pinyin_hint } = exercise;
   const [selected,     setSelected]     = useState(null);
   const [answered,     setAnswered]     = useState(false);
@@ -43,8 +45,10 @@ export default function PinyinLessonExercise({ exercise, onCorrect, onWrong }) {
     return audio_key || syllable;
   };
 
+  const playsVisual = playSyllable && !isListen && !prompt && !!syllable;
+
   useEffect(() => {
-    if (isListen) {
+    if (isListen || playsVisual) {
       const target = getPlayTarget();
       if (target) speakPinyin(target);
     }
@@ -116,11 +120,17 @@ export default function PinyinLessonExercise({ exercise, onCorrect, onWrong }) {
         </View>
       ) : (
         // Visual exercises: show the syllable
-        <View style={styles.syllableCard}>
+        <TouchableOpacity
+          style={styles.syllableCard}
+          onPress={() => speakPinyin(getPlayTarget())}
+          disabled={!playsVisual}
+          activeOpacity={0.75}
+        >
           {syllable && (
             <Text style={styles.syllableText}>{syllable}</Text>
           )}
-        </View>
+          {playsVisual && <Text style={styles.listenTap}>Tap to listen again</Text>}
+        </TouchableOpacity>
       )}
 
       {/* Show Pinyin — only for exercises with Chinese characters (pinyin_hint field) */}
@@ -148,7 +158,11 @@ export default function PinyinLessonExercise({ exercise, onCorrect, onWrong }) {
         {choices.map((choice, i) => (
           <TouchableOpacity
             key={i}
-            style={[getChoiceStyle(choice), isToneChoice && { paddingVertical: 7 }]}
+            style={[
+              getChoiceStyle(choice),
+              isToneChoice && { paddingVertical: 7 },
+              tallChoices && { paddingVertical: (isToneChoice ? 7 : 11) + 1 },
+            ]}
             onPress={() => handleSelect(choice)}
             disabled={answered}
             activeOpacity={0.75}

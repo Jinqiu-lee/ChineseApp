@@ -1,16 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import {
   View, Text, TouchableOpacity, StyleSheet,
-  ScrollView, Image, StatusBar,
+  ScrollView, StatusBar,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import ScreenBackground from '../components/ScreenBackground';
 import AvatarPicker from '../components/AvatarPicker';
-import AVATARS from '../config/avatarConfig';
+import AvatarCharacter from '../components/AvatarCharacter';
+import useProgress from '../hooks/useProgress';
 import { LEVEL_QUOTES } from '../data/emotionalContent';
 import { CHARACTER_PARTS, isCharacterPartUnlocked } from '../data/characters';
-import { DEEP_NAVY, SLATE_TEAL, WARM_BROWN, CARD_WHITE } from '../constants/colors';
+import { DEEP_NAVY, SLATE_TEAL, CARD_WHITE } from '../constants/colors';
 
 const FoundationsScreen = ({
   currentLevelId,
@@ -19,6 +20,7 @@ const FoundationsScreen = ({
   charLessonsPassed = [],       // which character lessons are done, for the Part 2 gate
 }) => {
   const [avatarId, setAvatarId] = useState('eileen');
+  const { xp, streak } = useProgress();
 
   useEffect(() => {
     AsyncStorage.getItem('avatarId').then(val => { if (val) setAvatarId(val); }).catch(() => {});
@@ -36,8 +38,6 @@ const FoundationsScreen = ({
     return msgs?.[day] ?? '';
   })();
 
-  const selectedAvatarData = AVATARS.find(a => a.id === avatarId) || AVATARS[0];
-
   return (
     <ScreenBackground levelId={currentLevelId || 'hsk1'}>
       <SafeAreaView style={{ flex: 1 }}>
@@ -46,49 +46,62 @@ const FoundationsScreen = ({
 
           <Text style={styles.title}>📖 Chinese Foundations</Text>
 
-          {/* Pinyin card */}
-          <TouchableOpacity style={styles.card} onPress={onPinyinPress} activeOpacity={0.85}>
-            <Text style={styles.cardIcon}>🔊</Text>
-            <Text style={styles.cardTitle}>Pinyin</Text>
-            <Text style={styles.cardSub}>Sound System</Text>
-            <Text style={styles.cardCaption}>The path you walk</Text>
-          </TouchableOpacity>
+          {/* Guide, today's note, streak + XP and the picker — same layout as Home */}
+          <View style={styles.avatarSection}>
+            <AvatarCharacter avatarId={avatarId} expression="idle" size={160} />
 
-          {/* The characters course is two halves, each its own card. The
-              second opens only once the last lesson of the first is passed. */}
-          {CHARACTER_PARTS.map(part => {
-            const unlocked = isCharacterPartUnlocked(part.id, charLessonsPassed);
-            return (
-              <TouchableOpacity
-                key={part.id}
-                style={[styles.card, !unlocked && styles.cardLocked]}
-                onPress={() => unlocked && onCharactersPress?.(part.id)}
-                activeOpacity={unlocked ? 0.85 : 1}
-              >
-                <Text style={styles.cardIcon}>{unlocked ? part.icon : '🔒'}</Text>
-                <Text style={[styles.cardTitle, !unlocked && styles.cardLockedText]}>{part.short}</Text>
-                <Text style={[styles.cardSub, !unlocked && styles.cardLockedText]}>{part.subtitle}</Text>
-                <Text style={[styles.cardCaption, !unlocked && styles.cardLockedText]}>
-                  {unlocked ? part.caption : `Finish Lesson ${part.unlockedBy} to unlock`}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
+            <View style={styles.avatarMessageBubble}>
+              <Text style={styles.avatarMessageText}>{todayQuote}</Text>
+            </View>
 
-          {/* Guide picker */}
-          <Text style={styles.sectionLabel}>CHOOSE YOUR GUIDE</Text>
-          <View style={styles.pickerCard}>
+            <View style={styles.statsRow}>
+              <View style={styles.statBadge}>
+                <Text style={styles.statBadgeIcon}>🔥</Text>
+                <Text style={styles.statBadgeValue}>{streak}</Text>
+                <Text style={styles.statBadgeLabel}>day streak</Text>
+              </View>
+              <View style={styles.statBadge}>
+                <Text style={styles.statBadgeIcon}>⭐</Text>
+                <Text style={styles.statBadgeValue}>{xp}</Text>
+                <Text style={styles.statBadgeLabel}>XP</Text>
+              </View>
+            </View>
+
             <AvatarPicker selectedId={avatarId} onSelect={handleSelectAvatar} />
           </View>
 
-          {/* Selected guide + quote */}
-          <View style={styles.guideCard}>
-            <Image source={selectedAvatarData.images.neutral} style={styles.guideImg} resizeMode="cover" />
-            <View style={styles.guideInfo}>
-              <Text style={styles.guideLabel}>Your Guide</Text>
-              <Text style={styles.guideName}>{selectedAvatarData.englishName}</Text>
-              <Text style={styles.guideQuote}>"{todayQuote}"</Text>
-            </View>
+          {/* Three compact cards stacked, each about the height of an avatar card */}
+          <View style={styles.cardList}>
+            {/* Pinyin card */}
+            <TouchableOpacity style={styles.card} onPress={onPinyinPress} activeOpacity={0.85}>
+              <Text style={styles.cardIcon}>🔊</Text>
+              <View style={styles.cardText}>
+                <Text style={styles.cardTitle}>Pinyin 拼音</Text>
+                <Text style={styles.cardSub}>Chinese Phonetic Alphabet</Text>
+              </View>
+            </TouchableOpacity>
+
+            {/* The characters course is two halves, each its own card. The
+                second opens only once the last lesson of the first is passed. */}
+            {CHARACTER_PARTS.map(part => {
+              const unlocked = isCharacterPartUnlocked(part.id, charLessonsPassed);
+              return (
+                <TouchableOpacity
+                  key={part.id}
+                  style={[styles.card, !unlocked && styles.cardLocked]}
+                  onPress={() => unlocked && onCharactersPress?.(part.id)}
+                  activeOpacity={unlocked ? 0.85 : 1}
+                >
+                  <Text style={styles.cardIcon}>{unlocked ? part.icon : '🔒'}</Text>
+                  <View style={styles.cardText}>
+                    <Text style={[styles.cardTitle, !unlocked && styles.cardLockedText]}>{part.short} 汉字</Text>
+                    <Text style={[styles.cardSub, !unlocked && styles.cardLockedText]}>
+                      {unlocked ? part.subtitle : `Finish Lesson ${part.unlockedBy} to unlock`}
+                    </Text>
+                  </View>
+                </TouchableOpacity>
+              );
+            })}
           </View>
 
           <View style={{ height: 32 }} />
@@ -106,40 +119,39 @@ const styles = StyleSheet.create({
     textShadowColor: 'rgba(0,0,0,0.4)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 4,
   },
 
-  // Two foundation cards (unchanged layout)
+  // Pinyin / Characters 1 / Characters 2 tiles
+  cardList: { gap: 10 },
   card: {
-    width: '100%', backgroundColor: 'rgba(255,255,255,0.92)',
-    borderRadius: 16, padding: 24, marginBottom: 16, alignItems: 'center',
+    flexDirection: 'row', alignItems: 'center', gap: 14,
+    backgroundColor: 'rgba(255,255,255,0.92)',
+    borderRadius: 16, paddingVertical: 13, paddingHorizontal: 18,
     shadowColor: '#000', shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.15, shadowRadius: 6, elevation: 4,
   },
   cardLocked:     { opacity: 0.55 },
   cardLockedText: { color: SLATE_TEAL },
-  cardIcon:    { fontSize: 36, marginBottom: 8 },
-  cardTitle:   { fontSize: 20, fontWeight: '700', color: '#1a1a2e', marginBottom: 4 },
-  cardSub:     { fontSize: 14, color: '#555', marginBottom: 4 },
-  cardCaption: { fontSize: 13, color: '#888', fontStyle: 'italic' },
+  cardIcon:    { fontSize: 26 },
+  cardText:    { flex: 1 },
+  cardTitle:   { fontSize: 16, fontWeight: '700', color: '#1a1a2e', marginBottom: 2 },
+  cardSub:     { fontSize: 12, color: '#555' },
 
-  sectionLabel: {
-    fontSize: 11, fontWeight: '700', color: SLATE_TEAL,
-    letterSpacing: 1, marginBottom: 10, marginTop: 8,
+  // Guide section — mirrors HomeScreen's avatarSection
+  avatarSection: { alignItems: 'center', marginBottom: 24, gap: 12 },
+  avatarMessageBubble: {
+    backgroundColor: CARD_WHITE, borderRadius: 16,
+    borderWidth: 1, borderColor: 'rgba(155,104,70,0.32)',
+    paddingHorizontal: 18, paddingVertical: 10, maxWidth: 300,
   },
-  pickerCard: {
-    backgroundColor: CARD_WHITE, borderRadius: 16, marginBottom: 12,
-    borderWidth: 1, borderColor: 'rgba(155,104,70,0.18)', overflow: 'hidden',
+  avatarMessageText: { color: SLATE_TEAL, fontSize: 13, fontStyle: 'italic', textAlign: 'center', lineHeight: 20 },
+  statsRow:  { flexDirection: 'row', gap: 12 },
+  statBadge: {
+    flexDirection: 'row', alignItems: 'center', gap: 5,
+    backgroundColor: CARD_WHITE, borderRadius: 20, borderWidth: 1,
+    borderColor: 'rgba(80,50,0,0.20)', paddingHorizontal: 14, paddingVertical: 7,
   },
-
-  // Guide card
-  guideCard: {
-    flexDirection: 'row', alignItems: 'flex-start', gap: 14,
-    backgroundColor: CARD_WHITE, borderRadius: 16, padding: 16,
-    borderWidth: 1, borderColor: 'rgba(155,104,70,0.25)',
-  },
-  guideImg:   { width: 56, height: 56, borderRadius: 28 },
-  guideInfo:  { flex: 1 },
-  guideLabel: { fontSize: 10, fontWeight: '700', color: SLATE_TEAL, textTransform: 'uppercase', letterSpacing: 0.8, marginBottom: 2 },
-  guideName:  { fontSize: 15, fontWeight: '800', color: WARM_BROWN, marginBottom: 6 },
-  guideQuote: { fontSize: 12, fontStyle: 'italic', color: DEEP_NAVY, lineHeight: 18 },
+  statBadgeIcon:  { fontSize: 16 },
+  statBadgeValue: { fontSize: 17, fontWeight: '800', color: DEEP_NAVY },
+  statBadgeLabel: { fontSize: 11, color: SLATE_TEAL, fontWeight: '600' },
 });
 
 export default FoundationsScreen;

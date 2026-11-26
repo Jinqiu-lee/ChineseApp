@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, StatusBar, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { speakPinyin } from '../utils/tts';
+import { speakPinyin, speakChinese } from '../utils/tts';
 import ScreenBackground from '../components/ScreenBackground';
 import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE } from '../constants/colors';
 
@@ -223,6 +223,7 @@ export default function PinyinLessonScreen({
             <View style={styles.wordGrid}>
               {lessonData.neutral_tone_words.map((w, i) => (
                 <TouchableOpacity key={i} style={styles.wordCard} onPress={() => speakPinyin(w.audio_key || w.pinyin)} activeOpacity={0.75}>
+                  {w.emoji ? <Text style={styles.wordEmoji}>{w.emoji}</Text> : null}
                   <Text style={styles.wordChinese}>{w.word}</Text>
                   <Text style={styles.wordPinyin}>{w.pinyin}</Text>
                   <Text style={styles.wordMeaning}>{w.meaning}</Text>
@@ -239,6 +240,7 @@ export default function PinyinLessonScreen({
             <View style={styles.wordGrid}>
               {lessonData.erhua_words.map((w, i) => (
                 <TouchableOpacity key={i} style={styles.wordCard} onPress={() => speakPinyin(w.audio_key || w.pinyin)} activeOpacity={0.75}>
+                  {w.emoji ? <Text style={styles.wordEmoji}>{w.emoji}</Text> : null}
                   <Text style={styles.wordChinese}>{w.word}</Text>
                   <Text style={styles.wordPinyin}>{w.pinyin}</Text>
                   <Text style={styles.wordMeaning}>{w.meaning}</Text>
@@ -268,12 +270,21 @@ export default function PinyinLessonScreen({
                       <Text style={styles.spellingExAudio}>🔊</Text>
                     </TouchableOpacity>
                     {ex.word ? (
-                      <View style={styles.spellingWordPill}>
+                      <TouchableOpacity
+                        style={styles.spellingWordPill}
+                        // A one-character word sounds the same as its syllable, so it uses
+                        // that recording (呢 → ne0); longer words are read from the characters.
+                        onPress={() => (ex.word.length === 1 && ex.audio_key
+                          ? speakPinyin(ex.audio_key)
+                          : speakChinese(ex.word, 'female', ex.word_pinyin || ex.pinyin))}
+                        activeOpacity={0.75}
+                      >
+                        {ex.emoji ? <Text style={styles.spellingWordEmoji}>{ex.emoji}</Text> : null}
                         <Text style={styles.spellingWordChar}>{ex.word}</Text>
                         {ex.word_pinyin ? <Text style={styles.spellingWordPinyin}>{ex.word_pinyin}</Text> : null}
                         <Text style={styles.spellingWordDot}> · </Text>
                         <Text style={styles.spellingWordMeaning}>{ex.meaning}</Text>
-                      </View>
+                      </TouchableOpacity>
                     ) : null}
                   </React.Fragment>
                 ))}
@@ -567,6 +578,7 @@ const styles = StyleSheet.create({
     backgroundColor: CARD_WHITE, borderRadius: 6, padding: 12,
     borderWidth: 1, borderColor: 'rgba(155,104,70,0.20)', alignItems: 'center', minWidth: '30%',
   },
+  wordEmoji:    { fontSize: 22, marginBottom: 2 },
   wordChinese: { fontSize: 24, fontWeight: '900', color: DEEP_NAVY, marginBottom: 2 },
   wordPinyin:  { fontSize: 15, color: SLATE_TEAL, marginBottom: 2 },
   wordMeaning: { fontSize: 13, color: SLATE_TEAL },
@@ -655,6 +667,7 @@ const styles = StyleSheet.create({
   spellingExNote:     { fontSize: 14, color: SLATE_TEAL, flex: 2 },
   spellingExAudio:    { fontSize: 20 },
   spellingWordPill:    { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', backgroundColor: '#FFF3E0', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4, marginLeft: 10, marginTop: -2, marginBottom: 6 },
+  spellingWordEmoji:   { fontSize: 16, marginRight: 5 },
   spellingWordChar:    { fontSize: 15, fontWeight: '700', color: WARM_BROWN },
   spellingWordPinyin:  { fontSize: 13, color: 'rgba(155,104,70,0.65)', fontStyle: 'italic', marginLeft: 3 },
   spellingWordDot:     { fontSize: 14, color: 'rgba(155,104,70,0.40)' },

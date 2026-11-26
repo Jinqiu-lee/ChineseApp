@@ -194,6 +194,7 @@ export default function HomeScreen({
   onRetakeTest,
   onResetProgress,
   onAchievementsPress,
+  onFoundationsPress,
 }) {
   const { xp, streak } = useProgress();
 
@@ -568,6 +569,19 @@ export default function HomeScreen({
           );
         })()}
 
+        {/* Chinese Foundations — the other half of the app, next to the Journey */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>📖 Chinese Foundations</Text>
+          <TouchableOpacity style={styles.foundationsBtn} onPress={onFoundationsPress} activeOpacity={0.85}>
+            <Text style={styles.foundationsBtnIcon}>🔊 ✍️</Text>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.foundationsBtnTitle}>Pinyin & Characters</Text>
+              <Text style={styles.foundationsBtnSub}>Sounds, strokes and radicals</Text>
+            </View>
+            <Text style={styles.foundationsBtnArrow}>→</Text>
+          </TouchableOpacity>
+        </View>
+
         {/* Chinese Journey path */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>🗺 Chinese Journey</Text>
@@ -847,6 +861,15 @@ const styles = StyleSheet.create({
 
   // ── Section headings ───────────────────────────────────────────────────────
   section:      { marginBottom: 28 },
+  foundationsBtn: {
+    flexDirection: 'row', alignItems: 'center', gap: 12,
+    backgroundColor: VG.card, borderRadius: 14, padding: 16,
+    borderWidth: 1.5, borderColor: VG.borderMid,
+  },
+  foundationsBtnIcon:  { fontSize: 22 },
+  foundationsBtnTitle: { fontSize: 15, fontWeight: '700', color: VG.cream },
+  foundationsBtnSub:   { fontSize: 11, color: SLATE_TEAL, marginTop: 2, fontStyle: 'italic' },
+  foundationsBtnArrow: { fontSize: 18, fontWeight: '700', color: VG.gold },
   sectionTitle: {
     fontSize: 18, fontWeight: '800', color: VG.cream, marginBottom: 14, letterSpacing: 0.2,
     backgroundColor: CARD_WHITE, paddingHorizontal: 14, paddingVertical: 8,

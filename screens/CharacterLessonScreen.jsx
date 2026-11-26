@@ -15,7 +15,7 @@ import {
 import { Gloss } from '../components/characters/Gloss';
 import { getStrokeVisual, getRuleVisual, getStrokePinyin } from '../data/characters/strokeAssets';
 import { stagesForLesson, practiceStageCount, QUIZ_LENGTH } from '../data/characters/practiceStages';
-import { getCharacterReading } from '../data/characters';
+import { getCharacterReading, partForLesson } from '../data/characters';
 import { speakChinese } from '../utils/tts';
 import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE, SUCCESS } from '../constants/colors';
 
@@ -1416,7 +1416,7 @@ export default function CharacterLessonScreen({
   );
 
   return (
-    <ScreenBackground levelId="hsk1">
+    <ScreenBackground levelId={`characters${partForLesson(lessonData?.id || 1)}`}>
       <SafeAreaView style={s.safe}>
         <StatusBar barStyle="dark-content" />
 

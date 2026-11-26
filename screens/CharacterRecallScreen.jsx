@@ -13,7 +13,7 @@ import { Gloss, Underlined } from '../components/characters/Gloss';
 import MatchPairsExercise from '../components/exercises/MatchPairsExercise';
 import { stagesFor, questionsForStage, buildLessonQuiz } from '../data/characters/practiceStages';
 import { getStrokePinyin } from '../data/characters/strokeAssets';
-import { getCharacterReading, getCharacterStrokeOrder, getCharacterMeaning } from '../data/characters';
+import { getCharacterReading, getCharacterStrokeOrder, getCharacterMeaning, partForLesson } from '../data/characters';
 import { speakChinese } from '../utils/tts';
 import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE, SUCCESS } from '../constants/colors';
 
@@ -202,6 +202,7 @@ export default function CharacterRecallScreen({
     [lessonData, stageIndex, quiz],
   );
   const pinyinMap = useMemo(() => buildPinyinMap(lessonData), [lessonData]);
+  const background = `characters${partForLesson(lessonData?.id || 1)}`;
   const pinyinFor = (t) => pinyinMap[t] || getCharacterReading(t) || getStrokePinyin(t) || '';
 
   const [index, setIndex]     = useState(0);
@@ -271,7 +272,7 @@ export default function CharacterRecallScreen({
     const pct = total > 0 ? Math.round((score / total) * 100) : 0;
     const passed = pct >= PASS_SCORE;
     return (
-      <ScreenBackground levelId="hsk1">
+      <ScreenBackground levelId={background}>
         <SafeAreaView style={s.safe}>
           <StatusBar barStyle="dark-content" />
           <View style={s.resultWrap}>
@@ -446,7 +447,7 @@ export default function CharacterRecallScreen({
   if (isRead) {
     const rProgress = total > 0 ? (index / total) * 100 : 0;
     return (
-      <ScreenBackground levelId="hsk1">
+      <ScreenBackground levelId={background}>
         <SafeAreaView style={s.safe}>
           <StatusBar barStyle="dark-content" />
           <View style={s.header}>
@@ -501,7 +502,7 @@ export default function CharacterRecallScreen({
   if (isWrite) {
     const wProgress = total > 0 ? (index / total) * 100 : 0;
     return (
-      <ScreenBackground levelId="hsk1">
+      <ScreenBackground levelId={background}>
         <SafeAreaView style={s.safe}>
           <StatusBar barStyle="dark-content" />
           <View style={s.header}>
@@ -554,7 +555,7 @@ export default function CharacterRecallScreen({
   const progress = total > 0 ? (index / total) * 100 : 0;
 
   return (
-    <ScreenBackground levelId="hsk1">
+    <ScreenBackground levelId={background}>
       <SafeAreaView style={s.safe}>
         <StatusBar barStyle="dark-content" />
 

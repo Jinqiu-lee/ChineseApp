@@ -17,6 +17,8 @@ const LEVEL_BACKGROUND_IMAGES = {
   hsk5: require('../assets/UI_design_images/Starry_Night_level5.webp'),
   hsk6: require('../assets/UI_design_images/images_level6.webp'),
   pinyin: require('../assets/UI_design_images/Pinyin_background.webp'),
+  characters1: require('../data/characters/background_character1.jpeg'),
+  characters2: require('../data/characters/backgraound_character2.jpg'),
   default: require('../assets/UI_design_images/abstarct_expressive_yellow_brush_strokes_oncanvas_background .jpeg'),
 };
 

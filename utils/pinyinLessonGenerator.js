@@ -29,9 +29,12 @@ export function buildStage1(lessonData, count = 12) {
 
 // ── Stage 2: Read & Listen cards ──────────────────────────────────────────
 // Items from stage2_pool — shown as "repeat after audio" cards
+// A lesson with `stage2_all_words` keeps every word of the lesson in the pool
+// and draws 12 of them at random each time.
 export function buildStage2(lessonData, count = 10) {
   const pool = lessonData.stage2_pool || [];
   if (pool.length === 0) return [];
+  if (lessonData.stage2_all_words) count = 12;
   return pickN(pool, Math.min(count, pool.length)).map(item => ({
     ...item,
     type: 'speak_card', // mark as speak type for the stage runner
@@ -54,7 +57,13 @@ export function buildStage3(lessonData, count = 12) {
 
 // ── Stage 4: Listen & Speak (recording exercises) ─────────────────────────
 // Items with listen_record or speak_record type — audio + microphone
+// With `stage2_all_words` it draws from the same full word list as Stage 2, so
+// the two stages stay in step; stage4_pool is then only used by the Lesson Quiz.
 export function buildStage4(lessonData, count = 12) {
+  const words = lessonData.stage2_all_words ? (lessonData.stage2_pool || []) : [];
+  if (words.length) {
+    return pickN(words, Math.min(count, words.length)).map(item => ({ ...item, type: 'listen_record' }));
+  }
   const pool = (lessonData.stage4_pool || []).filter(item =>
     item.type === 'listen_record' || item.type === 'speak_record',
   );

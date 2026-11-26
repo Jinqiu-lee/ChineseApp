@@ -677,6 +677,20 @@ export default function App() {
     });
   };
 
+  // End of Characters 2: back into the Chinese Journey at the user's current
+  // level (the one Profile shows) and its current lesson. Without one, that is
+  // Level 1, Lesson 1.
+  const handleContinueToJourney = () => {
+    setActiveTab('home');
+    const levelId = userData?.result?.recommendedLevel || ALL_LEVEL_IDS[0];
+    const ids = Object.keys(LESSONS_BY_LEVEL[levelId] || {}).map(Number).sort((a, b) => a - b);
+    const passed = quizPassedLessons[levelId] || [];
+    const done = lessonProgress[levelId] || [];
+    const open = ids.filter(id => id === 1 || passed.includes(id - 1));
+    const lessonId = open.find(id => !done.includes(id)) ?? open[open.length - 1] ?? 1;
+    handleLessonPress(levelId, lessonId);
+  };
+
   const handleStartPinyinStage = (stageIndex) => {
     setCurrentPinyinStageIndex(stageIndex);
     setCurrentScreen('pinyinStage');
@@ -690,7 +704,10 @@ export default function App() {
     setCurrentScreen('pinyinStage');
   };
 
-  const handlePinyinStageComplete = (score, total) => {
+  // A finished stage is saved whichever way the user leaves its done screen.
+  // Continue goes on to the next stage still outstanding — or, once all four
+  // are passed, the Lesson Quiz. Back returns to the lesson's Practice tab.
+  const handlePinyinStageComplete = (score, total, goNext = true) => {
     const key = `pinyin_${currentPinyinLessonId}`;
     const existingStages = pinyinStageProgress[key] || [];
     const stageIndex = currentPinyinStageIndex;
@@ -704,67 +721,20 @@ export default function App() {
       return { ...prev, [key]: [...ex, stageIndex] };
     });
 
-    // Stage 1 done → auto-navigate to Stage 2
-    if (stageIndex === 0) {
-      setCurrentPinyinStageIndex(1);
-      setCurrentScreen('pinyinStage');
-      return;
-    }
-
-    // Stage 2 done → popup to go to Stages 3 & 4
-    if (stageIndex === 1) {
-      const popupKey = `${key}:stages12_done`;
-      if (!shownPopups.current.has(popupKey)) {
-        shownPopups.current.add(popupKey);
-        setUnlockModal({
-          title: 'Great Progress! 🎉',
-          message: 'Stages 1 & 2 complete!\nReady to tackle Stages 3 & 4?',
-          primaryLabel: 'Go to Stage 3 & 4',
-          secondaryLabel: 'Continue Practice',
-          onPrimary: () => {
-            setUnlockModal(null);
-            setCurrentPinyinStageIndex(2);
-            setCurrentScreen('pinyinStage');
-          },
-          onSecondary: () => {
-            setUnlockModal(null);
-            setPinyinLessonInitialTab('practice');
-            setCurrentScreen('pinyinLesson');
-          },
-        });
-        return;
-      }
-    }
-
-    // All 4 stages done → quiz popup
-    if (updatedStages.length >= 4) {
-      const popupKey = `${key}:all_stages_done`;
-      if (!shownPopups.current.has(popupKey)) {
-        shownPopups.current.add(popupKey);
-        setUnlockModal({
-          title: 'Quiz Unlocked! 🎯',
-          message: 'All 4 stages complete!\nTake the Lesson Quiz to advance.',
-          primaryLabel: 'Continue to Quiz',
-          secondaryLabel: 'Later',
-          onPrimary: () => {
-            setUnlockModal(null);
-            setCurrentScreen('pinyinLessonQuiz');
-          },
-          onSecondary: () => {
-            setUnlockModal(null);
-            setPinyinLessonInitialTab('practice');
-            setCurrentScreen('pinyinLesson');
-          },
-        });
-        return;
-      }
+    if (!goNext) {
       setPinyinLessonInitialTab('practice');
       setCurrentScreen('pinyinLesson');
       return;
     }
 
-    setPinyinLessonInitialTab('practice');
-    setCurrentScreen('pinyinLesson');
+    const nextStage = [0, 1, 2, 3].find(i => i > stageIndex && !updatedStages.includes(i))
+      ?? [0, 1, 2, 3].find(i => !updatedStages.includes(i));
+    if (nextStage !== undefined) {
+      setCurrentPinyinStageIndex(nextStage);
+      setCurrentScreen('pinyinStage');
+      return;
+    }
+    setCurrentScreen('pinyinLessonQuiz');
   };
 
   const handleOpenPinyinLinkedHSKLesson = async () => {
@@ -1105,6 +1075,7 @@ export default function App() {
           onRetakeTest={handleRetakeTest}
           onResetProgress={handleResetProgress}
           onAchievementsPress={() => setCurrentScreen('badges')}
+          onFoundationsPress={() => { setCurrentScreen('foundations'); setActiveTab('learn'); }}
         />
       );
     }
@@ -1134,11 +1105,15 @@ export default function App() {
     if (currentScreen === 'charactersSystem') {
       return (
         <CharactersSystemScreen
+          key={charactersPart} // fresh scroll position when Part 1 hands over to Part 2
           onBack={() => { setCurrentScreen('foundations'); setActiveTab('learn'); }}
           onSelectLesson={handleSelectCharLesson}
           part={charactersPart}
           quizPassedLessons={charLessonsPassed}
           learnDone={charLearnDone}
+          onContinue={charactersPart === 1
+            ? () => setCharactersPart(2)
+            : handleContinueToJourney}
         />
       );
     }
@@ -1292,6 +1267,7 @@ export default function App() {
             : () => setCurrentScreen('foundationsPinyin')}
           onSelectLesson={handleSelectPinyinLesson}
           onFinalQuiz={handlePinyinFinalQuiz}
+          onContinue={() => { setCharactersPart(1); setCurrentScreen('charactersSystem'); }}
           quizPassedLessons={pinyinQuizPassed}
           pinyinStageProgress={pinyinStageProgress}
         />

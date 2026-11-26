@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
-import { speakPinyin } from '../../utils/tts';
+import { speakPinyin, speakChinese } from '../../utils/tts';
 import { startRecording, stopAndTranscribe, calculateAccuracy, watchSilence } from '../../utils/speechRecognition';
 import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE, SUCCESS, ERROR } from '../../constants/colors';
 
@@ -22,15 +22,17 @@ export default function PinyinRecordExercise({ exercise, onCorrect, onWrong, noA
   const [attempts,     setAttempts]     = useState(0);
   const [bestAccuracy, setBestAccuracy] = useState(0);
 
+  // A word with no recording of its own (爬山, 西瓜…) is read from its characters.
+  const playAudio = () => {
+    if (audio_key) speakPinyin(audio_key);
+    else if (chinese) speakChinese(chinese, 'female', syllable);
+    else if (syllable) speakPinyin(syllable);
+  };
+
   // Auto-play audio for listen_record exercises (unless disabled)
   useEffect(() => {
-    if (!noAutoPlay && type === 'listen_record') {
-      const key = audio_key || syllable;
-      if (key) speakPinyin(key);
-    }
+    if (!noAutoPlay && type === 'listen_record') playAudio();
   }, []);
-
-  const playAudio = () => speakPinyin(audio_key || syllable);
 
   const handleTryAgain = () => {
     setResult(null);
