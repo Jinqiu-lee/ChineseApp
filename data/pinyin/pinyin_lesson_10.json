@@ -96,6 +96,40 @@
             "word": "女",
             "meaning": "woman / female",
             "emoji": "👩"
+          },
+          {
+            "pinyin": "pó",
+            "note": "o — (grandma (maternal))",
+            "audio_key": "po2",
+            "word": "外婆",
+            "word_pinyin": "wàipó",
+            "meaning": "grandma (maternal)",
+            "emoji": "👵"
+          },
+          {
+            "pinyin": "me",
+            "note": "e — (what)",
+            "word": "什么",
+            "word_pinyin": "shénme",
+            "meaning": "what",
+            "emoji": "❓",
+            "audio_key": "me0"
+          },
+          {
+            "pinyin": "yī",
+            "note": "i — (one)",
+            "audio_key": "yi1",
+            "word": "一",
+            "meaning": "one",
+            "emoji": "1️⃣"
+          },
+          {
+            "pinyin": "wǔ",
+            "note": "u — (five)",
+            "audio_key": "wu3",
+            "word": "五",
+            "meaning": "five",
+            "emoji": "5️⃣"
           }
         ]
       },
@@ -118,7 +152,68 @@
             "word": "儿子",
             "word_pinyin": "érzi",
             "meaning": "son",
-            "emoji": "👶🏻"
+            "emoji": "👶🏻",
+            "word_audio_key": "erzi2"
+          },
+          {
+            "pinyin": "ài",
+            "note": "ai — (love)",
+            "audio_key": "ai4_word",
+            "word": "爱",
+            "meaning": "love",
+            "emoji": "❤️"
+          },
+          {
+            "pinyin": "bēi",
+            "note": "ei — (cup)",
+            "audio_key": "bei1",
+            "word": "杯子",
+            "word_pinyin": "bēizi",
+            "meaning": "cup",
+            "emoji": "🥤"
+          },
+          {
+            "pinyin": "huī",
+            "note": "ui — (grey)",
+            "audio_key": "hui1",
+            "word": "灰色",
+            "word_pinyin": "huīsè",
+            "meaning": "grey",
+            "emoji": "🩶"
+          },
+          {
+            "pinyin": "māo",
+            "note": "ao — (cat)",
+            "audio_key": "mao1",
+            "word": "猫",
+            "meaning": "cat",
+            "emoji": "🐱"
+          },
+          {
+            "pinyin": "yóu",
+            "note": "iu — (swim)",
+            "word": "游泳",
+            "word_pinyin": "yóuyǒng",
+            "meaning": "swim",
+            "emoji": "🏊",
+            "audio_key": "you2"
+          },
+          {
+            "pinyin": "jiě",
+            "note": "ie — (older sister)",
+            "audio_key": "jie3",
+            "word": "姐",
+            "meaning": "older sister",
+            "emoji": "👩"
+          },
+          {
+            "pinyin": "yuè",
+            "note": "üe — (January)",
+            "audio_key": "yue4",
+            "word": "一月",
+            "word_pinyin": "yīyuè",
+            "meaning": "January",
+            "emoji": "📅"
           }
         ]
       },
@@ -173,6 +268,30 @@
             "word": "东",
             "meaning": "east",
             "emoji": "🌅"
+          },
+          {
+            "pinyin": "shān",
+            "note": "an — (mountain)",
+            "audio_key": "shan1",
+            "word": "山",
+            "meaning": "mountain",
+            "emoji": "⛰️"
+          },
+          {
+            "pinyin": "yún",
+            "note": "ün — (cloud)",
+            "audio_key": "yun2",
+            "word": "云",
+            "meaning": "cloud",
+            "emoji": "☁️"
+          },
+          {
+            "pinyin": "shàng",
+            "note": "ang — (up)",
+            "audio_key": "shang4",
+            "word": "上",
+            "meaning": "up",
+            "emoji": "⬆️"
           }
         ]
       },
@@ -202,6 +321,62 @@
             "audio_key": "guan1",
             "word": "关",
             "meaning": "close / turn off"
+          },
+          {
+            "pinyin": "xià",
+            "note": "ia — (down)",
+            "audio_key": "xia4",
+            "word": "下",
+            "meaning": "down",
+            "emoji": "⬇️"
+          },
+          {
+            "pinyin": "xiǎo",
+            "note": "iao — (small)",
+            "audio_key": "xiao3",
+            "word": "小",
+            "meaning": "small",
+            "emoji": "🐜"
+          },
+          {
+            "pinyin": "jiàn",
+            "note": "ian — (see)",
+            "word": "见",
+            "meaning": "see",
+            "emoji": "👀",
+            "audio_key": "jian4"
+          },
+          {
+            "pinyin": "xiǎng",
+            "note": "iang — (think / want)",
+            "word": "想",
+            "meaning": "think / want",
+            "emoji": "💭",
+            "audio_key": "xiang3"
+          },
+          {
+            "pinyin": "huā",
+            "note": "ua — (flower)",
+            "audio_key": "hua1",
+            "word": "花",
+            "meaning": "flower",
+            "emoji": "🌸"
+          },
+          {
+            "pinyin": "huáng",
+            "note": "uang — (yellow)",
+            "audio_key": "huang2",
+            "word": "黄",
+            "meaning": "yellow",
+            "emoji": "💛"
+          },
+          {
+            "pinyin": "yuán",
+            "note": "üan — (round)",
+            "audio_key": "yuan2",
+            "word": "圆",
+            "meaning": "round",
+            "emoji": "⭕"
           }
         ]
       },
@@ -483,6 +658,256 @@
         "er",
         "ei"
       ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "pó",
+      "audio_key": "po2",
+      "correct": "o",
+      "choices": [
+        "u",
+        "i",
+        "a",
+        "o"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "yī",
+      "audio_key": "yi1",
+      "correct": "i",
+      "choices": [
+        "ü",
+        "e",
+        "o",
+        "i"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "wǔ",
+      "audio_key": "wu3",
+      "correct": "u",
+      "choices": [
+        "i",
+        "o",
+        "e",
+        "u"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "ài",
+      "audio_key": "ai4",
+      "correct": "ai",
+      "choices": [
+        "ai",
+        "ao",
+        "ou",
+        "iu"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "bēi",
+      "audio_key": "bei1",
+      "correct": "ei",
+      "choices": [
+        "iu",
+        "ei",
+        "ou",
+        "ai"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "huī",
+      "audio_key": "hui1",
+      "correct": "ui",
+      "choices": [
+        "ei",
+        "iu",
+        "ai",
+        "ui"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "māo",
+      "audio_key": "mao1",
+      "correct": "ao",
+      "choices": [
+        "ai",
+        "iu",
+        "ou",
+        "ao"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "jiě",
+      "audio_key": "jie3",
+      "correct": "ie",
+      "choices": [
+        "er",
+        "üe",
+        "ie"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "yuè",
+      "audio_key": "yue4",
+      "correct": "üe",
+      "choices": [
+        "er",
+        "ie",
+        "üe"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "shān",
+      "audio_key": "shan1",
+      "correct": "an",
+      "choices": [
+        "ang",
+        "an",
+        "in",
+        "ün"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "yún",
+      "audio_key": "yun2",
+      "correct": "ün",
+      "choices": [
+        "un",
+        "ün",
+        "en",
+        "an"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "shàng",
+      "audio_key": "shang4",
+      "correct": "ang",
+      "choices": [
+        "ong",
+        "eng",
+        "an",
+        "ang"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "xià",
+      "audio_key": "xia4",
+      "correct": "ia",
+      "choices": [
+        "iang",
+        "iong",
+        "ian",
+        "ia"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "xiǎo",
+      "audio_key": "xiao3",
+      "correct": "iao",
+      "choices": [
+        "iao",
+        "ian",
+        "iang",
+        "iong"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "huā",
+      "audio_key": "hua1",
+      "correct": "ua",
+      "choices": [
+        "uang",
+        "ua",
+        "uo",
+        "uai"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "huáng",
+      "audio_key": "huang2",
+      "correct": "uang",
+      "choices": [
+        "uan",
+        "uai",
+        "uang",
+        "ua"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "yuán",
+      "audio_key": "yuan2",
+      "correct": "üan",
+      "choices": [
+        "üan",
+        "uan",
+        "ua",
+        "uo"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "me",
+      "audio_key": "me0",
+      "correct": "e",
+      "choices": [
+        "u",
+        "i",
+        "ü",
+        "e"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "yóu",
+      "audio_key": "you2",
+      "correct": "iu",
+      "choices": [
+        "ui",
+        "ai",
+        "ao",
+        "iu"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "jiàn",
+      "audio_key": "jian4",
+      "correct": "ian",
+      "choices": [
+        "iong",
+        "ia",
+        "ian",
+        "iang"
+      ]
+    },
+    {
+      "type": "listen_final",
+      "syllable": "xiǎng",
+      "audio_key": "xiang3",
+      "correct": "iang",
+      "choices": [
+        "iang",
+        "ian",
+        "ia",
+        "iong"
+      ]
     }
   ],
   "stage2_pool": [
@@ -685,6 +1110,114 @@
       "audio_key": "ji1",
       "meaning": "chicken",
       "chinese": "鸡"
+    },
+    {
+      "syllable": "wàipó",
+      "meaning": "grandma (maternal)",
+      "chinese": "外婆"
+    },
+    {
+      "syllable": "shénme",
+      "meaning": "what",
+      "chinese": "什么"
+    },
+    {
+      "syllable": "ài",
+      "audio_key": "ai4_word",
+      "meaning": "love",
+      "chinese": "爱"
+    },
+    {
+      "syllable": "bēizi",
+      "meaning": "cup",
+      "chinese": "杯子"
+    },
+    {
+      "syllable": "huīsè",
+      "meaning": "grey",
+      "chinese": "灰色"
+    },
+    {
+      "syllable": "māo",
+      "audio_key": "mao1",
+      "meaning": "cat",
+      "chinese": "猫"
+    },
+    {
+      "syllable": "yóuyǒng",
+      "meaning": "swim",
+      "chinese": "游泳"
+    },
+    {
+      "syllable": "jiě",
+      "audio_key": "jie3",
+      "meaning": "older sister",
+      "chinese": "姐"
+    },
+    {
+      "syllable": "yīyuè",
+      "meaning": "January",
+      "chinese": "一月"
+    },
+    {
+      "syllable": "shān",
+      "audio_key": "shan1",
+      "meaning": "mountain",
+      "chinese": "山"
+    },
+    {
+      "syllable": "yún",
+      "audio_key": "yun2",
+      "meaning": "cloud",
+      "chinese": "云"
+    },
+    {
+      "syllable": "shàng",
+      "audio_key": "shang4",
+      "meaning": "up",
+      "chinese": "上"
+    },
+    {
+      "syllable": "xià",
+      "audio_key": "xia4",
+      "meaning": "down",
+      "chinese": "下"
+    },
+    {
+      "syllable": "xiǎo",
+      "audio_key": "xiao3",
+      "meaning": "small",
+      "chinese": "小"
+    },
+    {
+      "syllable": "jiàn",
+      "meaning": "see",
+      "chinese": "见",
+      "audio_key": "jian4"
+    },
+    {
+      "syllable": "xiǎng",
+      "meaning": "think / want",
+      "chinese": "想",
+      "audio_key": "xiang3"
+    },
+    {
+      "syllable": "huā",
+      "audio_key": "hua1",
+      "meaning": "flower",
+      "chinese": "花"
+    },
+    {
+      "syllable": "huáng",
+      "audio_key": "huang2",
+      "meaning": "yellow",
+      "chinese": "黄"
+    },
+    {
+      "syllable": "yuán",
+      "audio_key": "yuan2",
+      "meaning": "round",
+      "chinese": "圆"
     }
   ],
   "stage2_all_words": true,
@@ -832,7 +1365,7 @@
         "4"
       ],
       "hint": "Before T4, 一 rises",
-      "pinyin_hint": "yī + gè",
+      "pinyin_hint": "yi + gè",
       "word": "一个",
       "focus": 0,
       "spoken_pinyin": "yí gè",
@@ -849,7 +1382,7 @@
         "4"
       ],
       "hint": "Before T4, 不 rises",
-      "pinyin_hint": "bù + duì",
+      "pinyin_hint": "bu + duì",
       "word": "不对",
       "focus": 0,
       "spoken_pinyin": "bú duì",
@@ -858,13 +1391,242 @@
     {
       "type": "neutral_choice",
       "prompt": "妈妈 māma — 2nd syllable is...",
-      "correct": "neutral tone",
+      "correct": "ma",
       "pinyin_hint": "māma",
       "choices": [
-        "neutral tone",
-        "1st tone",
-        "2nd tone",
-        "4th tone"
+        "ma",
+        "mā",
+        "má",
+        "mà"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "pó",
+      "correct": "o",
+      "choices": [
+        "e",
+        "a",
+        "o",
+        "ü"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "me",
+      "correct": "e",
+      "choices": [
+        "a",
+        "o",
+        "i",
+        "e"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "yī",
+      "correct": "i",
+      "choices": [
+        "e",
+        "i",
+        "u",
+        "a"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "wǔ",
+      "correct": "u",
+      "choices": [
+        "u",
+        "i",
+        "ü",
+        "o"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "ài",
+      "correct": "ai",
+      "choices": [
+        "ou",
+        "ei",
+        "ao",
+        "ai"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "bēi",
+      "correct": "ei",
+      "choices": [
+        "ui",
+        "ei",
+        "iu",
+        "ao"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "huī",
+      "correct": "ui",
+      "choices": [
+        "iu",
+        "ei",
+        "ao",
+        "ui"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "māo",
+      "correct": "ao",
+      "choices": [
+        "ai",
+        "ou",
+        "ei",
+        "ao"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "yóu",
+      "correct": "iu",
+      "choices": [
+        "ao",
+        "ui",
+        "ai",
+        "iu"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "jiě",
+      "correct": "ie",
+      "choices": [
+        "üe",
+        "er",
+        "ie"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "yuè",
+      "correct": "üe",
+      "choices": [
+        "üe",
+        "er",
+        "ie"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "shān",
+      "correct": "an",
+      "choices": [
+        "en",
+        "an",
+        "ang",
+        "in"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "yún",
+      "correct": "ün",
+      "choices": [
+        "in",
+        "en",
+        "ün",
+        "un"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "shàng",
+      "correct": "ang",
+      "choices": [
+        "eng",
+        "ing",
+        "an",
+        "ang"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "xià",
+      "correct": "ia",
+      "choices": [
+        "iao",
+        "iong",
+        "ian",
+        "ia"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "xiǎo",
+      "correct": "iao",
+      "choices": [
+        "ia",
+        "ian",
+        "iao",
+        "iong"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "jiàn",
+      "correct": "ian",
+      "choices": [
+        "ian",
+        "iang",
+        "iong",
+        "iao"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "xiǎng",
+      "correct": "iang",
+      "choices": [
+        "iong",
+        "iao",
+        "ian",
+        "iang"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "huā",
+      "correct": "ua",
+      "choices": [
+        "ua",
+        "uo",
+        "üan",
+        "uang"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "huáng",
+      "correct": "uang",
+      "choices": [
+        "uan",
+        "uai",
+        "üan",
+        "uang"
+      ]
+    },
+    {
+      "type": "visual_final",
+      "syllable": "yuán",
+      "correct": "üan",
+      "choices": [
+        "uai",
+        "uan",
+        "üan",
+        "uang"
       ]
     }
   ],
@@ -946,7 +1708,7 @@
         "4"
       ],
       "hint": "Before T4, 一 rises",
-      "pinyin_hint": "yī + gè",
+      "pinyin_hint": "yi + gè",
       "word": "一个",
       "focus": 0,
       "spoken_pinyin": "yí gè",
@@ -963,7 +1725,7 @@
         "4"
       ],
       "hint": "Before T4, 不 rises",
-      "pinyin_hint": "bù + duì",
+      "pinyin_hint": "bu + duì",
       "word": "不对",
       "focus": 0,
       "spoken_pinyin": "bú duì",
@@ -972,13 +1734,13 @@
     {
       "type": "neutral_choice",
       "prompt": "妈妈 māma — 2nd syllable is...",
-      "correct": "neutral tone",
+      "correct": "ma",
       "pinyin_hint": "māma",
       "choices": [
-        "neutral tone",
-        "1st tone",
-        "2nd tone",
-        "4th tone"
+        "ma",
+        "mā",
+        "má",
+        "mà"
       ]
     },
     {
@@ -1161,6 +1923,147 @@
       "audio_key": "ji1",
       "chinese": "鸡",
       "meaning": "chicken"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "wàipó",
+      "meaning": "grandma (maternal)",
+      "chinese": "外婆"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "shénme",
+      "meaning": "what",
+      "chinese": "什么"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "yī",
+      "audio_key": "yi1",
+      "meaning": "one",
+      "chinese": "一"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "wǔ",
+      "audio_key": "wu3",
+      "meaning": "five",
+      "chinese": "五"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "ài",
+      "audio_key": "ai4_word",
+      "meaning": "love",
+      "chinese": "爱"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "bēizi",
+      "meaning": "cup",
+      "chinese": "杯子"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "huīsè",
+      "meaning": "grey",
+      "chinese": "灰色"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "māo",
+      "audio_key": "mao1",
+      "meaning": "cat",
+      "chinese": "猫"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "yóuyǒng",
+      "meaning": "swim",
+      "chinese": "游泳"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "jiě",
+      "audio_key": "jie3",
+      "meaning": "older sister",
+      "chinese": "姐"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "yīyuè",
+      "meaning": "January",
+      "chinese": "一月"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "shān",
+      "audio_key": "shan1",
+      "meaning": "mountain",
+      "chinese": "山"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "yún",
+      "audio_key": "yun2",
+      "meaning": "cloud",
+      "chinese": "云"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "shàng",
+      "audio_key": "shang4",
+      "meaning": "up",
+      "chinese": "上"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "xià",
+      "audio_key": "xia4",
+      "meaning": "down",
+      "chinese": "下"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "xiǎo",
+      "audio_key": "xiao3",
+      "meaning": "small",
+      "chinese": "小"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "jiàn",
+      "meaning": "see",
+      "chinese": "见",
+      "audio_key": "jian4"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "xiǎng",
+      "meaning": "think / want",
+      "chinese": "想",
+      "audio_key": "xiang3"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "huā",
+      "audio_key": "hua1",
+      "meaning": "flower",
+      "chinese": "花"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "huáng",
+      "audio_key": "huang2",
+      "meaning": "yellow",
+      "chinese": "黄"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "yuán",
+      "audio_key": "yuan2",
+      "meaning": "round",
+      "chinese": "圆"
     }
   ]
 }

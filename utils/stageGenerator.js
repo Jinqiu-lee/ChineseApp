@@ -581,7 +581,8 @@ const TONE_STRIP = {
   'ū':'u','ú':'u','ǔ':'u','ù':'u',
   'ǖ':'u','ǘ':'u','ǚ':'u','ǜ':'u',
 };
-const TONE_LABELS = ['1st tone', '2nd tone', '3rd tone', '4th tone'];
+// Tone answers are the tone numbers, drawn as tone marks (ˉ ˊ ˇ ˋ) as in the Pinyin lessons
+const TONE_CHOICES = ['1', '2', '3', '4'];
 const INITIALS_ORDERED = ['zh','ch','sh','b','p','m','f','d','t','n','l','g','k','h','j','q','x','r','z','c','s','y','w'];
 
 function detectTone(syllable) {
@@ -683,8 +684,8 @@ function makePinyinToneId(syllable, vocabItem = null) {
     syllable: syl,
     chinese: char,
     english: vocabItem?.english ?? null,
-    correct: TONE_LABELS[toneNum - 1],
-    choices: shuffle(TONE_LABELS.slice()),
+    correct: String(toneNum),
+    choices: TONE_CHOICES.slice(),
   };
 }
 

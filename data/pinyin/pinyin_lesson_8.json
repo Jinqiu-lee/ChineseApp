@@ -359,7 +359,8 @@
         "4"
       ],
       "word": "一个",
-      "focus": 0
+      "focus": 0,
+      "word_pinyin": "yi gè"
     },
     {
       "type": "listen_tone",
@@ -373,7 +374,8 @@
         "4"
       ],
       "word": "一天",
-      "focus": 0
+      "focus": 0,
+      "word_pinyin": "yi tiān"
     },
     {
       "type": "listen_tone",
@@ -387,7 +389,8 @@
         "4"
       ],
       "word": "不对",
-      "focus": 0
+      "focus": 0,
+      "word_pinyin": "bu duì"
     },
     {
       "type": "listen_tone",
@@ -401,7 +404,8 @@
         "4"
       ],
       "word": "不好",
-      "focus": 0
+      "focus": 0,
+      "word_pinyin": "bu hǎo"
     },
     {
       "type": "listen_tone",
@@ -415,7 +419,8 @@
         "4"
       ],
       "word": "第一",
-      "focus": 1
+      "focus": 1,
+      "word_pinyin": "dì yi"
     },
     {
       "type": "listen_tone",
@@ -429,7 +434,8 @@
         "4"
       ],
       "word": "一起",
-      "focus": 0
+      "focus": 0,
+      "word_pinyin": "yi qǐ"
     },
     {
       "type": "listen_tone",
@@ -443,7 +449,8 @@
         "4"
       ],
       "word": "不是",
-      "focus": 0
+      "focus": 0,
+      "word_pinyin": "bu shì"
     },
     {
       "type": "listen_tone",
@@ -457,7 +464,8 @@
         "4"
       ],
       "word": "一位",
-      "focus": 0
+      "focus": 0,
+      "word_pinyin": "yi wèi"
     },
     {
       "type": "listen_tone",
@@ -471,7 +479,8 @@
         "4"
       ],
       "word": "不能",
-      "focus": 0
+      "focus": 0,
+      "word_pinyin": "bu néng"
     },
     {
       "type": "listen_tone",
@@ -485,7 +494,8 @@
         "4"
       ],
       "word": "一次",
-      "focus": 0
+      "focus": 0,
+      "word_pinyin": "yi cì"
     },
     {
       "type": "listen_tone",
@@ -499,7 +509,8 @@
         "4"
       ],
       "word": "一千",
-      "focus": 0
+      "focus": 0,
+      "word_pinyin": "yi qiān"
     },
     {
       "type": "listen_tone",
@@ -513,7 +524,8 @@
         "4"
       ],
       "word": "不错",
-      "focus": 0
+      "focus": 0,
+      "word_pinyin": "bu cuò"
     },
     {
       "type": "listen_tone",
@@ -527,7 +539,8 @@
         "4"
       ],
       "word": "不行",
-      "focus": 0
+      "focus": 0,
+      "word_pinyin": "bu xíng"
     },
     {
       "type": "listen_tone",
@@ -541,7 +554,8 @@
         "4"
       ],
       "word": "一百",
-      "focus": 0
+      "focus": 0,
+      "word_pinyin": "yi bǎi"
     },
     {
       "type": "listen_tone",
@@ -555,7 +569,8 @@
         "4"
       ],
       "word": "十一",
-      "focus": 1
+      "focus": 1,
+      "word_pinyin": "shí yi"
     }
   ],
   "stage2_pool": [
@@ -663,7 +678,7 @@
         "4"
       ],
       "hint": "Before T4, 一 rises to 2nd tone",
-      "pinyin_hint": "yī + gè",
+      "pinyin_hint": "yi + gè",
       "word": "一个",
       "focus": 0,
       "spoken_pinyin": "yí gè",
@@ -680,7 +695,7 @@
         "4"
       ],
       "hint": "Before T1/2/3, 一 falls to 4th tone",
-      "pinyin_hint": "yī + tiān",
+      "pinyin_hint": "yi + tiān",
       "word": "一天",
       "focus": 0,
       "spoken_pinyin": "yì tiān",
@@ -697,7 +712,7 @@
         "4"
       ],
       "hint": "Before T4, 不 rises to 2nd tone",
-      "pinyin_hint": "bù + duì",
+      "pinyin_hint": "bu + duì",
       "word": "不对",
       "focus": 0,
       "spoken_pinyin": "bú duì",
@@ -714,7 +729,7 @@
         "4"
       ],
       "hint": "Before non-T4, 不 stays 4th tone",
-      "pinyin_hint": "bù + hǎo",
+      "pinyin_hint": "bu + hǎo",
       "word": "不好",
       "focus": 0,
       "spoken_pinyin": "bù hǎo",
@@ -731,7 +746,7 @@
         "4"
       ],
       "hint": "Standalone 一 keeps 1st tone",
-      "pinyin_hint": "dì yī",
+      "pinyin_hint": "dì yi",
       "word": "第一",
       "focus": 1,
       "spoken_pinyin": "dì yī",
@@ -748,7 +763,7 @@
         "4"
       ],
       "hint": "Before T3, 一→4th tone",
-      "pinyin_hint": "yī + qǐ",
+      "pinyin_hint": "yi + qǐ",
       "word": "一起",
       "focus": 0,
       "spoken_pinyin": "yì qǐ",
@@ -765,7 +780,7 @@
         "4"
       ],
       "hint": "Before T4, 不→2nd tone",
-      "pinyin_hint": "bù + shì",
+      "pinyin_hint": "bu + shì",
       "word": "不是",
       "focus": 0,
       "spoken_pinyin": "bú shì",
@@ -782,7 +797,7 @@
         "4"
       ],
       "hint": "Before T2, 一→4th tone",
-      "pinyin_hint": "yī + nián",
+      "pinyin_hint": "yi + nián",
       "word": "一年",
       "focus": 0,
       "spoken_pinyin": "yì nián"
@@ -798,7 +813,7 @@
         "4"
       ],
       "hint": "Before T2, 不 stays 4th",
-      "pinyin_hint": "bù + lái",
+      "pinyin_hint": "bu + lái",
       "word": "不来",
       "focus": 0,
       "spoken_pinyin": "bù lái",
@@ -815,7 +830,7 @@
         "4"
       ],
       "hint": "Standalone/end 一 keeps 1st tone",
-      "pinyin_hint": "shí yī",
+      "pinyin_hint": "shí yi",
       "word": "十一",
       "focus": 1,
       "spoken_pinyin": "shí yī",
@@ -889,7 +904,7 @@
         "4"
       ],
       "hint": "Before T4, 一 rises",
-      "pinyin_hint": "yī + gè",
+      "pinyin_hint": "yi + gè",
       "word": "一个",
       "focus": 0,
       "spoken_pinyin": "yí gè",
@@ -906,7 +921,7 @@
         "4"
       ],
       "hint": "Before T1, 一 falls",
-      "pinyin_hint": "yī + tiān",
+      "pinyin_hint": "yi + tiān",
       "word": "一天",
       "focus": 0,
       "spoken_pinyin": "yì tiān",
@@ -923,7 +938,7 @@
         "4"
       ],
       "hint": "Before T4, 不 rises",
-      "pinyin_hint": "bù + duì",
+      "pinyin_hint": "bu + duì",
       "word": "不对",
       "focus": 0,
       "spoken_pinyin": "bú duì",
@@ -940,7 +955,7 @@
         "4"
       ],
       "hint": "Before T3, 不 stays",
-      "pinyin_hint": "bù + hǎo",
+      "pinyin_hint": "bu + hǎo",
       "word": "不好",
       "focus": 0,
       "spoken_pinyin": "bù hǎo",
@@ -957,7 +972,7 @@
         "4"
       ],
       "hint": "Standalone stays 1st",
-      "pinyin_hint": "dì yī",
+      "pinyin_hint": "dì yi",
       "word": "第一",
       "focus": 1,
       "spoken_pinyin": "dì yī",
@@ -1033,7 +1048,8 @@
         "4"
       ],
       "word": "一个",
-      "focus": 0
+      "focus": 0,
+      "word_pinyin": "yi gè"
     },
     {
       "type": "listen_tone",
@@ -1047,7 +1063,8 @@
         "4"
       ],
       "word": "一天",
-      "focus": 0
+      "focus": 0,
+      "word_pinyin": "yi tiān"
     },
     {
       "type": "listen_tone",
@@ -1061,7 +1078,8 @@
         "4"
       ],
       "word": "不对",
-      "focus": 0
+      "focus": 0,
+      "word_pinyin": "bu duì"
     },
     {
       "type": "listen_tone",
@@ -1075,7 +1093,8 @@
         "4"
       ],
       "word": "不好",
-      "focus": 0
+      "focus": 0,
+      "word_pinyin": "bu hǎo"
     },
     {
       "type": "listen_tone",
@@ -1089,7 +1108,8 @@
         "4"
       ],
       "word": "第一",
-      "focus": 1
+      "focus": 1,
+      "word_pinyin": "dì yi"
     }
   ],
   "stage4_pool": [

@@ -226,38 +226,38 @@ export const PINYIN_AUDIO = {
   'ma4':         require('../assets/audio/pinyin/tones/ma4.mp3'),
   'mai3':        require('../assets/audio/pinyin/tones/mai3.mp3'),
   'mei4_mei0':   require('../assets/audio/pinyin/tones/mei4_mei0.mp3'),
-  'nar3':        require('../assets/audio/pinyin/tones/nar3.mp3'),
-  'nar4':        require('../assets/audio/pinyin/tones/nar4.mp3'),
+  'nar3':        require('../assets/audio/pinyin/tones/nar3.wav'),
+  'nar4':        require('../assets/audio/pinyin/tones/nar4.wav'),
   'neng2':       require('../assets/audio/pinyin/tones/neng2.mp3'),
   'nuer2':       require('../assets/audio/pinyin/tones/nuer2.mp3'),
   'pengyou2':    require('../assets/audio/pinyin/tones/pengyou2.mp3'),
   'piaoliang4':  require('../assets/audio/pinyin/tones/piaoliang4.mp3'),
-  'qian2':       require('../assets/audio/pinyin/tones/qian2.mp3'),
+  'qian2':       require('../assets/audio/pinyin/tones/qian2.wav'),
   'qu4':         require('../assets/audio/pinyin/tones/qu4.mp3'),
   're4':         require('../assets/audio/pinyin/tones/re4.mp3'),
   'renshi4':     require('../assets/audio/pinyin/tones/renshi4.mp3'),
   'san1':        require('../assets/audio/pinyin/tones/san1.mp3'),
-  'shang4':      require('../assets/audio/pinyin/tones/shang4.mp3'),
+  'shang4':      require('../assets/audio/pinyin/tones/shang4.wav'),
   'shao3':       require('../assets/audio/pinyin/tones/shao3.mp3'),
   'shihou2':     require('../assets/audio/pinyin/tones/shihou2.mp3'),
   'shui3':       require('../assets/audio/pinyin/tones/shui3.mp3'),
   'shuiguo3':    require('../assets/audio/pinyin/tones/shuiguo3.mp3'),
-  'shuo1':       require('../assets/audio/pinyin/tones/shuo1.mp3'),
+  'shuo1':       require('../assets/audio/pinyin/tones/shuo1.wav'),
   'si4':         require('../assets/audio/pinyin/tones/si4.mp3'),
   'tai4':        require('../assets/audio/pinyin/tones/tai4.mp3'),
   'tianqi4':     require('../assets/audio/pinyin/tones/tianqi4.mp3'),
-  'wu3':         require('../assets/audio/pinyin/tones/wu3.mp3'),
+  'wu3':         require('../assets/audio/pinyin/tones/wu3.wav'),
   'xia4':        require('../assets/audio/pinyin/tones/xia4.mp3'),
   'xianzai4':    require('../assets/audio/pinyin/tones/xianzai4.mp3'),
   'xie3':        require('../assets/audio/pinyin/tones/xie3.mp3'),
   'xuexi2':      require('../assets/audio/pinyin/tones/xuexi2.mp3'),
-  'yi1':         require('../assets/audio/pinyin/tones/yi1.mp3'),
+  'yi1':         require('../assets/audio/pinyin/tones/yi1.wav'),
   'yifu1':       require('../assets/audio/pinyin/tones/yifu1.mp3'),
   'yisheng1':    require('../assets/audio/pinyin/tones/yisheng1.mp3'),
   'yizi3':       require('../assets/audio/pinyin/tones/yizi3.mp3'),
   'zai4':        require('../assets/audio/pinyin/tones/zai4.mp3'),
   'zenmeyang4':  require('../assets/audio/pinyin/tones/zenmeyang4.mp3'),
-  'zher4':       require('../assets/audio/pinyin/tones/zher4.mp3'),
+  'zher4':       require('../assets/audio/pinyin/tones/zher4.wav'),
   'zhongwu3':    require('../assets/audio/pinyin/tones/zhongwu3.mp3'),
   'zhu4':        require('../assets/audio/pinyin/tones/zhu4.mp3'),
   'zhuozi1':     require('../assets/audio/pinyin/tones/zhuozi1.mp3'),
@@ -317,7 +317,7 @@ export const PINYIN_AUDIO = {
 
   // Lesson 6
    'qiao2':  require('../assets/audio/pinyin/tones/qiao2.mp3'),  // qiáo  桥 bridge
-   'xian1':  require('../assets/audio/pinyin/tones/xian1.mp3'),  // xiān  仙 fairy
+   'xian1':  require('../assets/audio/pinyin/tones/xian1.wav'),  // xiān  先 first
    'liang2': require('../assets/audio/pinyin/tones/liang2.mp3'), // liáng 凉 cool
    'gua1':   require('../assets/audio/pinyin/tones/gua1.mp3'),   // guā   瓜 melon
    'huai4':  require('../assets/audio/pinyin/tones/huai4.mp3'),  // huài  坏 bad
@@ -685,4 +685,16 @@ export const PINYIN_AUDIO = {
   'yi1_dianr3': require('../assets/audio/pinyin/tones/yi1_dianr3.mp3'), // yīdiǎnr 一点儿 a little
   'hao3_wanr2': require('../assets/audio/pinyin/tones/hao3_wanr2.mp3'), // hǎowánr 好玩儿 fun
   'huar1':      require('../assets/audio/pinyin/tones/huar1.mp3'),      // huār  花儿 flower
+  'ni3_de0':      require('../assets/audio/pinyin/tones/ni3_de0.wav'),      // nǐ de  你的 your
+  'lai2_le0':     require('../assets/audio/pinyin/tones/lai2_le0.wav'),     // lái le  来了 has come
+  'hua4_huar4':   require('../assets/audio/pinyin/tones/hua4_huar4.wav'),   // huà huàr 画画儿 draw
+  'xiao3':        require('../assets/audio/pinyin/tones/xiao3.mp3'),        // xiǎo  小 small
+  'xiao3_niaor3': require('../assets/audio/pinyin/tones/xiao3_niaor3.wav'), // xiǎo niǎor 小鸟儿 little bird
+  // Single characters re-recorded for the Pinyin lessons
+  'yin2':        require('../assets/audio/pinyin/tones/yin2.wav'),        // yín  银 silver
+  'jian4':       require('../assets/audio/pinyin/tones/jian4.wav'),       // jiàn  见 see
+  'ai4_word':    require('../assets/audio/pinyin/tones/ai4_word.wav'),    // ài  爱 love
+  'you2':        require('../assets/audio/pinyin/tones/you2.wav'),        // yóu  游 swim
+  'xiang3':      require('../assets/audio/pinyin/tones/xiang3.wav'),      // xiǎng  想 think / want
+  'me0':         require('../assets/audio/pinyin/tones/me0.wav'),         // me  么 什么 what
 };

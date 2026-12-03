@@ -30,6 +30,18 @@ export function normalizeTyped(text) {
     .replace(/[\s'’\-0-9]/g, '');
 }
 
+// Puts a tone mark on typed letters (kan + 4 → kàn, nv + 3 → nǚ): on a or e,
+// on the o of ou, otherwise on the last vowel.
+const MARKS = { a:'āáǎà', e:'ēéěè', i:'īíǐì', o:'ōóǒò', u:'ūúǔù', 'ü':'ǖǘǚǜ' };
+export function withToneMark(letters, tone) {
+  const plain = normalizeTyped(letters).replace(/v/g, 'ü');
+  if (!tone) return plain;
+  const at = ['a', 'e'].map(v => plain.indexOf(v)).find(i => i >= 0)
+    ?? (plain.includes('ou') ? plain.indexOf('o') : Math.max(...[...plain].map((c, i) => (MARKS[c] ? i : -1))));
+  if (at == null || at < 0) return plain;
+  return plain.slice(0, at) + MARKS[plain[at]][tone - 1] + plain.slice(at + 1);
+}
+
 const TONES = [
   { tone: 1, mark: 'ˉ', color: ERROR },
   { tone: 2, mark: 'ˊ', color: WARM_ORANGE },
@@ -76,7 +88,9 @@ export default function PinyinTypeExercise({ exercise, onCorrect, onWrong, autoP
     setChecked(lettersRight && (!tone || toneChoice === tone));
   };
 
-  // The slot: typed letters on an underline, tapped to type.
+  // The slot: typed letters on an underline, tapped to type. Once a tone is
+  // picked it is marked on the letters themselves (kan → kàn).
+  const shownTyped = tone ? withToneMark(typed, toneChoice) : typed;
   const slot = (
     <TouchableOpacity
       onPress={() => inputRef.current?.focus()}
@@ -91,15 +105,16 @@ export default function PinyinTypeExercise({ exercise, onCorrect, onWrong, autoP
       ]}
     >
       <Text style={[styles.slotText, checked === true && { color: SUCCESS }, checked === false && { color: ERROR }]}>
-        {typed}{focused && checked === null ? <Text style={styles.caret}>|</Text> : null}
+        {shownTyped}{focused && checked === null ? <Text style={styles.caret}>|</Text> : null}
       </Text>
     </TouchableOpacity>
   );
 
+  // The answer with its tone on it: kàn, or the missing final àn (kàn).
   const shownAnswer = (() => {
     if (!blank) return answer;
     const { text } = blank.syllables[blank.index];
-    return `${answer}  (${text})`;
+    return `${tone ? withToneMark(answer, tone) : answer}  (${text})`;
   })();
 
   return (
@@ -235,7 +250,6 @@ export default function PinyinTypeExercise({ exercise, onCorrect, onWrong, autoP
           </Text>
           <Text style={styles.resultAnswer}>
             Answer: <Text style={styles.resultAnswerText}>{shownAnswer}</Text>
-            {tone ? `  · tone ${tone}` : ''}
             {chinese && !blank ? `  ${chinese}` : ''}
           </Text>
         </View>
@@ -270,9 +284,9 @@ const styles = StyleSheet.create({
   listenTap:  { fontSize: 13, color: SLATE_TEAL },
 
   wordCard:         { backgroundColor: CARD_WHITE, borderRadius: 16, paddingVertical: 12, alignItems: 'center', marginBottom: 14, gap: 4 },
-  wordChars:        { fontSize: 30, fontWeight: '800', color: 'rgba(28,42,68,0.45)', letterSpacing: 4 },
+  wordChars:        { fontSize: 34, fontWeight: '800', color: 'rgba(28,42,68,0.45)', letterSpacing: 4 },
   wordCharTarget:   { color: WARM_BROWN },
-  wordPinyin:       { fontSize: 22, fontWeight: '700', color: SLATE_TEAL },
+  wordPinyin:       { fontSize: 26, fontWeight: '700', color: SLATE_TEAL },
   wordPinyinTarget: { color: WARM_BROWN, fontWeight: '900' },
   pinyinRow:        { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'center', columnGap: 8, minHeight: 44 },
   sylWithSlot:      { flexDirection: 'row', alignItems: 'flex-end' },
@@ -280,7 +294,7 @@ const styles = StyleSheet.create({
   slotFocused:      { borderBottomColor: WARM_ORANGE, backgroundColor: 'rgba(224,122,50,0.10)', borderTopLeftRadius: 8, borderTopRightRadius: 8 },
   slotRight:        { borderBottomColor: SUCCESS },
   slotWrong:        { borderBottomColor: ERROR },
-  slotText:         { fontSize: 26, fontWeight: '900', color: WARM_BROWN, lineHeight: 32 },
+  slotText:         { fontSize: 30, fontWeight: '900', color: WARM_BROWN, lineHeight: 36 },
   caret:            { color: WARM_ORANGE, fontWeight: '400' },
   slotHint:         { fontSize: 12, color: SLATE_TEAL, marginTop: 8, fontStyle: 'italic' },
   hiddenInput:      { position: 'absolute', width: 1, height: 1, opacity: 0, left: -100 },

@@ -8,8 +8,9 @@ import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE, SUCCESS, ER
 //  visual_tone, visual_initial, visual_final → see syllable, pick answer
 //  sandhi_choice, neutral_choice → see text prompt, pick answer
 
-// The tone marks themselves, as on the Listen & Type tone buttons
-const TONE_MARK = { '1': 'ˉ', '2': 'ˊ', '3': 'ˇ', '4': 'ˋ', '0': '·' };
+// The tone marks themselves, as on the Listen & Type tone buttons; the neutral
+// tone has none, so its box is left empty (a space keeps the box's height)
+const TONE_MARK = { '1': 'ˉ', '2': 'ˊ', '3': 'ˇ', '4': 'ˋ', '0': ' ' };
 
 const TYPE_META = {
   listen_tone:    { instruction: '🔊 Listen, then pick the tone', showAudio: true, hideLabel: true },
@@ -29,7 +30,7 @@ const TONE_COLORS = { '1': ERROR, '2': WARM_ORANGE, '3': SUCCESS, '4': SLATE_TEA
 // tallChoices  — bigger answers in taller boxes (all practice stages)
 // playSyllable — a visual syllable is also read out, and tapping it replays (Stage 3)
 export default function PinyinLessonExercise({ exercise, onCorrect, onWrong, tallChoices = false, playSyllable = false }) {
-  const { type, syllable, audio_key, prompt, correct, choices, hint, pinyin_hint, word, focus, spoken_pinyin } = exercise;
+  const { type, syllable, audio_key, prompt, correct, choices, hint, pinyin_hint, word, focus, spoken_pinyin, word_pinyin } = exercise;
   const [selected,     setSelected]     = useState(null);
   const [answered,     setAnswered]     = useState(false);
   const [revealed,     setRevealed]     = useState(false);
@@ -135,8 +136,17 @@ export default function PinyinLessonExercise({ exercise, onCorrect, onWrong, tal
               ))}
             </Text>
           )}
+          {/* The asked syllable is shown without its tone mark (yi wèi), then
+              with it once answered (yí wèi) */}
+          {asksInWord && word_pinyin && (
+            <Text style={styles.focusPinyin}>
+              {answered
+                ? word_pinyin.split(' ').map((p, i) => (i === focus ? syllable || p : p)).join(' ')
+                : word_pinyin}
+            </Text>
+          )}
           {answered && type === 'sandhi_choice' && hint && <Text style={styles.hintText}>💡 {hint}</Text>}
-          {revealed && revealText && (
+          {revealed && revealText && !(asksInWord && word_pinyin) && (
             <View style={styles.revealedBox}>
               <Text style={styles.revealedLabel}>{revealLabel}</Text>
               <Text style={styles.revealedSyllable}>{revealText}</Text>
@@ -241,6 +251,7 @@ const styles = StyleSheet.create({
   revealedBox:     { marginTop: 6, alignItems: 'center', gap: 4 },
   focusWord:       { fontSize: 30, fontWeight: '800', color: 'rgba(28,42,68,0.45)', letterSpacing: 4, marginTop: 6 },
   focusChar:       { color: WARM_BROWN },
+  focusPinyin:     { fontSize: 20, fontWeight: '700', color: DEEP_NAVY, letterSpacing: 1, marginTop: 2 },
   revealedLabel:   { fontSize: 11, color: SLATE_TEAL, textTransform: 'uppercase', letterSpacing: 1 },
   revealedSyllable:{ fontSize: 28, fontWeight: '900', color: SLATE_TEAL, letterSpacing: 2 },
 

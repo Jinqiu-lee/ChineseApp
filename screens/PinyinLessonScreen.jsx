@@ -326,10 +326,13 @@ export default function PinyinLessonScreen({
                           <TouchableOpacity
                             style={styles.spellingWordPill}
                             // A one-character word sounds the same as its syllable, so it uses
-                            // that recording (呢 → ne0); longer words are read from the characters.
-                            onPress={() => (ex.word.length === 1 && ex.audio_key
-                              ? speakPinyin(ex.audio_key)
-                              : speakChinese(ex.word, 'female', ex.word_pinyin || ex.pinyin))}
+                            // that recording (呢 → ne0); a longer word uses its own recording
+                            // (word_audio_key) where there is one, else is read from the characters.
+                            onPress={() => (ex.word_audio_key
+                              ? speakPinyin(ex.word_audio_key)
+                              : ex.word.length === 1 && ex.audio_key
+                                ? speakPinyin(ex.audio_key)
+                                : speakChinese(ex.word, 'female', ex.word_pinyin || ex.pinyin))}
                             activeOpacity={0.75}
                           >
                             <Pic word={ex.word} emoji={ex.emoji} size={19} style={styles.spellingWordEmoji} />

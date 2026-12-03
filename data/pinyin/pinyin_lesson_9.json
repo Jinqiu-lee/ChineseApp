@@ -132,6 +132,27 @@
       "audio_key": "huar1",
       "meaning": "flower",
       "emoji": "🌸"
+    },
+    {
+      "word": "画画儿",
+      "pinyin": "huàhuàr",
+      "audio_key": "hua4_huar4",
+      "meaning": "draw a picture",
+      "emoji": "🎨"
+    },
+    {
+      "word": "小鸟儿",
+      "pinyin": "xiǎoniǎor",
+      "audio_key": "xiao3_niaor3",
+      "meaning": "little bird",
+      "emoji": "🐦"
+    },
+    {
+      "word": "一会儿",
+      "pinyin": "yíhuìr",
+      "audio_key": "yihuir4",
+      "meaning": "a moment",
+      "emoji": "⏳"
     }
   ],
   "learn_content": {
@@ -200,7 +221,7 @@
           {
             "pinyin": "nǐ de",
             "note": "你的 — de is always neutral (your)",
-            "audio_key": "de0",
+            "audio_key": "ni3_de0",
             "word": "你的",
             "word_pinyin": "nǐ de",
             "meaning": "your"
@@ -208,7 +229,7 @@
           {
             "pinyin": "lái le",
             "note": "来了 — le is always neutral (came)",
-            "audio_key": "le0",
+            "audio_key": "lai2_le0",
             "word": "来了",
             "word_pinyin": "lái le",
             "meaning": "has come"
@@ -274,7 +295,8 @@
         "3"
       ],
       "word": "妈妈",
-      "focus": 1
+      "focus": 1,
+      "word_pinyin": "mā ma"
     },
     {
       "type": "listen_tone",
@@ -288,7 +310,8 @@
         "4"
       ],
       "word": "爸爸",
-      "focus": 1
+      "focus": 1,
+      "word_pinyin": "bà ba"
     },
     {
       "type": "listen_tone",
@@ -302,7 +325,8 @@
         "3"
       ],
       "word": "哥哥",
-      "focus": 1
+      "focus": 1,
+      "word_pinyin": "gē ge"
     },
     {
       "type": "listen_tone",
@@ -316,7 +340,8 @@
         "3"
       ],
       "word": "朋友",
-      "focus": 1
+      "focus": 1,
+      "word_pinyin": "péng you"
     },
     {
       "type": "listen_tone",
@@ -390,7 +415,8 @@
         "4"
       ],
       "word": "姐姐",
-      "focus": 1
+      "focus": 1,
+      "word_pinyin": "jiě jie"
     },
     {
       "type": "listen_tone",
@@ -404,7 +430,8 @@
         "4"
       ],
       "word": "弟弟",
-      "focus": 1
+      "focus": 1,
+      "word_pinyin": "dì di"
     },
     {
       "type": "listen_tone",
@@ -418,7 +445,8 @@
         "4"
       ],
       "word": "妹妹",
-      "focus": 1
+      "focus": 1,
+      "word_pinyin": "mèi mei"
     },
     {
       "type": "listen_tone",
@@ -456,7 +484,53 @@
         "3"
       ],
       "word": "妈妈",
-      "focus": 1
+      "focus": 1,
+      "word_pinyin": "mā ma"
+    },
+    {
+      "type": "listen_tone",
+      "syllable": "huàr",
+      "audio_key": "hua4_huar4",
+      "correct": "4",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "word": "画画儿",
+      "focus": 1,
+      "word_pinyin": "huà huar"
+    },
+    {
+      "type": "listen_tone",
+      "syllable": "niǎor",
+      "audio_key": "xiao3_niaor3",
+      "correct": "3",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "word": "小鸟儿",
+      "focus": 1,
+      "word_pinyin": "xiǎo niaor"
+    },
+    {
+      "type": "listen_tone",
+      "syllable": "huìr",
+      "audio_key": "yihuir4",
+      "correct": "4",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "word": "一会儿",
+      "focus": 1,
+      "word_pinyin": "yí huir"
     }
   ],
   "stage2_pool": [
@@ -523,12 +597,14 @@
     {
       "syllable": "nǐ de",
       "meaning": "your",
-      "chinese": "你的"
+      "chinese": "你的",
+      "audio_key": "ni3_de0"
     },
     {
       "syllable": "lái le",
       "meaning": "has come",
-      "chinese": "来了"
+      "chinese": "来了",
+      "audio_key": "lai2_le0"
     },
     {
       "syllable": "nǎinai",
@@ -589,6 +665,24 @@
       "audio_key": "ji1",
       "meaning": "chicken",
       "chinese": "鸡"
+    },
+    {
+      "syllable": "huàhuàr",
+      "audio_key": "hua4_huar4",
+      "meaning": "draw a picture",
+      "chinese": "画画儿"
+    },
+    {
+      "syllable": "xiǎoniǎor",
+      "audio_key": "xiao3_niaor3",
+      "meaning": "little bird",
+      "chinese": "小鸟儿"
+    },
+    {
+      "syllable": "yíhuìr",
+      "audio_key": "yihuir4",
+      "meaning": "a moment",
+      "chinese": "一会儿"
     }
   ],
   "stage2_all_words": true,
@@ -596,61 +690,61 @@
     {
       "type": "neutral_choice",
       "prompt": "妈妈 māma — the 2nd syllable is...",
-      "correct": "neutral tone",
+      "correct": "ma",
       "pinyin_hint": "māma",
       "choices": [
-        "neutral tone",
-        "1st tone",
-        "2nd tone",
-        "4th tone"
+        "ma",
+        "mā",
+        "má",
+        "mà"
       ]
     },
     {
       "type": "neutral_choice",
       "prompt": "爸爸 bàba — the 2nd syllable is...",
-      "correct": "neutral tone",
+      "correct": "ba",
       "pinyin_hint": "bàba",
       "choices": [
-        "neutral tone",
-        "1st tone",
-        "3rd tone",
-        "4th tone"
+        "ba",
+        "bā",
+        "bǎ",
+        "bà"
       ]
     },
     {
       "type": "neutral_choice",
       "prompt": "哥哥 gēge — the 2nd syllable is...",
-      "correct": "neutral tone",
+      "correct": "ge",
       "pinyin_hint": "gēge",
       "choices": [
-        "neutral tone",
-        "1st tone",
-        "2nd tone",
-        "4th tone"
+        "ge",
+        "gē",
+        "gé",
+        "gè"
       ]
     },
     {
       "type": "neutral_choice",
       "prompt": "朋友 péngyou — 'you' is...",
-      "correct": "neutral tone",
+      "correct": "you",
       "pinyin_hint": "péngyou",
       "choices": [
-        "neutral tone",
-        "1st tone",
-        "2nd tone",
-        "3rd tone"
+        "you",
+        "yōu",
+        "yóu",
+        "yǒu"
       ]
     },
     {
       "type": "neutral_choice",
       "prompt": "的 (possessive particle) is...",
-      "correct": "neutral tone",
+      "correct": "de",
       "pinyin_hint": "de",
       "choices": [
-        "neutral tone",
-        "2nd tone",
-        "3rd tone",
-        "4th tone"
+        "de",
+        "dé",
+        "dě",
+        "dè"
       ]
     },
     {
@@ -689,49 +783,49 @@
     {
       "type": "neutral_choice",
       "prompt": "姐姐 jiějie — 2nd syllable is...",
-      "correct": "neutral tone",
+      "correct": "jie",
       "pinyin_hint": "jiějie",
       "choices": [
-        "neutral tone",
-        "2nd tone",
-        "3rd tone",
-        "4th tone"
+        "jie",
+        "jié",
+        "jiě",
+        "jiè"
       ]
     },
     {
       "type": "neutral_choice",
       "prompt": "弟弟 dìdi — 2nd syllable is...",
-      "correct": "neutral tone",
+      "correct": "di",
       "pinyin_hint": "dìdi",
       "choices": [
-        "neutral tone",
-        "1st tone",
-        "2nd tone",
-        "4th tone"
+        "di",
+        "dī",
+        "dí",
+        "dì"
       ]
     },
     {
       "type": "neutral_choice",
       "prompt": "了 (aspect particle) is...",
-      "correct": "neutral tone",
+      "correct": "le",
       "pinyin_hint": "le",
       "choices": [
-        "neutral tone",
-        "2nd tone",
-        "3rd tone",
-        "4th tone"
+        "le",
+        "lé",
+        "lě",
+        "lè"
       ]
     },
     {
       "type": "neutral_choice",
       "prompt": "吗 (question particle) is...",
-      "correct": "neutral tone",
+      "correct": "ma",
       "pinyin_hint": "ma",
       "choices": [
-        "neutral tone",
-        "1st tone",
-        "2nd tone",
-        "3rd tone"
+        "ma",
+        "mā",
+        "má",
+        "mǎ"
       ]
     },
     {
@@ -766,55 +860,88 @@
         "3",
         "4"
       ]
+    },
+    {
+      "type": "visual_tone",
+      "syllable": "huàr",
+      "correct": "4",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "type": "visual_tone",
+      "syllable": "niǎor",
+      "correct": "3",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "type": "visual_tone",
+      "syllable": "huìr",
+      "correct": "4",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
     }
   ],
   "quiz_pool": [
     {
       "type": "neutral_choice",
       "prompt": "妈妈 māma — the 2nd syllable is...",
-      "correct": "neutral tone",
+      "correct": "ma",
       "pinyin_hint": "māma",
       "choices": [
-        "neutral tone",
-        "1st tone",
-        "2nd tone",
-        "4th tone"
+        "ma",
+        "mā",
+        "má",
+        "mà"
       ]
     },
     {
       "type": "neutral_choice",
       "prompt": "爸爸 bàba — the 2nd syllable is...",
-      "correct": "neutral tone",
+      "correct": "ba",
       "pinyin_hint": "bàba",
       "choices": [
-        "neutral tone",
-        "1st tone",
-        "3rd tone",
-        "4th tone"
+        "ba",
+        "bā",
+        "bǎ",
+        "bà"
       ]
     },
     {
       "type": "neutral_choice",
       "prompt": "朋友 péngyou — 'you' is...",
-      "correct": "neutral tone",
+      "correct": "you",
       "pinyin_hint": "péngyou",
       "choices": [
-        "neutral tone",
-        "1st tone",
-        "2nd tone",
-        "3rd tone"
+        "you",
+        "yōu",
+        "yóu",
+        "yǒu"
       ]
     },
     {
       "type": "neutral_choice",
       "prompt": "的 (possessive particle) is...",
-      "correct": "neutral tone",
+      "correct": "de",
       "pinyin_hint": "de",
       "choices": [
-        "neutral tone",
-        "2nd tone",
-        "3rd tone",
-        "4th tone"
+        "de",
+        "dé",
+        "dě",
+        "dè"
       ]
     },
     {
@@ -853,25 +980,25 @@
     {
       "type": "neutral_choice",
       "prompt": "姐姐 jiějie — 2nd syllable is...",
-      "correct": "neutral tone",
+      "correct": "jie",
       "pinyin_hint": "jiějie",
       "choices": [
-        "neutral tone",
-        "2nd tone",
-        "3rd tone",
-        "4th tone"
+        "jie",
+        "jié",
+        "jiě",
+        "jiè"
       ]
     },
     {
       "type": "neutral_choice",
       "prompt": "了 (aspect particle) is...",
-      "correct": "neutral tone",
+      "correct": "le",
       "pinyin_hint": "le",
       "choices": [
-        "neutral tone",
-        "2nd tone",
-        "3rd tone",
-        "4th tone"
+        "le",
+        "lé",
+        "lě",
+        "lè"
       ]
     },
     {
@@ -897,7 +1024,8 @@
         "3"
       ],
       "word": "妈妈",
-      "focus": 1
+      "focus": 1,
+      "word_pinyin": "mā ma"
     },
     {
       "type": "listen_tone",
@@ -911,7 +1039,8 @@
         "4"
       ],
       "word": "爸爸",
-      "focus": 1
+      "focus": 1,
+      "word_pinyin": "bà ba"
     },
     {
       "type": "listen_tone",
@@ -925,7 +1054,8 @@
         "3"
       ],
       "word": "朋友",
-      "focus": 1
+      "focus": 1,
+      "word_pinyin": "péng you"
     },
     {
       "type": "listen_tone",
@@ -1036,6 +1166,27 @@
       "audio_key": "ji1",
       "chinese": "鸡",
       "meaning": "chicken"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "huàhuàr",
+      "audio_key": "hua4_huar4",
+      "chinese": "画画儿",
+      "meaning": "draw a picture"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "xiǎoniǎor",
+      "audio_key": "xiao3_niaor3",
+      "chinese": "小鸟儿",
+      "meaning": "little bird"
+    },
+    {
+      "type": "listen_record",
+      "syllable": "yíhuìr",
+      "audio_key": "yihuir4",
+      "chinese": "一会儿",
+      "meaning": "a moment"
     }
   ]
 }

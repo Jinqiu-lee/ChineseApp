@@ -3,7 +3,8 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { speakPinyin } from '../../utils/tts';
 import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE, SUCCESS, ERROR } from '../../constants/colors';
 
-const TONE_MARK = { '1': '¯', '2': '´', '3': 'ˇ', '4': '`', '0': '·' };
+// The neutral tone has no mark, so its box is left empty (a space keeps the box's height)
+const TONE_MARK = { '1': 'ˉ', '2': 'ˊ', '3': 'ˇ', '4': 'ˋ', '0': ' ' };
 
 const SUBTYPE_META = {
   tone_id:    { instruction: '🎵 What tone is this syllable?',       label: 'TONE' },
