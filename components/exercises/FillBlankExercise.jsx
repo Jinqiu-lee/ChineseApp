@@ -1,27 +1,52 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { speakAsAvatar } from '../../utils/tts';
+import { GlossSentence } from '../characters/Gloss';
 import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE, SUCCESS, ERROR } from '../../constants/colors';
 
-export default function FillBlankExercise({ exercise, onCorrect, onWrong }) {
+const HAS_CHINESE = /[\u4e00-\u9fff]/;
+
+// readAloud (Practice stages): a tapped answer is read out. Once the right one
+// is in, the full sentence can be heard with 🔊 Listen, and Continue moves on.
+// English answers and questions with no sentence to fill are not read.
+//
+// lookup (Practice stages; utils/glossary.js): every Chinese word in the
+// sentence and the answers is underlined, and tapping it shows its English.
+// The quiz passes none, so it shows no meanings.
+export default function FillBlankExercise({ exercise, onCorrect, onWrong, avatarId, readAloud = false, lookup = null }) {
   const { displayText, sentence_pinyin, correct, choices, choices_pinyin, hint } = exercise;
   const [selected, setSelected] = useState(null);
   const [answered, setAnswered] = useState(false);
   const [showContinue, setShowContinue] = useState(false);
   const [showPinyin, setShowPinyin] = useState(false);
+  const mounted = useRef(true);
+  useEffect(() => () => { mounted.current = false; }, []);
 
-  const handleSelect = (choice) => {
+  // Waits for the audio to end, but never more than 6 s, so a stuck sound
+  // can't hold up the question.
+  const say = async (text) => {
+    if (!readAloud || !text || !HAS_CHINESE.test(text)) return;
+    const limit = new Promise(resolve => setTimeout(resolve, 6000));
+    try { await Promise.race([speakAsAvatar(text, avatarId), limit]); } catch {}
+  };
+
+  const handleSelect = async (choice) => {
     if (answered) return;
     setSelected(choice);
     setAnswered(true);
-    if (choice === correct) {
-      setTimeout(() => onCorrect(), 1200);
-    } else {
+    if (choice !== correct) {
       setShowContinue(true);
+      say(choice);
+      return;
     }
+    say(choice);
+    if (readAloud) setShowContinue(true);
+    else setTimeout(() => mounted.current && onCorrect(), 1200);
   };
 
   const displayFilled   = answered ? displayText.replace('____', selected) : displayText;
   const hasBlank        = displayText.includes('____');
+  const canListen       = readAloud && answered && selected === correct && hasBlank && HAS_CHINESE.test(displayText);
   const longChoices     = (choices || []).some(c => c.length > 6);
   const veryLongChoices = (choices || []).some(c => c.length > 20);
   const choiceTextStyle = veryLongChoices
@@ -54,7 +79,11 @@ export default function FillBlankExercise({ exercise, onCorrect, onWrong }) {
       {hint && <Text style={styles.hint}>"{hint}"</Text>}
 
       <View style={styles.sentenceBox}>
-        <Text style={[styles.sentence, !hasBlank && styles.sentencePrompt]}>{displayFilled}</Text>
+        {lookup && HAS_CHINESE.test(displayFilled) ? (
+          <GlossSentence text={displayFilled} style={[styles.sentence, !hasBlank && styles.sentencePrompt]} lookup={lookup} center />
+        ) : (
+          <Text style={[styles.sentence, !hasBlank && styles.sentencePrompt]}>{displayFilled}</Text>
+        )}
         {showPinyin && sentence_pinyin ? (
           <Text style={styles.sentencePinyin}>{sentence_pinyin}</Text>
         ) : null}
@@ -62,6 +91,11 @@ export default function FillBlankExercise({ exercise, onCorrect, onWrong }) {
           <Text style={[styles.feedback, selected === correct ? styles.feedbackCorrect : styles.feedbackWrong]}>
             {selected === correct ? '✅ Correct!' : `❌  Answer: ${correct}`}
           </Text>
+        )}
+        {canListen && (
+          <TouchableOpacity style={styles.listenBtn} onPress={() => say(displayFilled)} activeOpacity={0.8}>
+            <Text style={styles.listenBtnText}>🔊 Listen</Text>
+          </TouchableOpacity>
         )}
       </View>
 
@@ -74,7 +108,12 @@ export default function FillBlankExercise({ exercise, onCorrect, onWrong }) {
             disabled={answered}
             activeOpacity={0.75}
           >
-            <Text style={choiceTextStyle}>{choice}</Text>
+            {lookup && HAS_CHINESE.test(choice) ? (
+              // The words are their own buttons: looking one up doesn't pick it.
+              <GlossSentence text={choice} style={choiceTextStyle} lookup={lookup} center />
+            ) : (
+              <Text style={choiceTextStyle}>{choice}</Text>
+            )}
             {showPinyin && choices_pinyin?.[i] ? (
               <Text style={styles.choicePinyin}>{choices_pinyin[i]}</Text>
             ) : null}
@@ -83,7 +122,7 @@ export default function FillBlankExercise({ exercise, onCorrect, onWrong }) {
       </View>
 
       {showContinue && (
-        <TouchableOpacity style={styles.continueBtn} onPress={onWrong} activeOpacity={0.85}>
+        <TouchableOpacity style={styles.continueBtn} onPress={selected === correct ? onCorrect : onWrong} activeOpacity={0.85}>
           <Text style={styles.continueBtnText}>Continue →</Text>
         </TouchableOpacity>
       )}
@@ -119,6 +158,8 @@ const styles = StyleSheet.create({
   sentencePrompt: { fontSize: 18, lineHeight: 26 },
   sentencePinyin: { fontSize: 14, color: VG.orange, fontStyle: 'italic', marginTop: 8, textAlign: 'center' },
   feedback: { fontSize: 14, marginTop: 10, fontWeight: '600' },
+  listenBtn: { marginTop: 12, paddingHorizontal: 16, paddingVertical: 8, borderRadius: 12, borderWidth: 1.5, borderColor: VG.border, backgroundColor: '#FFF8ED' },
+  listenBtnText: { fontSize: 15, fontWeight: '700', color: VG.gold },
   feedbackCorrect: { color: VG.success },
   feedbackWrong:   { color: VG.error },
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'center' },

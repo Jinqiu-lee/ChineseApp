@@ -89,19 +89,40 @@ export function Gloss({ text, meaning, style, glossStyle, onPress, align = 'cent
   );
 }
 
+// The same longest-match split as segmentForGloss, over any lookup — the
+// Journey glosses from a lesson's own word list.
+function segmentWith(text, lookup, maxUnit = 4) {
+  const out = [];
+  let i = 0;
+  while (i < text.length) {
+    let hit = null;
+    for (let len = Math.min(maxUnit, text.length - i); len >= 1; len--) {
+      const slice = text.slice(i, i + len);
+      const meaning = hasHan(slice) ? lookup(slice) : null;
+      if (meaning) { hit = { text: slice, meaning }; break; }
+    }
+    if (hit) { out.push(hit); i += hit.text.length; }
+    else { out.push({ text: text[i], meaning: null }); i += 1; }
+  }
+  return out;
+}
+
 /**
  * A sentence whose individual words can be looked up. Each unit the course can
  * gloss is underlined; tapping one shows its meaning on a line beneath the
  * sentence rather than reflowing the text under the finger.
+ *
+ * `lookup` (text → English) glosses from another word list than the
+ * Characters course; `center` centres the row.
  */
-export function GlossSentence({ text, style, glossStyle }) {
+export function GlossSentence({ text, style, glossStyle, lookup, center = false }) {
   const [shown, setShown] = useState(null);
-  const units = segmentForGloss(text || '');
+  const units = lookup ? segmentWith(text || '', lookup) : segmentForGloss(text || '');
   const ink = inkOf(style);
 
   return (
     <View>
-      <View style={s.row}>
+      <View style={[s.row, center && s.rowCenter]}>
         {units.map((u, i) =>
           u.meaning ? (
             <TouchableOpacity
@@ -119,7 +140,7 @@ export function GlossSentence({ text, style, glossStyle }) {
         )}
       </View>
       {shown && (
-        <Text style={[s.gloss, s.glossLeft, glossStyle]}>
+        <Text style={[s.gloss, !center && s.glossLeft, glossStyle]}>
           {shown.text} — {shown.meaning}
         </Text>
       )}
@@ -129,6 +150,7 @@ export function GlossSentence({ text, style, glossStyle }) {
 
 const s = StyleSheet.create({
   row:   { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' },
+  rowCenter: { justifyContent: 'center' },
   plain: { marginBottom: GLOSS_GAP + RULE_W },
   gloss: { fontSize: 13, fontWeight: '700', color: WARM_ORANGE, marginTop: 4, textAlign: 'center' },
   glossLeft: { textAlign: 'left', marginTop: 6 },

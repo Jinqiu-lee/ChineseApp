@@ -13,6 +13,7 @@ import AVATARS from '../config/avatarConfig';
 import { LEVEL_QUOTES } from '../data/emotionalContent';
 import { CHARACTER_PARTS, isCharacterPartUnlocked } from '../data/characters';
 import { DEEP_NAVY, SLATE_TEAL, WARM_ORANGE, CARD_WHITE } from '../constants/colors';
+import { DEV_UNLOCK_ALL } from '../config/devFlags';
 
 // One colour per course, picked from its background painting: the cobalt sky
 // of Pinyin's church, the oleander leaves of Characters 1, the poppies of
@@ -138,7 +139,7 @@ const FoundationsScreen = ({
               // The characters course is two halves, each its own card. The
               // second opens only once the last lesson of the first is passed.
               ...CHARACTER_PARTS.map(part => {
-                const unlocked = isCharacterPartUnlocked(part.id, charLessonsPassed);
+                const unlocked = DEV_UNLOCK_ALL || isCharacterPartUnlocked(part.id, charLessonsPassed);
                 return {
                   id: `characters${part.id}`,
                   icon: unlocked ? part.icon : '🔒',

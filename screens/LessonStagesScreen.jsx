@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import WaveBackground from '../components/WaveBackground';
 import ScreenBackground from '../components/ScreenBackground';
 import { LEVEL_SCREEN_PALETTES } from '../config/vanGoghTheme';
+import { round1StageUnlocked } from '../utils/learnParts';
 import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE, SUCCESS } from '../constants/colors';
 
 const STAGE_META = [
@@ -18,10 +19,7 @@ export default function LessonStagesScreen({ lessonData, stageProgress = [], dev
   const T = LEVEL_SCREEN_PALETTES[levelId] || LEVEL_SCREEN_PALETTES.hsk1;
   const isUnlocked = (i) => {
     if (devUnlockAll) return true;
-    if (currentRound === 1) {
-      if (i === 0 || i === 1) return !!sectionDone?.newwords;
-      return !!(sectionDone?.sentences && sectionDone?.grammar);
-    }
+    if (currentRound === 1) return round1StageUnlocked(lessonData, sectionDone, i);
     return i === 0 || stageProgress.includes(i - 1);
   };
   const isCompleted = (i) => stageProgress.includes(i);

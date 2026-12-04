@@ -14,27 +14,33 @@ import MatchPairsExercise from '../components/exercises/MatchPairsExercise';
 import SpeakExercise from '../components/exercises/SpeakExercise';
 import ImageExercise from '../components/exercises/ImageExercise';
 import PinyinExercise from '../components/exercises/PinyinExercise';
+import ListenChooseExercise from '../components/exercises/ListenChooseExercise';
+import EnglishFillExercise from '../components/exercises/EnglishFillExercise';
 import { getAvatarForLesson } from '../config/lessonAvatarMap';
 import { applyAvatarNames } from '../utils/applyAvatarNames';
 import { applyFavouriteAvatarOverride } from '../utils/favouriteAvatar';
+import { makeGlossary } from '../utils/glossary';
 
 const STAGE_NAMES = [
   'First Look', 'Listen & Choose', 'Build Sentences', 'Match & Review', 'Final Challenge',
 ];
 
-export default function StageExercisesScreen({ lessonData, levelId = 'hsk1', stageIndex, roundIndex = 0, onComplete, onNext, onBack }) {
+// earlierLessons — the level's lessons before this one, reviewed in Stage 5
+// allLessons — every Journey lesson, for the words' English underlines
+export default function StageExercisesScreen({ lessonData, earlierLessons = [], allLessons = [], levelId = 'hsk1', stageIndex, roundIndex = 0, onComplete, onNext, onBack }) {
   const T = LEVEL_SCREEN_PALETTES[levelId] || LEVEL_SCREEN_PALETTES.hsk1;
   const avatarId = getAvatarForLesson(lessonData?.topic, lessonData?.topic_chinese);
   const [displayAvatarId, setDisplayAvatarId] = useState(avatarId);
   useEffect(() => { applyFavouriteAvatarOverride(avatarId).then(setDisplayAvatarId); }, []);
   const [exercises, setExercises] = useState([]);
+  const [glossary] = useState(() => makeGlossary(lessonData, allLessons));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
 
   useEffect(() => {
     const processedData = applyAvatarNames(lessonData, avatarId);
-    const rounds = generateRounds(processedData);
+    const rounds = generateRounds(processedData, earlierLessons.map(l => applyAvatarNames(l, avatarId)));
     const round = rounds[roundIndex] || rounds[0];
     setExercises(round[stageIndex] || []);
   }, []);
@@ -154,6 +160,9 @@ export default function StageExercisesScreen({ lessonData, levelId = 'hsk1', sta
             <FillBlankExercise
               key={currentIndex}
               exercise={exercise}
+              avatarId={displayAvatarId}
+              readAloud
+              lookup={glossary}
               onCorrect={() => advance(true)}
               onWrong={() => advance(false)}
             />
@@ -188,6 +197,26 @@ export default function StageExercisesScreen({ lessonData, levelId = 'hsk1', sta
               key={currentIndex}
               exercise={exercise}
               avatarId={displayAvatarId}
+              onCorrect={() => advance(true)}
+              onWrong={() => advance(false)}
+            />
+          )}
+          {exercise.type === 'listen_choose' && (
+            <ListenChooseExercise
+              key={currentIndex}
+              exercise={exercise}
+              avatarId={displayAvatarId}
+              lookup={glossary}
+              onCorrect={() => advance(true)}
+              onWrong={() => advance(false)}
+            />
+          )}
+          {exercise.type === 'english_fill' && (
+            <EnglishFillExercise
+              key={currentIndex}
+              exercise={exercise}
+              avatarId={displayAvatarId}
+              lookup={glossary}
               onCorrect={() => advance(true)}
               onWrong={() => advance(false)}
             />

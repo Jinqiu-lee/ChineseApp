@@ -6,6 +6,7 @@ import {
   getCharacterPart, previewsForPart, lessonCountForPart, hasCharacterLesson,
 } from '../data/characters';
 import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE } from '../constants/colors';
+import { DEV_UNLOCK_ALL } from '../config/devFlags';
 
 const LESSON_COLORS = [
   '#25306B', '#1467a3', '#37CAE5', '#84A22F', '#F5DB37',
@@ -27,7 +28,7 @@ export default function CharactersSystemScreen({
 
   // Same rule as Pinyin: the first lesson of the half is open once the half
   // itself is, and every later lesson needs the one before it.
-  const isLessonUnlocked = (id) => (id === firstId ? true : quizPassedLessons.includes(id - 1));
+  const isLessonUnlocked = (id) => (DEV_UNLOCK_ALL || id === firstId ? true : quizPassedLessons.includes(id - 1));
   const isLessonCompleted = (id) => quizPassedLessons.includes(id);
   const doneInPart = quizPassedLessons.filter(id => id >= partInfo.range[0] && id <= partInfo.range[1]).length;
   const partComplete = total > 0 && doneInPart >= total;

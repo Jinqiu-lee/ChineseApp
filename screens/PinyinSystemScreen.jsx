@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import ScreenBackground from '../components/ScreenBackground';
 import AVATARS from '../config/avatarConfig';
 import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE } from '../constants/colors';
+import { DEV_UNLOCK_ALL } from '../config/devFlags';
 
 // Pinyin quote pool — keyed by avatarId, 7 quotes each (one per day of week).
 // Theme: 🏞️ Avenue — flow, rhythm, pronunciation, the path you walk.
@@ -125,7 +126,7 @@ export default function PinyinSystemScreen({ onBack, onSelectLesson, onFinalQuiz
   const selectedAvatarData = AVATARS.find(a => a.id === avatarId) || AVATARS[0];
 
   const isLessonUnlocked = (id) => {
-    if (id === 1) return true;
+    if (DEV_UNLOCK_ALL || id === 1) return true;
     return quizPassedLessons.includes(id - 1);
   };
 

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  View, Text, TouchableOpacity, StyleSheet, ActivityIndicator,
+  View, Text, TouchableOpacity, StyleSheet, ActivityIndicator, Image,
 } from 'react-native';
 import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE, SUCCESS, ERROR } from '../../constants/colors';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -16,6 +16,13 @@ function getFeedback(accuracy) {
   if (accuracy >= 80)  return { msg: 'Bravo! 🌟',        icon: '🌟', color: SLATE_TEAL,  pass: true };
   if (accuracy >= SPEECH_PASS) return { msg: 'Good! Keep practicing 👍', icon: '👍', color: WARM_BROWN, pass: true };
   return { msg: "Hmm, couldn't quite catch that 🤔", icon: '🎤', color: ERROR, pass: false };
+}
+
+// The picture for "Say this word in Chinese": a bundled photo, or an emoji.
+function PromptImage({ image }) {
+  if (image?.localAsset != null) return <Image source={image.localAsset} style={styles.promptPhoto} resizeMode="cover" />;
+  if (image?.url) return <Image source={{ uri: image.url }} style={styles.promptPhoto} resizeMode="cover" />;
+  return <Text style={styles.promptEmoji}>{image?.emoji || '🖼️'}</Text>;
 }
 
 export default function SpeakExercise({ exercise, onCorrect, onWrong, avatarId: avatarIdProp }) {
@@ -36,73 +43,19 @@ export default function SpeakExercise({ exercise, onCorrect, onWrong, avatarId: 
 
   const { subtype } = exercise;
   const isRepeat    = subtype === 'repeat';
-  const isTranslate = subtype === 'translate';
-  const isRespond   = subtype === 'respond';
+  const isTranslate = subtype === 'translate' || subtype === 'image';
+  // A picture and its English: say the word. Works like "Say this in Chinese".
+  const isImage     = subtype === 'image';
 
-  // Count Chinese characters only (exclude spaces, punctuation, ASCII).
-  function countChineseChars(str) {
-    return (str || '').replace(/[^\u4e00-\u9fff\u3400-\u4dbf]/g, '').length;
-  }
+  // The Chinese the recording is compared against
+  const expectedChinese = exercise.chinese;
+  const expectedPinyin  = exercise.pinyin;
 
-  // Returns the best display segment from a full sentence:
-  // - Splits on Chinese punctuation keeping closing punctuation with each segment
-  // - If the first segment is ≤ 4 chars, includes the next too (short openers need context)
-  // - Otherwise greedily adds segments until the next would exceed 10 chars
-  // - Never cuts mid-segment; always returns at least one complete segment
-  function getDisplaySegment(fullSentence) {
-    if (!fullSentence) return fullSentence;
-    const segments = fullSentence.split(/(?<=[，。！？])/).filter(s => s.trim());
-    if (segments.length === 0) return fullSentence;
-    if (segments.length === 1) return segments[0];
-    let result = segments[0];
-    if (countChineseChars(result) <= 4) {
-      result += segments[1];
-      return result;
-    }
-    if (countChineseChars(result) > 10) return result;
-    for (let i = 1; i < segments.length; i++) {
-      const candidate = result + segments[i];
-      if (countChineseChars(candidate) <= 10) {
-        result = candidate;
-      } else {
-        break;
-      }
-    }
-    return result;
-  }
-
-  // For respond exercises: if answerChinese is too short (< 3 chars), derive the
-  // display target from fullAnswerChinese using getDisplaySegment. Otherwise use as-is.
-  function resolveRespondTarget(ex) {
-    const shortChinese = ex.answerChinese || '';
-    if (countChineseChars(shortChinese) >= 3) {
-      return { chinese: shortChinese, pinyin: ex.answerPinyin || '' };
-    }
-    const full       = ex.fullAnswerChinese || shortChinese;
-    const fullPinyin = ex.fullAnswerPinyin  || ex.answerPinyin || '';
-
-    const displayChinese = getDisplaySegment(full);
-
-    // Match pinyin segments to however many Chinese segments were included
-    const pySegs   = fullPinyin.split(/[,，.。!！?？]/).map(s => s.trim()).filter(Boolean);
-    const segCount = Math.max(1, (displayChinese.match(/[，。！？]/g) || []).length);
-    const displayPinyin = pySegs.slice(0, segCount).join(' ');
-
-    return { chinese: displayChinese, pinyin: displayPinyin };
-  }
-
-  // The Chinese text we compare the recording against
-  const { chinese: expectedChinese, pinyin: expectedPinyin } = isRespond
-    ? resolveRespondTarget(exercise)
-    : { chinese: exercise.chinese, pinyin: exercise.pinyin };
-
-  // For respond exercises: show full answer as reference in result/review
-  const fullAnswerChinese = isRespond ? (exercise.fullAnswerChinese || exercise.answerChinese) : exercise.chinese;
-  const fullAnswerPinyin  = isRespond ? (exercise.fullAnswerPinyin  || exercise.answerPinyin)  : exercise.pinyin;
-
-  // L1/L2 show pinyin hint; L3-L5 show Chinese characters hint
-  const hskLevel = exercise.hskLevel || 1;
-  const hintShowPinyin = hskLevel <= 2;
+  // "Listen, then repeat" plays its sentence as soon as it appears. "Say this
+  // in Chinese" and the picture show English, so they wait for the hint.
+  useEffect(() => {
+    if (isRepeat && exercise.chinese) speakAsAvatar(exercise.chinese, avatarIdProp || avatarId);
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -161,9 +114,9 @@ export default function SpeakExercise({ exercise, onCorrect, onWrong, avatarId: 
 
         {/* Instruction */}
         <Text style={styles.instruction}>
-          {isRepeat   ? '🎤 Listen, then repeat in Chinese' :
-           isTranslate ? '🎤 Say this in Chinese' :
-                        '🎧 Listen to the question, then answer'}
+          {isRepeat ? '🎤 Listen, then repeat in Chinese' :
+           isImage  ? '🎤 Say this word in Chinese' :
+                      '🎤 Say this in Chinese'}
         </Text>
 
         {/* Prompt card */}
@@ -178,33 +131,22 @@ export default function SpeakExercise({ exercise, onCorrect, onWrong, avatarId: 
             </>
           )}
 
+          {isImage && <PromptImage image={exercise.image} />}
+
           {isTranslate && (
             <Text style={styles.english}>{exercise.english}</Text>
           )}
-
-          {isRespond && (
-            <>
-              <Text style={styles.questionLabel}>Question:</Text>
-              <Text style={styles.chinese}>{exercise.questionChinese}</Text>
-              <Text style={styles.pinyin}>{exercise.questionPinyin}</Text>
-              <TouchableOpacity style={styles.listenBtn} onPress={() => speakAsAvatar(exercise.questionChinese, avatarId)}>
-                <Text style={styles.listenBtnText}>🔊 Play question</Text>
-              </TouchableOpacity>
-              {exercise.answerEnglish ? (
-                <View style={styles.answerEnglishBox}>
-                  <Text style={styles.answerEnglishLabel}>Your answer:</Text>
-                  <Text style={styles.answerEnglishText}>{exercise.answerEnglish}</Text>
-                </View>
-              ) : null}
-            </>
-          )}
         </View>
 
-        {/* Hint — for translate and respond */}
-        {(isTranslate || isRespond) && (
+        {/* Hint — for translate and the picture */}
+        {isTranslate && (
           <TouchableOpacity
             style={[styles.hintToggle, showHint && styles.hintToggleOn]}
-            onPress={() => setShowHint(v => !v)}
+            onPress={() => {
+              // Opening the hint also plays the answer it gives.
+              if (!showHint) speakAsAvatar(exercise.chinese, avatarId);
+              setShowHint(v => !v);
+            }}
             activeOpacity={0.75}
           >
             <Text style={[styles.hintToggleText, showHint && styles.hintToggleTextOn]}>
@@ -219,12 +161,6 @@ export default function SpeakExercise({ exercise, onCorrect, onWrong, avatarId: 
               <>
                 <Text style={styles.hintLabel}>Pinyin:</Text>
                 <Text style={styles.hintPinyin}>{exercise.pinyin}</Text>
-              </>
-            )}
-            {isRespond && (
-              <>
-                <Text style={styles.hintLabel}>Pinyin:</Text>
-                <Text style={styles.hintPinyin}>{expectedPinyin}</Text>
               </>
             )}
           </View>
@@ -266,13 +202,6 @@ export default function SpeakExercise({ exercise, onCorrect, onWrong, avatarId: 
               <Text style={styles.recordingRefPinyin}>{exercise.pinyin}</Text>
             </>
           )}
-          {isRespond && (
-            <>
-              <Text style={styles.recordingRefLabel}>YOUR ANSWER</Text>
-              <Text style={styles.recordingRefEnglish}>{exercise.answerEnglish}</Text>
-              <Text style={styles.recordingRefPinyin}>{expectedPinyin}</Text>
-            </>
-          )}
         </View>
 
         <View style={styles.recordingCard}>
@@ -312,16 +241,10 @@ export default function SpeakExercise({ exercise, onCorrect, onWrong, avatarId: 
           <Text style={styles.resultMsg}>{feedback.msg}</Text>
 
           <View style={styles.resultAnswer}>
-            <Text style={styles.resultLabel}>{isRespond ? 'Suggested answer:' : 'Correct:'}</Text>
+            <Text style={styles.resultLabel}>Correct:</Text>
             <Text style={styles.resultChinese}>{expectedChinese}</Text>
             <Text style={styles.resultPinyin}>{expectedPinyin}</Text>
-            {isRespond && fullAnswerChinese !== expectedChinese && (
-              <Text style={styles.resultFullAnswer}>{fullAnswerChinese}</Text>
-            )}
-            {isRespond && (
-              <Text style={styles.resultEnglish}>{exercise.answerEnglish}</Text>
-            )}
-            <TouchableOpacity onPress={() => speakAsAvatar(fullAnswerChinese, avatarId)} style={styles.replayBtn}>
+            <TouchableOpacity onPress={() => speakAsAvatar(expectedChinese, avatarId)} style={styles.replayBtn}>
               <Text style={styles.replayBtnText}>🔊 Hear it</Text>
             </TouchableOpacity>
           </View>
@@ -351,23 +274,10 @@ export default function SpeakExercise({ exercise, onCorrect, onWrong, avatarId: 
       <View style={styles.container}>
         <Text style={styles.instruction}>📖 Review the pronunciation</Text>
         <View style={styles.promptCard}>
-          {isRespond && (
-            <>
-              <Text style={styles.questionLabel}>Question:</Text>
-              <Text style={[styles.chinese, { fontSize: 22 }]}>{exercise.questionChinese}</Text>
-              <Text style={styles.pinyin}>{exercise.questionPinyin}</Text>
-              <TouchableOpacity style={styles.listenBtn} onPress={() => speakAsAvatar(exercise.questionChinese, avatarId)}>
-                <Text style={styles.listenBtnText}>🔊 Play question</Text>
-              </TouchableOpacity>
-              <View style={styles.divider} />
-              <Text style={styles.questionLabel}>Answer:</Text>
-            </>
-          )}
-          <Text style={styles.chinese}>{isRespond ? fullAnswerChinese : expectedChinese}</Text>
-          <Text style={styles.pinyin}>{isRespond ? fullAnswerPinyin : expectedPinyin}</Text>
-          {isRespond && <Text style={styles.english}>{exercise.answerEnglish}</Text>}
-          {!isRespond && <Text style={styles.english}>{exercise.english}</Text>}
-          <TouchableOpacity style={styles.listenBtn} onPress={() => speakAsAvatar(isRespond ? fullAnswerChinese : expectedChinese, avatarId)}>
+          <Text style={styles.chinese}>{expectedChinese}</Text>
+          <Text style={styles.pinyin}>{expectedPinyin}</Text>
+          <Text style={styles.english}>{exercise.english}</Text>
+          <TouchableOpacity style={styles.listenBtn} onPress={() => speakAsAvatar(expectedChinese, avatarId)}>
             <Text style={styles.listenBtnText}>🔊 Play Audio</Text>
           </TouchableOpacity>
         </View>
@@ -437,11 +347,9 @@ const styles = StyleSheet.create({
     shadowColor: VG.shadow, shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.18, shadowRadius: 12, elevation: 5,
   },
-  questionLabel: { fontSize: 11, fontWeight: '700', color: VG.onCardMuted, textTransform: 'uppercase', letterSpacing: 0.8 },
   chinese: { fontSize: 26, fontWeight: '900', color: VG.onCard },
   pinyin:  { fontSize: 14, color: VG.orange, fontStyle: 'italic' },
   english: { fontSize: 16, fontWeight: '700', color: VG.onCard, textAlign: 'center' },
-  divider: { width: '100%', height: 1, backgroundColor: 'rgba(28,42,68,0.1)', marginVertical: 8 },
   listenBtn: {
     marginTop: 4, backgroundColor: '#FFF8ED',
     paddingHorizontal: 20, paddingVertical: 10, borderRadius: 12,
@@ -462,17 +370,12 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: VG.border,
     padding: 16, width: '100%', alignItems: 'center', gap: 4,
   },
+  promptPhoto: { width: 180, height: 140, borderRadius: 14, marginBottom: 10 },
+  promptEmoji: { fontSize: 72, marginBottom: 6 },
   hintLabel:   { fontSize: 11, fontWeight: '700', color: VG.gold, textTransform: 'uppercase', letterSpacing: 0.8 },
   hintPinyin:  { fontSize: 18, color: VG.cream, fontStyle: 'italic', textAlign: 'center' },
   hintChinese: { fontSize: 24, fontWeight: '900', color: VG.cream, textAlign: 'center' },
   hintEnglish: { fontSize: 14, color: VG.creamMuted, textAlign: 'center' },
-  answerEnglishBox: {
-    marginTop: 12, paddingTop: 12,
-    borderTopWidth: 1, borderTopColor: 'rgba(28,42,68,0.1)',
-    width: '100%', alignItems: 'center', gap: 2,
-  },
-  answerEnglishLabel: { fontSize: 11, fontWeight: '700', color: VG.onCardMuted, textTransform: 'uppercase', letterSpacing: 0.8 },
-  answerEnglishText:  { fontSize: 16, fontWeight: '700', color: VG.onCard, textAlign: 'center' },
 
   attemptsText: { fontSize: 13, color: VG.creamMuted },
 
@@ -534,8 +437,6 @@ const styles = StyleSheet.create({
   resultLabel:      { fontSize: 12, color: VG.onCardMuted, marginBottom: 4 },
   resultChinese:    { fontSize: 22, fontWeight: '900', color: VG.onCard },
   resultPinyin:     { fontSize: 13, color: VG.orange, fontStyle: 'italic' },
-  resultFullAnswer: { fontSize: 14, color: 'rgba(28,42,68,0.45)', textAlign: 'center', marginTop: 2 },
-  resultEnglish:    { fontSize: 13, color: VG.onCardMuted, textAlign: 'center' },
   replayBtn: {
     marginTop: 8, backgroundColor: '#FFF8ED',
     paddingHorizontal: 16, paddingVertical: 8, borderRadius: 10,

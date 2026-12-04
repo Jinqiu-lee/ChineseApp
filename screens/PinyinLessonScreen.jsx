@@ -8,6 +8,7 @@ import PinyinTypeExercise from '../components/exercises/PinyinTypeExercise';
 import { wordQuestion } from '../utils/pinyinLessonGenerator';
 import ScreenBackground from '../components/ScreenBackground';
 import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE } from '../constants/colors';
+import { DEV_UNLOCK_ALL } from '../config/devFlags';
 
 // A word's or sound's picture where one exists, else its emoji — the picture
 // takes the emoji's place at the emoji's size.
@@ -62,6 +63,7 @@ export default function PinyinLessonScreen({
   const [tryIndex,      setTryIndex]      = useState(null);  // Key Rules typing question on screen, or null
 
   const isStageUnlocked = (index) => {
+    if (DEV_UNLOCK_ALL) return true;
     if (!learnDone) return false;
     if (index === 0) return true;
     return stageProgress.includes(index - 1);

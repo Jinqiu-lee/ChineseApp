@@ -11,6 +11,7 @@ import AVATARS from '../config/avatarConfig';
 import useProgress from '../hooks/useProgress';
 import { LEVEL_WELCOME, LEVEL_QUOTES } from '../data/emotionalContent';
 import { loadQuizProgress } from '../utils/quizProgressStorage';
+import { DEV_UNLOCK_ALL } from '../config/devFlags';
 const SCROLL_KEY = 'homescreen_scroll_y';
 
 const LEVEL_CONFIG = [
@@ -321,7 +322,7 @@ export default function HomeScreen({
   })();
 
   const handleLevelPress = (level) => {
-    const isLocked = !levelState.unlockedLevels.includes(level.id);
+    const isLocked = !DEV_UNLOCK_ALL && !levelState.unlockedLevels.includes(level.id);
     if (isLocked) {
       const quest = UNLOCK_QUESTS[level.id];
       if (quest) {
@@ -407,8 +408,8 @@ export default function HomeScreen({
             <Text style={styles.sectionTitle}>📚 Lessons</Text>
             {lessons.map((lesson) => {
               const isDone        = (lessonProgress[selectedLevel.id] || []).includes(lesson.id);
-              const levelUnlocked = levelState.unlockedLevels.includes(selectedLevel.id);
-              const isLocked      = !levelUnlocked || (lesson.id > 1 && !(quizPassedLessons[selectedLevel.id] || []).includes(lesson.id - 1));
+              const levelUnlocked = DEV_UNLOCK_ALL || levelState.unlockedLevels.includes(selectedLevel.id);
+              const isLocked      = !DEV_UNLOCK_ALL && (!levelUnlocked || (lesson.id > 1 && !(quizPassedLessons[selectedLevel.id] || []).includes(lesson.id - 1)));
               return (
               <TouchableOpacity
                 key={lesson.id}
@@ -588,7 +589,7 @@ export default function HomeScreen({
           {LEVEL_CONFIG.map((level, index) => {
             const isCurrent = level.id === result.recommendedLevel;
             const isComingSoon = false;
-            const isLocked = !levelState.unlockedLevels.includes(level.id);
+            const isLocked = !DEV_UNLOCK_ALL && !levelState.unlockedLevels.includes(level.id);
             const isCompleted = levelState.completedLevels.includes(level.id);
             const isLast = index === LEVEL_CONFIG.length - 1;
             const dotColor = isCompleted ? SUCCESS : isLocked ? SLATE_TEAL : level.color;

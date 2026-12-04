@@ -18,6 +18,7 @@ import { stagesForLesson, practiceStageCount, QUIZ_LENGTH } from '../data/charac
 import { getCharacterReading, partForLesson } from '../data/characters';
 import { speakChinese } from '../utils/tts';
 import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, CARD_WHITE, SUCCESS } from '../constants/colors';
+import { DEV_UNLOCK_ALL } from '../config/devFlags';
 
 // One prominent size shared by Parts 1-3 so every animation reads the same.
 const ART = 160;
@@ -1364,7 +1365,7 @@ export default function CharacterLessonScreen({
 
       {stagesForLesson(lessonData.id).map(stage => {
         const stageDone = stagesPassed.includes(stage.index);
-        const unlocked  = learnDone && (stage.index === 0 || stagesPassed.includes(stage.index - 1));
+        const unlocked  = DEV_UNLOCK_ALL || (learnDone && (stage.index === 0 || stagesPassed.includes(stage.index - 1)));
         return (
           <TouchableOpacity
             key={stage.index}
@@ -1388,7 +1389,7 @@ export default function CharacterLessonScreen({
 
       {/* Passing every stage unlocks the lesson quiz. */}
       {(() => {
-        const unlocked = stagesPassed.length >= practiceStageCount(lessonData.id);
+        const unlocked = DEV_UNLOCK_ALL || stagesPassed.length >= practiceStageCount(lessonData.id);
         return (
           <TouchableOpacity
             style={[s.quizCta, !unlocked && s.recallLocked]}

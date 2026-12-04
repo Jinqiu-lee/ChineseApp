@@ -2,6 +2,7 @@
 const HSK1_IMAGES = require('../data/hsk1/hsk1_images/hsk1_images.json');
 const { EXERCISE_IMAGES } = require('./exerciseImages');
 const { generateWordMiniExercises, generateGrammarMiniExercises } = require('./exerciseGenerator');
+const { hasLearnParts, resolvePart } = require('./learnParts');
 
 // ── Pinyin Foundation exercises (per-lesson quiz pools) ──────────────────
 const _PINYIN_POOLS = {
@@ -437,6 +438,8 @@ function exerciseKey(ex) {
     case 'speak':           return `sp:${ex.subtype}:${ex.chinese || ex.answerChinese || ''}`;
     case 'image_exercise':  return `img:${ex.subtype}:${ex.correct || ex.chinese || ''}`;
     case 'pinyin_exercise': return `pn:${ex.subtype}:${ex.syllable ?? ''}`;
+    case 'listen_choose':   return `lc:${ex.question?.chinese ?? ''}`;
+    case 'english_fill':    return `ef:${ex.chinese ?? ''}`;
     default:                return `${ex.type}`;
   }
 }
@@ -866,110 +869,6 @@ function makeSpeakTranslate(vocabItem) {
   };
 }
 
-// Return a contextual emoji for a respond exercise based on the ANSWER text
-function getRespondEmoji(answerChinese) {
-  if (!answerChinese) return '💬';
-  const a = answerChinese;
-  // Travel by plane / airport / trip / departing urgently
-  if (/飞机|机场|旅游|旅行|出国|登机牌|护照|行李|托运|降落|我这就出发|希望还来得及/.test(a)) return '✈️';
-  // Transport / vehicle
-  if (/坐火车|坐地铁|坐公共汽车|坐公交|骑车|骑自行车|开车|打车|打的/.test(a)) return '🚗';
-  // Health / hospital / medical / surgery recovery
-  if (/医院|看病|生病|感冒|发烧|头疼|肚子疼|身体|不舒服|节食|减肥|吃药|药|治疗|检查|免疫力|康复|皮肤|禁食|手术|均衡营养.*恢复|医生说.*营养|还有什么需要注意/.test(a)) return '🏥';
-  // Date: month+day pattern
-  if (/[一二三四五六七八九十百\d]+月[一二三四五六七八九十百\d]+[号日]/.test(a)) return '📅';
-  // Weekday
-  if (/星期[一二三四五六天日]/.test(a)) return '📅';
-  // Clock / time of day
-  if (/[两一二三四五六七八九十零\d]+点/.test(a)) return '🕐';
-  // Weather / climate / season dressing
-  if (/下雨|下雪|刮风|晴天|阴天|天气|温度|冷|热|气候|保暖|穿.*衣服|加.*外套|着凉/.test(a)) return '⛅';
-  // Age / birthday
-  if (/[一二三四五六七八九十百\d]+岁|生日|年龄/.test(a)) return '🎂';
-  // Shopping / supermarket / buying
-  if (/超市|商店|购物|买东西|买.*东西|逛街|打折|多少钱|网购|顾客评价|售货员|网店/.test(a)) return '🛍️';
-  // Clothes / quality / fabric / product shopping
-  if (/外套|质量|材料|款式|耐穿|符合标准|试穿|退货|价格.*值得|这件/.test(a)) return '🛍️';
-  // Money / saving / finance / payment / invoice
-  if (/存钱|买房|消费习惯|手机支付|零钱|工资|节省|浪费|违约金|罚款|开发票|付款.*发票/.test(a)) return '💰';
-  // Cooking / food preparation / cuisine / diet
-  if (/食材|调料|菜肴|做菜|烹饪|食谱|火候|味道|营养均衡|饮食习惯|美食之道|特色.*美食|清淡.*食物|肠胃/.test(a)) return '👨‍🍳';
-  // Food / eating / drinks
-  if (/吃饭|点菜|餐厅|饭馆|水果|苹果|饺子|面条|米饭|喝.*咖啡|喝.*茶|喝.*牛奶|喝.*水|喝.*饮料/.test(a)) return '🍽️';
-  // Drinks without eating context
-  if (/喝|咖啡|茶|牛奶|果汁|饮料/.test(a)) return '🍽️';
-  // Romance / love / relationship / dating
-  if (/感情|爱情|浪漫|约会|坠入爱河|爱河|幸福.*感|体贴|珍惜.*感情|爱意|真爱/.test(a)) return '💕';
-  // Nature / environment / ecology
-  if (/森林|植物|自然|环境|污染|蓝天|白云|绿水|保护地球|生态|气温.*升|自然美景/.test(a)) return '🌿';
-  // City / urban development / smart city
-  if (/城市.*规划|城市.*发展|公共交通|绿化|宜居|城镇化|智慧城市|智能.*城市|城市.*科技|人口.*城市/.test(a)) return '🏙️';
-  // Culture / art / history / museum / exhibition
-  if (/文化|艺术|雕塑|遗产|博物馆|展览|历史|民间.*艺术|传统.*文化|书法|名著|小说.*文化/.test(a)) return '🏛️';
-  // Martial arts / performance / entertainment show
-  if (/功夫|武术|表演.*精彩|演员|演出.*精彩|魅力|出神入化/.test(a)) return '🎭';
-  // Technology / internet / AI / social media
-  if (/AI|人工智能|网络平台|直播|视频.*字幕|软件|科技.*进步|互联网|数字化|大数据/.test(a)) return '💻';
-  // Law / rights / contracts / legal
-  if (/法律|合同|维权|律师|法院|案件|诉讼|证据|受理|违约|权利.*受到|法律援助|拖延.*损失|对方.*拖延/.test(a)) return '⚖️';
-  // Business / market / sales / marketing / data analytics
-  if (/市场|销售|品牌|营销|商家|投资|利润|产品.*推广|销售策略|知名度|经济形势|数据.*分析|分析.*数据.*管理者|这批产品|产品.*合格|流程.*执行|标准.*不能|社交媒体.*商业/.test(a)) return '📊';
-  // Perseverance / goals / motivation / success / character / self-improvement
-  if (/坚持|奋斗|梦想|目标|努力.*成功|激励|克服|突破.*记录|拼搏|榜样|信心|不放弃|阳光总在风雨后|天道酬勤|坚持就是胜利|意志力|乐观.*心态|谦虚|自信|勇敢|勇气|加油|不后悔|尽力|宝贵.*经验|失败是成功之母|自豪|感到.*自豪|改变自己.*幽默|优点.*多表示|成熟|每个人生阶段|总结.*经验.*做得更好/.test(a)) return '💪';
-  // Job / career / application / work performance
-  if (/面试|加入.*团队|负责任.*人|欢迎.*团队|应聘|实习|职位|管理经验|毕业.*工作|基础研究.*成长|细心.*耐心.*问题|细心和耐心|困难问题/.test(a)) return '💼';
-  // Sports / exercise / training / healthy habits
-  if (/打篮球|踢足球|游泳|跑步|锻炼|运动|打球|骑车|健身|体育馆|训练|散步|体能|好习惯|积累.*习惯|改变.*生活方式|天天来.*活动|太累.*活动|往往来得很早|天天来/.test(a)) return '🏃';
-  // Sports match / competition
-  if (/比赛|赢|输了|冠军|足球队|篮球队|赛场|竞技/.test(a)) return '⚽';
-  // Movies / TV / entertainment
-  if (/看电影|看电视|看剧|节目|演出|电影院/.test(a)) return '🎬';
-  // Study / school / exam / growth / books
-  if (/在学校|去学校|上课|学习|复习|考试|做作业|图书馆|成绩|作业|记笔记|打好基础|学期|这本书|带.*书|阅读|读.*书|书.*吸引|是哪本书|想看.*书/.test(a)) return '📚';
-  // Language learning / communication skills
-  if (/说汉语|说中文|普通话|学中文|学汉语|母语|口音|多听多说|词汇|语感|语言.*学习|多积累|犯错误/.test(a)) return '🗣️';
-  // Communication / etiquette / social skills / explaining vocabulary
-  if (/礼貌|批评.*方式|说话.*方式|交流.*重要|沟通|批评.*意思|批评表示|解释.*一下|两个词.*对话|直接.*对话/.test(a)) return '🗣️';
-  // Friendship / bonds / keeping in touch / mutual encouragement / apology
-  if (/友谊|真正的朋友|共同进步|保持联系|互相支持|彼此理解|信任.*朋友|互相鼓励|信任你|有点抱歉|应该先听.*解释|商品值得/.test(a)) return '🤝';
-  // Work / occupation / career
-  if (/是老师|是医生|是护士|是工程师|是司机|是厨师|是律师|上班|公司|同事|工作|项目/.test(a)) return '💼';
-  // Pets / animals
-  if (/猫|狗|鸟|宠物|鱼|兔子|养了/.test(a)) return '🐾';
-  // Family members / parenting / family care
-  if (/爸爸|妈妈|哥哥|姐姐|弟弟|妹妹|爷爷|奶奶|家人|家里人|口人|父母|外婆|外公|打电话.*妈|每周.*打.*电话|家庭关系|家和万事兴|担心你.*电话|确认.*没事|妈，我知道|太累了.*时间/.test(a)) return '👨‍👩‍👧‍👦';
-  // Social responsibility / values
-  if (/社会责任|集体主义|个人主义|价值观|孝顺|家庭责任/.test(a)) return '🤲';
-  // Plans / intention / future / life direction
-  if (/打算|准备|计划|规划.*未来|找到.*方向|迷茫/.test(a)) return '🗓️';
-  // Home / house / moving / life habits
-  if (/在家|回家|家里|新家|搬家|房子|出门|养生|减少熬夜|减少压力/.test(a)) return '🏠';
-  // Location / place
-  if (/在.*里|在.*旁边|在.*附近|在.*前面|在.*后面|在北京|在上海|在中国/.test(a)) return '📍';
-  // Travel destination / abroad
-  if (/去北京|去上海|去中国|去外国|出国|去旅游|去旅行|暑假.*外婆|童年/.test(a)) return '🌏';
-  // Gifts / celebration / festival
-  if (/礼物|送给|新年|节日|庆祝|生日快乐/.test(a)) return '🎁';
-  // Identity / nationality / origin
-  if (/是中国人|是美国人|是英国人|是日本人|来自|哪国人/.test(a)) return '🌏';
-  // Name / introduction
-  if (/我叫|我的名字|我姓/.test(a)) return '👋';
-  // Positive feelings / happiness / life satisfaction / life wisdom
-  if (/很高兴|很开心|很难过|很生气|很紧张|很激动|很累|很满意|不高兴|不开心|幸福|知足常乐|满足|人生.*意义|珍惜.*阶段|轻松愉快|心满意足|感动|感动了|这让我.*感动|随着时间.*成熟|时间.*推移.*影响/.test(a)) return '😊';
-  // Hobby / likes / passion
-  if (/喜欢|爱好|兴趣/.test(a)) return '❤️';
-  // Words / meaning / vocabulary
-  if (/意思|词语|句子|发音|怎么说/.test(a)) return '📖';
-  // Homework / exam result
-  if (/做完了|做对了|考了|考得|作业做/.test(a)) return '📝';
-  // Neighbours / community
-  if (/邻居|社区/.test(a)) return '🏘️';
-  // Helping / request outcome
-  if (/帮了|帮我|谢谢你帮/.test(a)) return '🤝';
-  // Default conversational
-  return '💬';
-}
-
 // Derive HSK level (1-5) from lessonData vocabulary IDs
 function getHskLevel(lessonData) {
   const id = lessonData?.vocabulary?.[0]?.id || '';
@@ -1005,97 +904,6 @@ function sentenceAllowedForLevel(chinese, hskLevel) {
 function filterSentencesForLevel(sentences, hskLevel) {
   if (hskLevel <= 1) return sentences;
   return sentences.filter(s => sentenceAllowedForLevel(s?.chinese, hskLevel));
-}
-
-// Shorten a Chinese answer to the first clause (up to first punctuation mark)
-function shortenChinese(text, maxChars = 20) {
-  if (!text) return text;
-  const first = text.split(/[，。！？；…]|——/)[0];
-  const result = first.length > 0 ? first : text;
-  // Hard cap for long answers with no internal punctuation
-  if ([...result].length > maxChars) {
-    return [...result].slice(0, maxChars).join('');
-  }
-  return result;
-}
-
-// Shorten pinyin to match the character count of the shortened Chinese
-function shortenPinyin(pinyin, chineseLen) {
-  if (!pinyin) return pinyin;
-  const first = pinyin.split(/[,，.。!！?？;；]|——/)[0].trim();
-  const syllables = first.split(/\s+/);
-  if (syllables.length <= chineseLen) return first;
-  return syllables.slice(0, chineseLen).join(' ');
-}
-
-// Level-aware shortening for speak/respond exercises.
-// L1:   original 20-char cap.
-// L5-6: full sentence OK when it has a comma and total Chinese chars < 15.
-// L2-4 (and L5-6 fallback): first clause, hard cap at 10 Chinese chars.
-function shortenChineseForLevel(text, hskLevel) {
-  if (!text) return text;
-  if (hskLevel <= 1) return shortenChinese(text, 20);
-
-  if (hskLevel >= 5) {
-    const total = countChineseChars(text);
-    if (text.includes('，') && total > 10 && total < 15) return text;
-  }
-
-  // Take first clause
-  const firstClause = text.split(/[，。！？；…]|——/)[0] || text;
-  if (countChineseChars(firstClause) <= 10) return firstClause;
-
-  // Hard cap: accumulate characters until we reach 10 Chinese chars
-  let count = 0;
-  let result = '';
-  for (const ch of firstClause) {
-    result += ch;
-    if ((ch >= '一' && ch <= '鿿') || (ch >= '㐀' && ch <= '䶿')) {
-      count++;
-      if (count >= 10) break;
-    }
-  }
-  return result;
-}
-
-function makeSpeakRespond(qaPair, hskLevel) {
-  const shortChinese = shortenChineseForLevel(qaPair.answerChinese, hskLevel);
-  const shortPinyin  = shortenPinyin(qaPair.answerPinyin, [...shortChinese].length);
-  return {
-    type: 'speak',
-    subtype: 'respond',
-    hskLevel,
-    emoji:              getRespondEmoji(qaPair.answerChinese),
-    questionChinese:    qaPair.questionChinese,
-    questionPinyin:     qaPair.questionPinyin,
-    answerChinese:      shortChinese,
-    answerPinyin:       shortPinyin,
-    answerEnglish:      qaPair.answerEnglish,
-    fullAnswerChinese:  qaPair.answerChinese,
-    fullAnswerPinyin:   qaPair.answerPinyin,
-  };
-}
-
-// Extract consecutive A→B and B→A line pairs from dialogues as Q&A exercises
-function extractQAPairs(lessonData) {
-  const pairs = [];
-  for (const dialogue of (lessonData.dialogues || [])) {
-    const lines = dialogue.lines || [];
-    for (let i = 0; i < lines.length - 1; i++) {
-      const q = lines[i];
-      const a = lines[i + 1];
-      if (q.speaker !== a.speaker && q.chinese && a.chinese) {
-        pairs.push({
-          questionChinese: q.chinese,
-          questionPinyin:  q.pinyin  || '',
-          answerChinese:   a.chinese,
-          answerPinyin:    a.pinyin  || '',
-          answerEnglish:   a.english || '',
-        });
-      }
-    }
-  }
-  return pairs;
 }
 
 // ── Grammar / Culture content extractors ─────────────────────────────────
@@ -1436,6 +1244,83 @@ function buildMasteryRound(vocab, sentences, pool, respondOrFallback, L) {
   return [s1, s2, s3, s4, s5];
 }
 
+// ── Lesson-written practice questions ────────────────────────────────────
+// A lesson can list its own questions in `practice_questions`:
+//   listen_choose: [{ part?, question: {chinese, pinyin, english},
+//                     answer: {chinese, pinyin, english}, wrong: {…} }]
+//     — the question is played; pick the reply from two.
+//   english_fill:  [{ part?, english, chinese: '我___名字是李明。', pinyin,
+//                     answer, answer_pinyin, wrong, wrong_pinyin }]
+//     — the English is shown and the full sentence played; type the missing
+//       word, or pick it from two.
+//   say_image:     [{ part?, word, image_id?, emoji? }]
+//     — a picture and its English; say the word. Only for nouns and verbs that
+//       have a picture or a clear emoji.
+// `part` (1–3) puts a question in that Learn part's stage; without it the
+// question is used only where the whole lesson is practised (Stages 4–5).
+// Lessons without `practice_questions` get none of these.
+function findImageById(id) {
+  for (const lesson of Object.values(HSK1_IMAGES.lessons || {})) {
+    for (const [, entry] of Object.entries(lesson?.vocab_images || {})) {
+      const img = (entry.images || []).find(x => x.id === id);
+      if (img) return withLocalAsset({ ...img, color: entry.color });
+    }
+  }
+  return null;
+}
+
+function makeListenChoose(item) {
+  return {
+    type: 'listen_choose',
+    featured: true,
+    question: item.question,
+    options: shuffle([{ ...item.answer, isCorrect: true }, { ...item.wrong, isCorrect: false }]),
+  };
+}
+
+// R1 shows the two choices at once; R2 and R3 ask for the word to be typed,
+// with the two choices as the easier way out.
+function makeEnglishFill(item, roundIndex) {
+  return {
+    type: 'english_fill',
+    featured: true,
+    english: item.english,
+    chinese: item.chinese,
+    pinyin: item.pinyin || '',
+    answer: item.answer,
+    answerPinyin: item.answer_pinyin || '',
+    choices: shuffle([
+      { chinese: item.answer, pinyin: item.answer_pinyin || '' },
+      { chinese: item.wrong, pinyin: item.wrong_pinyin || '' },
+    ]),
+    startWithChoices: roundIndex === 0,
+  };
+}
+
+function makeSayImage(item, lessonData) {
+  const vocab = (lessonData.vocabulary || []).find(v => v.chinese === item.word) || {};
+  const image = (item.image_id && findImageById(item.image_id)) || (item.emoji ? { emoji: item.emoji } : null);
+  if (!image) return null;
+  return {
+    type: 'speak',
+    subtype: 'image',
+    featured: true,
+    chinese: item.word,
+    pinyin: vocab.pinyin || item.pinyin || '',
+    english: item.english || vocab.english || '',
+    image,
+  };
+}
+
+function buildLessonQuestions(lessonData, roundIndex) {
+  const q = lessonData.practice_questions || {};
+  return shuffle([
+    ...(q.listen_choose || []).map(makeListenChoose),
+    ...(q.english_fill || []).map(item => makeEnglishFill(item, roundIndex)),
+    ...(q.say_image || []).map(item => makeSayImage(item, lessonData)),
+  ].filter(Boolean));
+}
+
 // ── Quiz Round – mixed types including pinyin, no flashcards ─────────────
 export function generateQuizRound(lessonData) {
   const allVocab   = lessonData.vocabulary || [];
@@ -1443,15 +1328,9 @@ export function generateQuizRound(lessonData) {
   const phrases    = allVocab.filter(v => v.part_of_speech === 'phrase');
   const allWords   = [...newWords, ...phrases];
   const sentences  = (lessonData.key_sentences || []).filter(s => s?.chinese);
-  const qaPairs    = extractQAPairs(lessonData);
   const L          = lessonData.lesson || 5;
   const hskLevel   = getHskLevel(lessonData);
   const pool       = buildSpeakPool(allWords, sentences, hskLevel);
-
-  const respondOrFallback = (i) =>
-    qaPairs.length > 0
-      ? makeSpeakRespond(qaPairs[i % qaPairs.length], hskLevel)
-      : makeSpeakRepeat(p(pool, i));
 
   // Pinyin exercises only for HSK1
   const pinyinPool = hskLevel === 1 ? buildFoundationPinyinExercises(lessonData?.lesson) : [];
@@ -1476,10 +1355,10 @@ export function generateQuizRound(lessonData) {
     // Image exercises (2) — fall back to audio_choice if no images available
     (function() { const r = makeImageToWord(v(allWords, 2), allWords, L, 0); return r.type === 'flashcard' ? makeAudioChoice(v(allWords, 2), allWords) : r; })(),
     (function() { const r = makeWordToImage(v(allWords, 5), allWords, L, 1); return r.type === 'flashcard' ? makeAudioChoice(v(allWords, 5), allWords) : r; })(),
-    // Speaking – repeat, translate, Q&A respond (3)
+    // Speaking – repeat (2), translate (1)
     makeSpeakRepeat(p(pool, 1)),
     makeSpeakTranslate(p(pool, 3)),
-    respondOrFallback(0),
+    makeSpeakRepeat(p(pool, 5)),
     // Pinyin focus (up to 3)
     ...pinyinPick,
   ].filter(Boolean);
@@ -1487,8 +1366,93 @@ export function generateQuizRound(lessonData) {
   return shuffle(raw);
 }
 
+// ── Lessons taught in Learn parts ────────────────────────────────────────
+// Stage 1 practises New Words 1 only, Stage 2 New Words 2, Stage 3 New Words 3;
+// Stages 4 and 5 mix the whole lesson (all parts, plus the dialogue lines that
+// Rounds 2 and 3 already draw on). Stages 1–4 are 10 questions and Stage 5 is
+// 15. From a level's Lesson 2 on, Stage 5 is 8 questions from this lesson and
+// 7 reviewing the lessons before it, as in the Pinyin and Characters courses.
+// Each round keeps its own kinds of question (Round 1 recognition, Round 2
+// production, Round 3 mastery): a stage samples the round built from its part.
+export const STAGE_LENGTH = 10;
+export const FINAL_STAGE_LENGTH = 15;
+const FINAL_FROM_CURRENT = 8;
+
+// The lesson cut down to one part's words, phrases, grammar and sentences.
+function partLesson(lessonData, part, index) {
+  const { words, phrases, grammar, sentences } = resolvePart(lessonData, part);
+  const own = (list = []) => list.filter(item => item.part === index + 1);
+  const q = lessonData.practice_questions || {};
+  return {
+    ...lessonData,
+    vocabulary: [...words, ...phrases],
+    key_sentences: sentences,
+    grammar_points: grammar ? [grammar] : [],
+    dialogues: [],
+    culture_notes: [],
+    practice_questions: {
+      listen_choose: own(q.listen_choose),
+      english_fill: own(q.english_fill),
+      say_image: own(q.say_image),
+    },
+  };
+}
+
+// `count` different questions from the pool, avoiding `avoid`; repeats only
+// when the pool is too small to fill the stage. The lesson's own written
+// questions go in first, up to 40% of the stage.
+function sampleStage(pool, count, avoid = new Set()) {
+  const all = shuffle(pool.filter(Boolean));
+  const featured = all.filter(ex => ex.featured).slice(0, Math.ceil(count * 0.4));
+  const items = [...featured, ...all.filter(ex => !featured.includes(ex))];
+  const seen = new Set(avoid);
+  const out = [];
+  for (const ex of items) {
+    const k = exerciseKey(ex);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(ex);
+    if (out.length === count) return out;
+  }
+  for (let i = 0; out.length < count && items.length > 0 && i < count * 2; i++) out.push(items[i % items.length]);
+  return out;
+}
+
+function generatePartRounds(lessonData, earlierLessons) {
+  const parts = lessonData.learn_parts;
+  const partRounds = parts.map((part, i) => legacyRounds(partLesson(lessonData, part, i)));
+  const fullRounds = legacyRounds(lessonData);
+  const earlierRounds = earlierLessons.map(l => legacyRounds(l));
+
+  return [0, 1, 2].map(r => {
+    // The lesson's general pinyin drills belong to no part, so they wait for Stages 4–5.
+    const stages = [0, 1, 2].map(i => sampleStage(
+      partRounds[Math.min(i, parts.length - 1)][r].flat(),
+      STAGE_LENGTH,
+    ));
+    const whole = fullRounds[r].flat();
+    const s4 = sampleStage(whole, STAGE_LENGTH);
+    const used = new Set(s4.map(exerciseKey));
+    const s5 = earlierRounds.length > 0
+      ? shuffle([
+          ...sampleStage(whole, FINAL_FROM_CURRENT, used),
+          ...sampleStage(earlierRounds.flatMap(er => er[r].flat()), FINAL_STAGE_LENGTH - FINAL_FROM_CURRENT),
+        ])
+      : sampleStage(whole, FINAL_STAGE_LENGTH, used);
+    return [...stages, s4, s5];
+  });
+}
+
 // ── Exports ───────────────────────────────────────────────────────────────
-export function generateRounds(lessonData) {
+// earlierLessons — the lessons before this one in its level, for Stage 5's
+// review; used only by lessons taught in Learn parts.
+export function generateRounds(lessonData, earlierLessons = []) {
+  if (hasLearnParts(lessonData)) return generatePartRounds(lessonData, earlierLessons);
+  return legacyRounds(lessonData);
+}
+
+// The original five stages built from the whole lesson at once.
+function legacyRounds(lessonData) {
   const allVocab     = lessonData.vocabulary || [];
   const newWords     = allVocab.filter(v => v.part_of_speech !== 'phrase');
   const phrases      = allVocab.filter(v => v.part_of_speech === 'phrase');
@@ -1497,7 +1461,6 @@ export function generateRounds(lessonData) {
   const gramSentences = extractGrammarSentences(lessonData);
   const gramPoints   = lessonData.grammar_points || [];
   const idiomItems   = extractIdiomItems(lessonData);
-  const qaPairs      = extractQAPairs(lessonData);
   const L            = lessonData.lesson || 5;
   const hskLevel     = getHskLevel(lessonData);
 
@@ -1510,11 +1473,8 @@ export function generateRounds(lessonData) {
   // R2 & R3 speak pool includes phrases and all sentence types
   const extPool = buildSpeakPool([...allWords], [...sentences, ...gramSentences, ...idiomItems], hskLevel);
 
-  const shuffledQA = shuffle([...qaPairs]);
-  const respondOrFallback = (i) =>
-    shuffledQA.length > 0
-      ? makeSpeakRespond(shuffledQA[i % shuffledQA.length], hskLevel)
-      : makeSpeakRepeat(p(extPool, i));
+  // The slots that once held "listen to the question, then answer"
+  const respondOrFallback = (i) => makeSpeakRepeat(p(extPool, i));
 
   const rounds = [
     // R1: stages 1-2 = new words only; stages 3-5 = new words + phrases + sentences
@@ -1524,15 +1484,8 @@ export function generateRounds(lessonData) {
     buildMasteryRound(allWords, extSentences, extPool, respondOrFallback, L),
   ];
 
-  // Pinyin exercises are HSK1-only — other levels use Chinese characters, not pinyin focus
-  const pinyinPool = hskLevel === 1 ? buildFoundationPinyinExercises(lessonData?.lesson) : [];
-  if (pinyinPool.length > 0) {
-    let pIdx = 0;
-    for (const round of rounds) {
-      if (pIdx < pinyinPool.length) round[1].push(pinyinPool[pIdx++]); // stage 2
-      if (pIdx < pinyinPool.length) round[4].push(pinyinPool[pIdx++]); // stage 5
-    }
-  }
+  // Practice stages have no pinyin questions — those belong to the Pinyin
+  // course. The lesson quiz keeps its own (generateQuizRound).
 
   // Inject mini_exercises across ALL 5 stages of each round (up to 2 per stage).
   // Distributing evenly ensures the full pool is covered rather than stacking on S1/S3 only.
@@ -1547,6 +1500,12 @@ export function generateRounds(lessonData) {
       }
     }
   }
+
+  // The lesson's written practice questions (listen & choose, English → fill
+  // the blank, say the pictured word), shared across Stages 2–5 of each round.
+  rounds.forEach((round, r) => {
+    buildLessonQuestions(lessonData, r).forEach((ex, i) => round[1 + (i % 4)].push(ex));
+  });
 
   // Ensure no exercise appears more than twice within any single stage.
   for (const round of rounds) {

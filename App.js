@@ -7,7 +7,7 @@ SplashScreen.preventAutoHideAsync();
 
 // ── Developer flag ───────────────────────────────────────────
 // TODO: set to false before release
-const DEV_UNLOCK_ALL = false;
+import { DEV_UNLOCK_ALL } from './config/devFlags';
 import { logAvatarVoices } from './config/avatarVoices';
 if (DEV_UNLOCK_ALL) logAvatarVoices();
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -35,6 +35,7 @@ import ProfileScreen from './screens/ProfileScreen';
 import TabBar from './components/TabBar';
 import { checkSubscriptionStatus, initRevenueCat } from './services/RevenueCatService';
 import FoundationsScreen from './screens/FoundationsScreen';
+import { hasLearnParts, partKey, round1StageUnlocked, requiredLearnSections } from './utils/learnParts';
 import StrokeAnimatorTestScreen from './screens/StrokeAnimatorTestScreen';
 import CharactersSystemScreen from './screens/CharactersSystemScreen';
 import CharacterLessonScreen from './screens/CharacterLessonScreen';
@@ -285,7 +286,7 @@ export default function App() {
                 if ((screen === 'lesson' || screen === 'lessonStages') && levelId && lessonId) {
                   setCurrentLessonLevelId(levelId);
                   setCurrentLessonId(lessonId);
-                  if (lessonId > 3 && !(await checkSubscriptionStatus())) {
+                  if (lessonId > 3 && !(await isSubscribed())) {
                     // Subscription may have lapsed while the app was closed — re-gate
                     // instead of resuming straight into paid content.
                     setCurrentScreen('paywall');
@@ -455,6 +456,9 @@ export default function App() {
     setCurrentScreen('home');
   };
 
+  // While DEV_UNLOCK_ALL is on, paid lessons open without a subscription.
+  const isSubscribed = async () => DEV_UNLOCK_ALL || checkSubscriptionStatus();
+
   const goToLesson = (tab = 'learning', openSection = null) => {
     setLessonInitialTab(tab);
     setLessonInitialOpenSection(openSection);
@@ -463,7 +467,7 @@ export default function App() {
 
   const handleLessonPress = async (levelId, lessonId) => {
     if (lessonId > 3) {
-      const subscribed = await checkSubscriptionStatus();
+      const subscribed = await isSubscribed();
       if (!subscribed) {
         setCurrentLessonLevelId(levelId);
         setCurrentLessonId(lessonId);
@@ -741,7 +745,7 @@ export default function App() {
   const handleOpenPinyinLinkedHSKLesson = async () => {
     const lessonId = currentPinyinLessonId;
     if (lessonId > 3) {
-      const subscribed = await checkSubscriptionStatus();
+      const subscribed = await isSubscribed();
       if (!subscribed) {
         setCurrentLessonLevelId('hsk1');
         setCurrentLessonId(lessonId);
@@ -875,8 +879,32 @@ export default function App() {
       return;
     }
 
+    const lessonData = (LESSONS_BY_LEVEL[currentLessonLevelId] || LESSONS)[currentLessonId];
+    const usesParts = hasLearnParts(lessonData);
+
+    // Learn parts: stage N done, but New Words N+1 not learnt yet → "Keep Learning!" popup
+    if (usesParts && currentRound === 1 && !DEV_UNLOCK_ALL) {
+      const sd = sectionProgress[lessonKey] || {};
+      const nextPart = stageIndex + 1;
+      if (nextPart < lessonData.learn_parts.length && !sd[partKey(nextPart)]) {
+        const popupKey = `${lessonKey}:${partKey(nextPart)}_learn`;
+        if (!shownPopups.current.has(popupKey)) {
+          shownPopups.current.add(popupKey);
+          setUnlockModal({
+            title: 'Keep Learning!',
+            message: `Learn New Words ${nextPart + 1} to unlock Stage ${nextPart + 1}`,
+            primaryLabel: `Go to New Words ${nextPart + 1}`,
+            secondaryLabel: 'Later',
+            onPrimary: () => { setUnlockModal(null); goToLesson('learning', partKey(nextPart)); },
+            onSecondary: () => { setUnlockModal(null); goToLesson('practice'); },
+          });
+          return;
+        }
+      }
+    }
+
     // BEHAVIOR 2 Step A: Stage 2 complete + grammar not done → "Keep Learning!" popup
-    if (stageIndex === 1 && currentRound === 1 && !DEV_UNLOCK_ALL) {
+    if (!usesParts && stageIndex === 1 && currentRound === 1 && !DEV_UNLOCK_ALL) {
       const sd = sectionProgress[lessonKey] || {};
       if (!sd.grammar) {
         const popupKey = `${lessonKey}:stage2_grammar`;
@@ -903,9 +931,7 @@ export default function App() {
       if (DEV_UNLOCK_ALL) {
         nextUnlocked = true;
       } else if (currentRound === 1) {
-        nextUnlocked = (nextIndex === 0 || nextIndex === 1)
-          ? !!sectionDone?.newwords
-          : !!(sectionDone?.sentences && sectionDone?.grammar);
+        nextUnlocked = round1StageUnlocked(lessonData, sectionDone, nextIndex);
       } else {
         nextUnlocked = true; // Rounds 2/3: sequential
       }
@@ -931,6 +957,20 @@ export default function App() {
     });
 
     const newSections = { ...existing, [sectionKey]: true };
+
+    const lessonData = (LESSONS_BY_LEVEL[currentLessonLevelId] || LESSONS)[currentLessonId];
+
+    // Learn parts: New Words N done → straight into the Stage N it unlocks
+    const partMatch = /^part(\d+)$/.exec(sectionKey);
+    if (partMatch && currentRound === 1 && !DEV_UNLOCK_ALL) {
+      const stageIndex = Number(partMatch[1]) - 1;
+      const stageKey = `${currentLessonLevelId}_${currentLessonId}_r${currentRound}`;
+      if (!(stageProgress[stageKey] || []).includes(stageIndex)) {
+        setCurrentStageIndex(stageIndex);
+        setCurrentScreen('stageExercises');
+        return;
+      }
+    }
 
     // BEHAVIOR 1: New Words done → immediately navigate into Stage 1 (no popup)
     if (sectionKey === 'newwords' && !DEV_UNLOCK_ALL) {
@@ -986,7 +1026,7 @@ export default function App() {
     }
 
     // BEHAVIOR 3c: All 4 sections done → Round 2 unlock popup
-    if (!DEV_UNLOCK_ALL && newSections.newwords && newSections.grammar && newSections.sentences && newSections.dialogue) {
+    if (!DEV_UNLOCK_ALL && requiredLearnSections(lessonData).every(k => newSections[k])) {
       const popupKey = `${lessonKey}:round2unlock`;
       if (!shownPopups.current.has(popupKey)) {
         shownPopups.current.add(popupKey);
@@ -1011,11 +1051,13 @@ export default function App() {
     if (currentRound === 1 && !DEV_UNLOCK_ALL) {
       const lessonKey = `${currentLessonLevelId}_${currentLessonId}`;
       const done = sectionProgress[lessonKey] || {};
-      const sectionsComplete = ['newwords', 'sentences', 'grammar', 'dialogue'].filter(k => done[k]).length;
-      if (sectionsComplete < 4) {
+      const lessonData = (LESSONS_BY_LEVEL[currentLessonLevelId] || LESSONS)[currentLessonId];
+      if (!requiredLearnSections(lessonData).every(k => done[k])) {
         Alert.alert(
           'Keep Learning!',
-          'Complete New Words, Grammar, Sentences, and Dialogue in the Learning tab before advancing to Round 2.',
+          hasLearnParts(lessonData)
+            ? 'Complete New Words 1–3 and Dialogue in the Learning tab before advancing to Round 2.'
+            : 'Complete New Words, Grammar, Sentences, and Dialogue in the Learning tab before advancing to Round 2.',
           [{ text: 'OK' }]
         );
         goToLesson('learning');
@@ -1201,6 +1243,10 @@ export default function App() {
         <StageExercisesScreen
           key={currentStageIndex}
           lessonData={currentLessonData}
+          allLessons={Object.values(LESSONS_BY_LEVEL).flatMap(Object.values)}
+          earlierLessons={Object.entries(LESSONS_BY_LEVEL[currentLessonLevelId] || {})
+            .filter(([n]) => Number(n) < currentLessonId)
+            .map(([, l]) => l)}
           levelId={currentLessonLevelId}
           stageIndex={currentStageIndex}
           roundIndex={currentRound - 1}

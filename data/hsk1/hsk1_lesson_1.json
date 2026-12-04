@@ -297,22 +297,39 @@
       "part_of_speech": "particle",
       "example": "他的名字",
       "translation": "His name",
+      "examples": [
+        {
+          "chinese": "我的",
+          "pinyin": "wǒ de",
+          "english": "my"
+        },
+        {
+          "chinese": "你的",
+          "pinyin": "nǐ de",
+          "english": "your"
+        },
+        {
+          "chinese": "他的",
+          "pinyin": "tā de",
+          "english": "his"
+        }
+      ],
       "mini_exercises": [
         {
           "type": "multiple_choice",
-          "question": "What one use 的 correctly?",
-          "correct": "我的名字",
+          "question": "Which means 'your'?",
+          "correct": "你的",
           "options": [
-            "我的名字",
-            "名字的我",
-            "我名字的",
-            "的名字我"
+            "你的",
+            "我的",
+            "他的",
+            "她的"
           ],
           "option_pinyin": [
-            "wǒ de míng zi",
-            "míng zi de wǒ",
-            "wǒ míng zi de",
-            "de míng zi wǒ"
+            "nǐ de",
+            "wǒ de",
+            "tā de",
+            "tā de"
           ]
         },
         {
@@ -337,19 +354,19 @@
         },
         {
           "type": "multiple_choice",
-          "question": "Which means 'your name'?",
-          "correct": "你的名字",
+          "question": "Which means 'his'?",
+          "correct": "他的",
           "options": [
-            "你的名字",
-            "你是名字",
-            "名字你",
-            "你名字是"
+            "他的",
+            "你的",
+            "我的",
+            "是的"
           ],
           "option_pinyin": [
-            "nǐ de míng zi",
-            "nǐ shì míng zi",
-            "míng zi nǐ",
-            "nǐ míng zi shì"
+            "tā de",
+            "nǐ de",
+            "wǒ de",
+            "shì de"
           ]
         }
       ],
@@ -1931,6 +1948,300 @@
       ]
     }
   ],
+  "learn_parts": [
+    {
+      "words": [
+        "hsk1_l1_01",
+        "hsk1_l1_02",
+        "hsk1_l1_03",
+        "hsk1_l1_06",
+        "hsk1_l1_07"
+      ],
+      "phrases": [
+        "hsk1_l1_p01",
+        "hsk1_l1_p7",
+        "hsk1_l1_p8"
+      ],
+      "grammar": 3,
+      "sentences": [
+        {
+          "chinese": "你好！",
+          "pinyin": "Nǐ hǎo!",
+          "english": "Hello!"
+        },
+        {
+          "chinese": "你好吗？",
+          "pinyin": "Nǐ hǎo ma?",
+          "english": "How are you?"
+        },
+        {
+          "chinese": "我很好，你呢？",
+          "pinyin": "Wǒ hěn hǎo, nǐ ne?",
+          "english": "I'm fine, and you?"
+        }
+      ]
+    },
+    {
+      "words": [
+        "hsk1_l1_05",
+        "hsk1_l1_08",
+        "hsk1_l1_09",
+        "hsk1_l1_10"
+      ],
+      "phrases": [
+        "hsk1_l1_p02",
+        "hsk1_l1_p03",
+        "hsk1_l1_p05"
+      ],
+      "grammar": 2,
+      "sentences": [
+        {
+          "chinese": "你叫什么名字？",
+          "pinyin": "Nǐ jiào shén me míng zi?",
+          "english": "What is your name?"
+        },
+        {
+          "chinese": "我叫李明。",
+          "pinyin": "Wǒ jiào Lǐ Míng.",
+          "english": "My name is Li Ming."
+        },
+        {
+          "chinese": "我的名字叫李明。",
+          "pinyin": "Wǒ de míng zi jiào Lǐ Míng.",
+          "english": "My name is Li Ming."
+        }
+      ]
+    },
+    {
+      "words": [
+        "hsk1_l1_04",
+        "hsk1_l1_11",
+        "hsk1_l1_12",
+        "hsk1_l1_13",
+        "hsk1_l1_14"
+      ],
+      "phrases": [
+        "hsk1_l1_p04",
+        "hsk1_l1_p06"
+      ],
+      "grammar": 1,
+      "sentences": [
+        {
+          "chinese": "他是谁？",
+          "pinyin": "Tā shì shéi?",
+          "english": "Who is he?"
+        },
+        {
+          "chinese": "她是我的朋友。",
+          "pinyin": "Tā shì wǒ de péng yǒu.",
+          "english": "She is my friend."
+        },
+        {
+          "chinese": "他是好人。",
+          "pinyin": "Tā shì hǎo rén.",
+          "english": "He is a good person."
+        }
+      ]
+    }
+  ],
+  "practice_questions": {
+    "listen_choose": [
+      {
+        "part": 1,
+        "question": {
+          "chinese": "你好吗？",
+          "pinyin": "nǐ hǎo ma?",
+          "english": "How are you?"
+        },
+        "answer": {
+          "chinese": "我很好，你呢？",
+          "pinyin": "wǒ hěn hǎo, nǐ ne?",
+          "english": "I'm very well, and you?"
+        },
+        "wrong": {
+          "chinese": "你好！",
+          "pinyin": "nǐ hǎo!",
+          "english": "Hello!"
+        }
+      },
+      {
+        "part": 1,
+        "question": {
+          "chinese": "我很好，你呢？",
+          "pinyin": "wǒ hěn hǎo, nǐ ne?",
+          "english": "I'm very well, and you?"
+        },
+        "answer": {
+          "chinese": "我很好。",
+          "pinyin": "wǒ hěn hǎo.",
+          "english": "I'm very well."
+        },
+        "wrong": {
+          "chinese": "你好吗？",
+          "pinyin": "nǐ hǎo ma?",
+          "english": "How are you?"
+        }
+      },
+      {
+        "part": 2,
+        "question": {
+          "chinese": "你叫什么名字？",
+          "pinyin": "nǐ jiào shén me míng zi?",
+          "english": "What's your name?"
+        },
+        "answer": {
+          "chinese": "我叫李明。",
+          "pinyin": "wǒ jiào Lǐ Míng.",
+          "english": "My name is Li Ming."
+        },
+        "wrong": {
+          "chinese": "我很好，谢谢！",
+          "pinyin": "wǒ hěn hǎo, xiè xie!",
+          "english": "I'm very well, thank you!"
+        }
+      },
+      {
+        "part": 3,
+        "question": {
+          "chinese": "他是谁？",
+          "pinyin": "tā shì shéi?",
+          "english": "Who is he?"
+        },
+        "answer": {
+          "chinese": "他是我的朋友。",
+          "pinyin": "tā shì wǒ de péng you.",
+          "english": "He is my friend."
+        },
+        "wrong": {
+          "chinese": "我叫李明。",
+          "pinyin": "wǒ jiào Lǐ Míng.",
+          "english": "My name is Li Ming."
+        }
+      },
+      {
+        "question": {
+          "chinese": "你是谁？",
+          "pinyin": "nǐ shì shéi?",
+          "english": "Who are you?"
+        },
+        "answer": {
+          "chinese": "我是李明。",
+          "pinyin": "wǒ shì Lǐ Míng.",
+          "english": "I'm Li Ming."
+        },
+        "wrong": {
+          "chinese": "他是好人。",
+          "pinyin": "tā shì hǎo rén.",
+          "english": "He is a good person."
+        }
+      },
+      {
+        "question": {
+          "chinese": "她叫什么名字？",
+          "pinyin": "tā jiào shén me míng zi?",
+          "english": "What's her name?"
+        },
+        "answer": {
+          "chinese": "她叫小华。",
+          "pinyin": "tā jiào Xiǎo Huá.",
+          "english": "Her name is Xiao Hua."
+        },
+        "wrong": {
+          "chinese": "她很好。",
+          "pinyin": "tā hěn hǎo.",
+          "english": "She is very well."
+        }
+      }
+    ],
+    "english_fill": [
+      {
+        "part": 1,
+        "english": "How are you?",
+        "chinese": "你好___？",
+        "pinyin": "nǐ hǎo ma?",
+        "answer": "吗",
+        "answer_pinyin": "ma",
+        "wrong": "呢",
+        "wrong_pinyin": "ne"
+      },
+      {
+        "part": 1,
+        "english": "I'm very well, and you?",
+        "chinese": "我很好，你___？",
+        "pinyin": "wǒ hěn hǎo, nǐ ne?",
+        "answer": "呢",
+        "answer_pinyin": "ne",
+        "wrong": "吗",
+        "wrong_pinyin": "ma"
+      },
+      {
+        "part": 2,
+        "english": "What's your name?",
+        "chinese": "你叫___名字？",
+        "pinyin": "nǐ jiào shén me míng zi?",
+        "answer": "什么",
+        "answer_pinyin": "shén me",
+        "wrong": "的",
+        "wrong_pinyin": "de"
+      },
+      {
+        "part": 2,
+        "english": "My name is Li Ming.",
+        "chinese": "我的名字___李明。",
+        "pinyin": "wǒ de míng zi jiào Lǐ Míng.",
+        "answer": "叫",
+        "answer_pinyin": "jiào",
+        "wrong": "好",
+        "wrong_pinyin": "hǎo"
+      },
+      {
+        "part": 3,
+        "english": "Who is he?",
+        "chinese": "他是___？",
+        "pinyin": "tā shì shéi?",
+        "answer": "谁",
+        "answer_pinyin": "shéi",
+        "wrong": "什么",
+        "wrong_pinyin": "shén me"
+      },
+      {
+        "part": 3,
+        "english": "She is my friend.",
+        "chinese": "___是我的朋友。",
+        "pinyin": "tā shì wǒ de péng you.",
+        "answer": "她",
+        "answer_pinyin": "tā",
+        "wrong": "他",
+        "wrong_pinyin": "tā"
+      },
+      {
+        "english": "My name is Li Ming.",
+        "chinese": "我___名字是李明。",
+        "pinyin": "wǒ de míng zi shì Lǐ Míng.",
+        "answer": "的",
+        "answer_pinyin": "de",
+        "wrong": "是",
+        "wrong_pinyin": "shì"
+      }
+    ],
+    "say_image": [
+      {
+        "part": 2,
+        "word": "名字",
+        "image_id": "mingzi_3"
+      },
+      {
+        "part": 2,
+        "word": "叫",
+        "image_id": "jiao_1"
+      },
+      {
+        "part": 3,
+        "word": "人",
+        "image_id": "ren_1"
+      }
+    ]
+  },
   "pinyin_focus": {
     "topic": "Four tones and basic initials",
     "initials_focus": [

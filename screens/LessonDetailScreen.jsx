@@ -13,6 +13,9 @@ import { DEEP_NAVY, WARM_ORANGE, SLATE_TEAL, WARM_BROWN, SOFT_SALMON, CARD_WHITE
 import { stopAudio } from '../utils/tts';
 import { applyFavouriteAvatarOverride } from '../utils/favouriteAvatar';
 import SentencesSection from '../components/SentencesSection';
+import LearnPartFlow from '../components/journey/LearnPartFlow';
+import { hasLearnParts, partKey, resolvePart, round1StageUnlocked } from '../utils/learnParts';
+import { makeGlossary } from '../utils/glossary';
 
 import lesson1 from '../data/hsk1/hsk1_lesson_1.json';
 import lesson2 from '../data/hsk1/hsk1_lesson_2.json';
@@ -191,10 +194,18 @@ export default function LessonDetailScreen({
   const T = LEVEL_SCREEN_PALETTES[levelId] || LEVEL_SCREEN_PALETTES.hsk1;
   const levelMap = LESSONS_BY_LEVEL[levelId] || LESSONS;
   const lesson = levelMap[lessonId];
+  // Lessons split into Learn parts (New Words 1–3 · Use) open each part, and
+  // Dialogue, on a screen of its own; the rest keep the expanding sections.
+  const usesParts = hasLearnParts(lesson);
+  const glossary = useMemo(
+    () => (usesParts ? makeGlossary(lesson, Object.values(LESSONS_BY_LEVEL).flatMap(Object.values)) : null),
+    [lesson],
+  );
   const avatarId = lesson ? getAvatarForLesson(levelId, lesson.lesson, lesson.topic, lesson.topic_chinese) : 'eileen';
   const [displayAvatarId, setDisplayAvatarId] = useState(avatarId);
   useEffect(() => { applyFavouriteAvatarOverride(avatarId).then(setDisplayAvatarId); }, []);
   const [openSection, setOpenSection] = useState(initialOpenSection || null); // 'words' | 'sentences' | 'grammar' | 'dialogue' | null
+  const openPartIndex = usesParts && /^part\d+$/.test(openSection || '') ? Number(openSection.slice(4)) - 1 : null;
   const [activeTab, setActiveTab] = useState(initialTab);
   const [toast, setToast] = useState(null);
   const [highlightPhase2, setHighlightPhase2] = useState(false);
@@ -206,7 +217,7 @@ export default function LessonDetailScreen({
   const scrollRef      = useRef(null);
   const dialogueCardY  = useRef(0);
   const phase1NavDone  = useRef(!!(sectionDone?.newwords && sectionDone?.sentences && sectionDone?.grammar));
-  const stage12NavDone = useRef(stageProgress.includes(0) && stageProgress.includes(1));
+  const stage12NavDone = useRef(usesParts || (stageProgress.includes(0) && stageProgress.includes(1)));
 
   // Stop any playing audio when this screen unmounts
   useEffect(() => { return () => { stopAudio(); }; }, []);
@@ -296,10 +307,7 @@ export default function LessonDetailScreen({
 
   const isUnlocked = (i) => {
     if (devUnlockAll) return true;
-    if (currentRound === 1) {
-      if (i === 0 || i === 1) return !!sectionDone?.newwords;
-      return !!(sectionDone?.sentences && sectionDone?.grammar);
-    }
+    if (currentRound === 1) return round1StageUnlocked(lesson, sectionDone, i);
     return i === 0 || stageProgress.includes(i - 1);
   };
   const isCompleted = (i) => stageProgress.includes(i);
@@ -356,6 +364,33 @@ export default function LessonDetailScreen({
         </View>
       )}
 
+      {activeTab === 'learning' && openPartIndex !== null && lesson.learn_parts[openPartIndex] ? (
+        <LearnPartFlow
+          key={openSection}
+          partIndex={openPartIndex}
+          part={resolvePart(lesson, lesson.learn_parts[openPartIndex])}
+          allWords={lesson.vocabulary || []}
+          lookup={glossary}
+          showPinyin={lesson.show_pinyin !== false}
+          avatarId={displayAvatarId}
+          isLastPart={openPartIndex === lesson.learn_parts.length - 1}
+          onExit={() => { stopAudio(); setOpenSection(null); }}
+          onDone={() => {
+            stopAudio();
+            if (onSectionComplete) onSectionComplete(partKey(openPartIndex));
+            setOpenSection(null);
+          }}
+        />
+      ) : activeTab === 'learning' && usesParts && openSection === 'dialogue' && round1Done ? (
+        <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+          <DialogueSection dialogues={lesson.dialogues || []} lessonNumber={lesson.lesson} levelId={levelId} avatarId={avatarId} />
+          {!sectionDone?.dialogue && (
+            <TouchableOpacity style={styles.sectionDoneBtn} onPress={() => handleSectionDone('dialogue')} activeOpacity={0.85}>
+              <Text style={styles.sectionDoneBtnText}>✓  I've reviewed Dialogue</Text>
+            </TouchableOpacity>
+          )}
+        </ScrollView>
+      ) : (
       <ScrollView
         ref={scrollRef}
         style={styles.scroll}
@@ -372,6 +407,35 @@ export default function LessonDetailScreen({
 
         {activeTab === 'learning' && (<>
 
+        {/* 1–3. New Words 1–3 · Use — each opens on its own screen */}
+        {usesParts && lesson.learn_parts.map((part, i) => {
+          const { words, grammar } = resolvePart(lesson, part);
+          const color = ['#5E789F', '#38529D', '#25523D'][i % 3];
+          return (
+            <TouchableOpacity key={i} style={styles.stageCard} onPress={() => handleToggleSection(partKey(i))} activeOpacity={0.8}>
+              <View style={[styles.stageIconBubble, { backgroundColor: color }]}>
+                <Text style={[styles.stageIcon, styles.partNumber]}>{i + 1}</Text>
+              </View>
+              <View style={styles.stageInfo}>
+                <Text style={styles.stageName}>New Words {i + 1} · Use</Text>
+                <Text style={styles.stageDesc} numberOfLines={2}>
+                  {words.map(w => w.chinese).join(' · ')}{grammar ? `  ·  ${grammar.title}` : ''}
+                </Text>
+              </View>
+              <View style={styles.stageStatus}>
+                {sectionDone?.[partKey(i)] ? (
+                  <Text style={styles.stageDone}>✅</Text>
+                ) : (
+                  <View style={[styles.stageArrow, { backgroundColor: color }]}>
+                    <Text style={styles.stageArrowText}>→</Text>
+                  </View>
+                )}
+              </View>
+            </TouchableOpacity>
+          );
+        })}
+
+        {!usesParts && (<>
         {/* 1. New Words */}
         <TouchableOpacity
           style={[styles.stageCard, openSection === 'words' && styles.learnCardActive]}
@@ -498,6 +562,8 @@ export default function LessonDetailScreen({
           </View>
         )}
 
+        </>)}
+
         {/* 4. Dialogue — Phase 2: locked until Round 1 done */}
         <TouchableOpacity
           onLayout={(e) => { dialogueCardY.current = e.nativeEvent.layout.y; }}
@@ -530,7 +596,7 @@ export default function LessonDetailScreen({
             ) : null}
           </View>
         </TouchableOpacity>
-        {openSection === 'dialogue' && round1Done && (
+        {openSection === 'dialogue' && round1Done && !usesParts && (
           <View style={styles.expandedSection}>
             <DialogueSection dialogues={lesson.dialogues || []} lessonNumber={lesson.lesson} levelId={levelId} avatarId={avatarId} />
             {!sectionDone?.dialogue && (
@@ -708,7 +774,9 @@ export default function LessonDetailScreen({
                 </Text>
                 <Text style={[styles.stageDesc, !unlocked && styles.textMuted]}>
                   {!unlocked && currentRound === 1
-                    ? (i < 2 ? 'Complete New Words to unlock' : 'Complete Grammar & Sentences to unlock')
+                    ? (usesParts
+                        ? `Complete New Words ${Math.min(i, lesson.learn_parts.length - 1) + 1} to unlock`
+                        : i < 2 ? 'Complete New Words to unlock' : 'Complete Grammar & Sentences to unlock')
                     : stage.desc}
                 </Text>
               </View>
@@ -776,6 +844,7 @@ export default function LessonDetailScreen({
         </>)}
         <View style={{ height: 40 }} />
       </ScrollView>
+      )}
       </SafeAreaView>
     </ScreenBackground>
   );
@@ -974,6 +1043,7 @@ const styles = StyleSheet.create({
   stageIcon:       { fontSize: 22 },
   stageInfo:       { flex: 1 },
   stageName:       { fontSize: 15, fontWeight: '700', color: VG.onCard,    marginBottom: 2 },
+  partNumber:      { color: '#fff', fontWeight: '900' },
   stageDesc:       { fontSize: 12,                    color: VG.onCardMuted },
   textMuted:       { color: VG.onCardMuted },
   stageStatus:     { width: 32, alignItems: 'center' },
